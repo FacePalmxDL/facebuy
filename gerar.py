@@ -368,6 +368,7 @@ class Pagina:
       <a href="{self.r('privacidade/')}">Privacidade</a>
       <a href="{self.r('contato/')}">Contato</a>
       <a href="{self.r('feed.xml')}">RSS</a>
+      {f'<a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">Telegram</a>' if cfg.get("telegram_canal") else ""}
     </nav>
   </div>
   <p class="copy">© {ano} {esc(cfg['nome'])}. Preços e disponibilidade mudam a todo momento: confira sempre na página da loja antes de comprar.</p>
@@ -1102,6 +1103,54 @@ def urls_do_sitemap() -> list[str]:
     return re.findall(r"<loc>([^<]+)</loc>", arq.read_text(encoding="utf-8")) if arq.exists() else []
 
 
+def _token_bot() -> str:
+    """Token do NioTheBot, lido do arquivo da ponte (fora do Git)."""
+    arq = HERMES / "ponte" / "telegram.env"
+    for linha in arq.read_text(encoding="utf-8").splitlines():
+        if linha.startswith("TELEGRAM_BOT_TOKEN="):
+            return linha.split("=", 1)[1].strip()
+    raise RuntimeError("TELEGRAM_BOT_TOKEN não encontrado em " + str(arq))
+
+
+def telegram_api(metodo: str, **params) -> dict:
+    import urllib.parse
+    import urllib.request
+    req = urllib.request.Request(f"https://api.telegram.org/bot{_token_bot()}/{metodo}",
+                                 data=urllib.parse.urlencode(params).encode())
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def texto_canal(cfg: dict, p: dict) -> str:
+    """Post do canal: título, resumo e link para o guia no site (nunca link direto da Amazon nem preço)."""
+    url = f"{cfg['url']}/p/{p['slug']}/"
+    return (f"🛍️ <b>{esc(p['titulo'])}</b>\n\n{esc(p['resumo'])}\n\n"
+            f"👉 <a href=\"{url}\">Ler o guia completo</a>\n\n"
+            f"<i>{esc(p['categoria'])} · links de afiliado no site são marcados como publi</i>")
+
+
+def postar_canal(cfg: dict, p: dict) -> str:
+    canal = cfg.get("telegram_canal")
+    if not canal:
+        return "Canal: não configurado"
+    try:
+        r = telegram_api("sendMessage", chat_id=f"@{canal}", text=texto_canal(cfg, p), parse_mode="HTML")
+        return f"Canal: postado (message_id={r['result']['message_id']})" if r.get("ok") else f"Canal: falhou ({r})"
+    except Exception as e:  # noqa: BLE001
+        return f"Canal: falhou ({type(e).__name__}: {e})"
+
+
+def cmd_canal(slug: str) -> int:
+    cfg = carregar_config()
+    post = next((p for p in carregar_posts() if p["slug"] == slug), None)
+    if not post:
+        print("Guia publicado não encontrado:", slug)
+        return 1
+    res = postar_canal(cfg, post)
+    print(res)
+    return 0 if res.startswith("Canal: postado") else 1
+
+
 def cmd_aprovar(slug: str) -> int:
     r, probs = problemas_rascunho(slug)
     bloqueantes = [x for x in probs if not x.startswith("aviso:")]
@@ -1124,6 +1173,9 @@ def cmd_aprovar(slug: str) -> int:
     print(("No ar: " if no_ar else "Ainda não respondeu (confira em alguns minutos): ") + url)
     if no_ar:
         print(avisar_indexnow(cfg, [url, f"{cfg['url']}/"]))
+        post = next((p for p in carregar_posts() if p["slug"] == slug), None)
+        if post:
+            print(postar_canal(cfg, post))
     return 0 if no_ar else 2
 
 
@@ -1159,7 +1211,7 @@ def main() -> int:
     sub.add_parser("verificar")
     pa = sub.add_parser("pauta")
     pa.add_argument("proximo", nargs="?", choices=["proximo"])
-    for nome in ("verificar-rascunho", "aprovar", "descartar"):
+    for nome in ("verificar-rascunho", "aprovar", "descartar", "canal"):
         sub.add_parser(nome).add_argument("slug")
     av = sub.add_parser("avisar-rascunho")
     av.add_argument("slug")
@@ -1199,6 +1251,8 @@ def main() -> int:
         return cmd_aprovar(args.slug)
     if args.cmd == "descartar":
         return cmd_descartar(args.slug)
+    if args.cmd == "canal":
+        return cmd_canal(args.slug)
     if args.cmd == "indexnow":
         print(avisar_indexnow(carregar_config(), urls_do_sitemap()))
         return 0
