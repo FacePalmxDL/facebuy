@@ -13,6 +13,12 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 | `python -X utf8 gerar.py publicar` | Gera, confere e envia para https://facepalmxdl.github.io/facebuy/ (1 a 2 min para atualizar) |
 | `python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "Games" --comentario "..." [--guia slug] [--cupom COD --expira AAAA-MM-DD] [--destaque]` | Inclui um achado e gera de novo |
 
+## Rotina editorial (automática)
+
+- Segunda e quinta, 9h: o Hermes escreve um guia novo da pauta (`conteudo/pauta.json`) e manda o resumo no Telegram. Responda **ok** para publicar, peça mudanças ou responda **descarta**.
+- Domingo, 8h: um robô confere se os produtos citados ainda estão à venda. Só avisa quando há problema.
+- Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>`, `gerar.py indexnow`.
+
 ## Onde fica cada coisa
 
 - `site.json` — nome, endereço publicado (`url`), **ID de associado** (`amazon_tag`) e e-mail de contato.
