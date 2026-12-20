@@ -6,6 +6,8 @@ Uso (na pasta do projeto):
   python -X utf8 gerar.py verificar        # confere regras de conteúdo e da Amazon
   python -X utf8 gerar.py servir [porta]   # prévia em http://127.0.0.1:8790
   python -X utf8 gerar.py publicar [-m msg] # gera, confere e envia ao GitHub Pages
+  python -X utf8 gerar.py pauta [proximo]   # pauta editorial / próximo tema
+  python -X utf8 gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>
   python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "..." --comentario "..." [--guia slug] [--cupom COD --cupom-regra "..."] [--expira AAAA-MM-DD]
 
 Só biblioteca padrão. Configuração em site.json; conteúdo em conteudo/.
@@ -26,6 +28,9 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent
 CONTEUDO = RAIZ / "conteudo"
 POSTS = CONTEUDO / "posts"
+RASCUNHOS = CONTEUDO / "rascunhos"
+PAUTA = CONTEUDO / "pauta.json"
+HERMES = Path(r"F:/IA/Hermes")
 ACHADOS = CONTEUDO / "achados.json"
 ESTATICO = RAIZ / "estatico"
 SAIDA = RAIZ / "publicar"
@@ -37,6 +42,7 @@ CATEGORIAS = {
     "Áudio e TV": {"slug": "audio-e-tv", "icone": "som", "cor": "#c2410c"},
     "Dispositivos Amazon": {"slug": "dispositivos", "icone": "leitor", "cor": "#7c3aed"},
     "Games": {"slug": "games", "icone": "controle", "cor": "#be123c"},
+    "Casa e Cozinha": {"slug": "casa-e-cozinha", "icone": "panela", "cor": "#a16207"},
 }
 TIPOS = {"guia": "Guia", "comparativo": "Comparativo"}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -54,6 +60,8 @@ ICONES = {
               '<circle cx="12" cy="18" r="1"/>',
     "controle": '<path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/>'
                 '<path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/>',
+    "panela": '<path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 11h20"/>'
+              '<path d="M9 4c-1 1 1 2 0 3M13 4c-1 1 1 2 0 3"/>',
     "fogo": '<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8a7 7 0 0 0 7 7z"/>',
     "busca": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     "externo": '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -324,6 +332,7 @@ class Pagina:
 <meta property="og:site_name" content="{esc(cfg['nome'])}">
 {canon_tag}
 <meta name="theme-color" content="#4f46e5">
+{('<meta name="google-site-verification" content="' + esc(cfg['google_verificacao']) + '">') if cfg.get('google_verificacao') else ''}
 <link rel="icon" href="{self.r('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg['nome'])}" href="{self.r('feed.xml')}">
 <link rel="stylesheet" href="{self.r('assets/site.css')}">
@@ -658,7 +667,10 @@ def gerar_extras(cfg, posts, achados, caminhos: list[str]) -> dict[str, str]:
             if c == "404.html":
                 continue
             loc = c[:-10] if c.endswith("index.html") else c
-            urls.append(f"  <url><loc>{esc(base + '/' + loc)}</loc></url>")
+            m = re.fullmatch(r"p/([^/]+)/", loc)
+            data = next((p["data"] for p in posts if m and p["slug"] == m.group(1)), "")
+            lastmod = f"<lastmod>{data}</lastmod>" if data else ""
+            urls.append(f"  <url><loc>{esc(base + '/' + loc)}</loc>{lastmod}</url>")
         extras["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "\n".join(urls) + "\n</urlset>\n")
@@ -734,6 +746,8 @@ def build(silencioso: bool = False) -> int:
     for nome, conteudo in gerar_extras(cfg, posts, achados, [c for c, _ in paginas]).items():
         (SAIDA / nome).write_text(conteudo, encoding="utf-8")
     (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
+    if cfg.get("indexnow_key"):
+        (SAIDA / f"{cfg['indexnow_key']}.txt").write_text(cfg["indexnow_key"], encoding="utf-8")
     if not silencioso:
         print(f"OK: {len(paginas)} páginas, {len(posts)} posts, {len(achados)} achados ativos -> {SAIDA}")
         if not cfg["amazon_tag"]:
@@ -880,10 +894,245 @@ def cmd_publicar(mensagem: str | None) -> int:
         return 1
     e = git("push", "origin", "gh-pages")
     print(e.stdout, e.stderr, sep="")
+    print(git_fonte(msg))
     if e.returncode == 0:
         cfg = carregar_config()
         print("Publicado:", cfg["url"] or "(defina url em site.json)", "— o GitHub Pages leva 1 a 2 minutos para atualizar.")
     return e.returncode
+
+
+# --------------------------------------------------------------------------- rotina editorial
+
+def ler_pauta() -> list[dict]:
+    return json.loads(PAUTA.read_text(encoding="utf-8")) if PAUTA.exists() else []
+
+
+def gravar_pauta(itens: list[dict]) -> None:
+    tmp = PAUTA.with_suffix(".tmp")
+    tmp.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(PAUTA)
+
+
+def marcar_pauta(slug: str, **campos) -> None:
+    itens = ler_pauta()
+    for i in itens:
+        if i["slug"] == slug:
+            i.update(campos)
+            break
+    else:
+        itens.append({"slug": slug, **campos})
+    gravar_pauta(itens)
+
+
+def rascunhos_pendentes() -> list[Path]:
+    RASCUNHOS.mkdir(parents=True, exist_ok=True)
+    return sorted(RASCUNHOS.glob("*.md"), key=lambda x: x.stat().st_mtime)
+
+
+def cmd_pauta(proximo: bool) -> int:
+    itens = ler_pauta()
+    if proximo:
+        pend = [i for i in itens if i.get("status", "pendente") == "pendente"]
+        print(json.dumps(pend[0] if pend else {}, ensure_ascii=False, indent=2))
+        return 0
+    for i in itens:
+        print(f"{i.get('status', 'pendente'):<11} {i['slug']:<48} {i.get('categoria', ''):<20} {i.get('publicar_ate', '')}")
+    print("rascunhos esperando aprovação:", [x.stem for x in rascunhos_pendentes()] or "nenhum")
+    return 0
+
+
+def problemas_rascunho(slug: str) -> tuple[dict | None, list[str]]:
+    arq = RASCUNHOS / f"{slug}.md"
+    if not arq.exists():
+        return None, [f"rascunho não encontrado: {arq}"]
+    try:
+        r = ler_post(arq)
+    except Exception as e:  # noqa: BLE001
+        return None, [f"formato inválido: {e}"]
+    cfg = carregar_config()
+    posts = carregar_posts()
+    probs = [x for x in validar(cfg, [r], []) if arq.name in x]
+    if r.get("slug") != slug:
+        probs.append(f"slug do JSON ({r.get('slug')}) diferente do nome do arquivo ({slug})")
+    if slug in {p["slug"] for p in posts}:
+        probs.append("já existe um post publicado com esse slug")
+    existentes = {p["slug"] for p in posts}
+    for alvo in re.findall(r"\]\(\.\./([a-z0-9-]+)/\)", r["corpo_md"]):
+        if alvo not in existentes:
+            probs.append(f"link interno para guia inexistente: ../{alvo}/")
+    if r["palavras"] > 1450:
+        probs.append(f"aviso: {arq.name}: {r['palavras']} palavras (máximo recomendado 1.400)")
+    try:
+        pagina_post(cfg, r, posts + [r])
+    except Exception as e:  # noqa: BLE001
+        probs.append(f"não renderiza: {e}")
+    return r, probs
+
+
+def cmd_verificar_rascunho(slug: str) -> int:
+    r, probs = problemas_rascunho(slug)
+    for x in probs:
+        print(x)
+    if r:
+        print(f"{r['palavras']} palavras, {len(r['produtos'])} produtos, categoria {r['categoria']}")
+    print("OK: rascunho sem problemas" if not probs else f"{len(probs)} problema(s)")
+    return 1 if probs else 0
+
+
+def _caixa_telegram():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("nio_caixa", HERMES / "plugins" / "avisos-sessoes" / "caixa.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.Caixa(HERMES / "ponte" / "estado" / "telegram-outbox.db",
+                     transmitir=lambda m, p: (_ for _ in ()).throw(RuntimeError("somente fila")))
+
+
+def enviar_telegram(texto_html: str, titulo_codigo: str, sessao: str, esperar: int = 90) -> tuple[str, str]:
+    """Enfileira no NioTheBot com código de resposta ligado à conversa editorial. Devolve (estado, código)."""
+    import sqlite3
+    import time
+    sys.path.insert(0, str(HERMES / "ponte"))
+    import codigos  # noqa: E402
+    cod = codigos.novo(sessao, "fim", titulo_codigo) if sessao else ""
+    if cod:
+        texto_html += codigos.rodape(cod)
+    ident = _caixa_telegram().incluir(texto_html[:4000])
+    fim = time.time() + esperar
+    db = HERMES / "ponte" / "estado" / "telegram-outbox.db"
+    while time.time() < fim:
+        con = sqlite3.connect(str(db), timeout=10)
+        try:
+            st, mid = con.execute("SELECT status, message_id FROM outbox WHERE id=?", (ident,)).fetchone()
+        finally:
+            con.close()
+        if st == "sent":
+            if cod and mid:
+                codigos.vincular(cod, mid)
+            return f"entregue (message_id={mid})", cod
+        if st in ("blocked", "uncertain"):
+            return f"falhou ({st})", cod
+        time.sleep(3)
+    return "na fila (o gateway entrega quando voltar)", cod
+
+
+def texto_aviso_rascunho(r: dict, lembrete: bool = False) -> str:
+    secoes = [s for s in re.findall(r"^##\s+(.+)$", r["corpo_md"], re.M) if s.strip().lower() != "fontes"]
+    fontes = len(re.findall(r"^- \[.+\]\(https?://", r["corpo_md"].split("## Fontes")[-1], re.M))
+    prods = "; ".join(p["nome"] for p in r["produtos"]) or "nenhum"
+    cab = "⏰ <b>FaceBuy — guia ainda esperando sua aprovação</b>" if lembrete else "📝 <b>FaceBuy — guia novo para aprovar</b>"
+    return (f"{cab}\n\n<b>{esc(r['titulo'])}</b>\n{esc(r['resumo'])}\n\n"
+            f"<b>Seções:</b> {esc(' · '.join(secoes))}\n<b>Produtos:</b> {esc(prods)}\n"
+            f"{esc(r['categoria'])} · {r['palavras']} palavras · {fontes} fontes\n\n"
+            "Responda <b>ok</b> para publicar, ou escreva o que mudar (ou <b>descarta</b>).")
+
+
+def cmd_avisar_rascunho(slug: str, lembrete: bool, seco: bool) -> int:
+    r, probs = problemas_rascunho(slug)
+    if not r or [x for x in probs if not x.startswith("aviso:")]:
+        print("Rascunho com problema; corrija antes de avisar:", *probs, sep="\n  ")
+        return 1
+    texto = texto_aviso_rascunho(r, lembrete)
+    if seco:
+        print(texto)
+        return 0
+    cfg = carregar_config()
+    estado, cod = enviar_telegram(texto, f"FaceBuy: aprovar {slug}", cfg.get("editorial_sessao", ""))
+    marcar_pauta(slug, status="rascunho", titulo=r["titulo"], categoria=r["categoria"],
+                 avisado_em=dt.datetime.now().isoformat(timespec="minutes"), codigo=cod)
+    print(f"Telegram: {estado}; código {cod or '(sem conversa editorial)'}")
+    return 0 if not estado.startswith("falhou") else 1
+
+
+def git_fonte(mensagem: str) -> str:
+    import subprocess
+
+    def g(*a):
+        return subprocess.run(["git", "-C", str(RAIZ), *a], capture_output=True, text=True, encoding="utf-8")
+    g("add", "-A")
+    if not g("status", "--porcelain").stdout.strip():
+        return "fonte sem mudanças"
+    g("commit", "-m", mensagem)
+    e = g("push", "-q", "origin", "main")
+    return "fonte enviada" if e.returncode == 0 else f"fonte: push falhou ({e.stderr.strip()[:120]})"
+
+
+def esperar_no_ar(url: str, timeout: int = 300) -> bool:
+    import time
+    import urllib.request
+    fim = time.time() + timeout
+    while time.time() < fim:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}), timeout=20) as r:
+                if r.status == 200:
+                    return True
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(10)
+    return False
+
+
+def avisar_indexnow(cfg: dict, urls: list[str]) -> str:
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    key, base = cfg.get("indexnow_key"), cfg.get("url")
+    if not key or not base or not urls:
+        return "IndexNow: sem chave/url"
+    corpo = json.dumps({"host": urllib.parse.urlparse(base).netloc, "key": key,
+                        "keyLocation": f"{base}/{key}.txt", "urlList": urls[:10000]}).encode()
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=corpo,
+                                 headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return f"IndexNow: {r.status}"
+    except urllib.error.HTTPError as e:
+        return f"IndexNow: HTTP {e.code}"
+    except Exception as e:  # noqa: BLE001
+        return f"IndexNow: falhou ({type(e).__name__})"
+
+
+def urls_do_sitemap() -> list[str]:
+    arq = SAIDA / "sitemap.xml"
+    return re.findall(r"<loc>([^<]+)</loc>", arq.read_text(encoding="utf-8")) if arq.exists() else []
+
+
+def cmd_aprovar(slug: str) -> int:
+    r, probs = problemas_rascunho(slug)
+    bloqueantes = [x for x in probs if not x.startswith("aviso:")]
+    if not r or bloqueantes:
+        print("Não publiquei; rascunho com problema:", *probs, sep="\n  ")
+        return 1
+    origem = RASCUNHOS / f"{slug}.md"
+    destino = POSTS / f"{slug}.md"
+    hoje_iso = hoje().isoformat()
+    texto = re.sub(r'("data"\s*:\s*")\d{4}-\d{2}-\d{2}(")', rf"\g<1>{hoje_iso}\g<2>", origem.read_text(encoding="utf-8"), count=1)
+    destino.write_text(texto, encoding="utf-8")
+    origem.unlink()
+    marcar_pauta(slug, status="publicado", publicado_em=hoje_iso)
+    rc = cmd_publicar(f"Publica: {r['titulo']}")
+    if rc:
+        return rc
+    cfg = carregar_config()
+    url = f"{cfg['url']}/p/{slug}/"
+    no_ar = esperar_no_ar(url)
+    print(("No ar: " if no_ar else "Ainda não respondeu (confira em alguns minutos): ") + url)
+    if no_ar:
+        print(avisar_indexnow(cfg, [url, f"{cfg['url']}/"]))
+    return 0 if no_ar else 2
+
+
+def cmd_descartar(slug: str) -> int:
+    origem = RASCUNHOS / f"{slug}.md"
+    if not origem.exists():
+        print("Rascunho não encontrado:", slug)
+        return 1
+    pasta = CONTEUDO / "descartados"
+    pasta.mkdir(exist_ok=True)
+    origem.replace(pasta / origem.name)
+    marcar_pauta(slug, status="descartado")
+    print("Descartado:", slug)
+    return 0
 
 
 def cmd_servir(porta: int) -> int:
@@ -903,6 +1152,15 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
     sub.add_parser("verificar")
+    pa = sub.add_parser("pauta")
+    pa.add_argument("proximo", nargs="?", choices=["proximo"])
+    for nome in ("verificar-rascunho", "aprovar", "descartar"):
+        sub.add_parser(nome).add_argument("slug")
+    av = sub.add_parser("avisar-rascunho")
+    av.add_argument("slug")
+    av.add_argument("--lembrete", action="store_true")
+    av.add_argument("--seco", action="store_true", help="só mostra o texto, não envia")
+    sub.add_parser("indexnow")
     pb = sub.add_parser("publicar")
     pb.add_argument("-m", "--mensagem")
     s = sub.add_parser("servir")
@@ -926,6 +1184,19 @@ def main() -> int:
         return cmd_servir(args.porta)
     if args.cmd == "publicar":
         return cmd_publicar(args.mensagem)
+    if args.cmd == "pauta":
+        return cmd_pauta(args.proximo == "proximo")
+    if args.cmd == "verificar-rascunho":
+        return cmd_verificar_rascunho(args.slug)
+    if args.cmd == "avisar-rascunho":
+        return cmd_avisar_rascunho(args.slug, args.lembrete, args.seco)
+    if args.cmd == "aprovar":
+        return cmd_aprovar(args.slug)
+    if args.cmd == "descartar":
+        return cmd_descartar(args.slug)
+    if args.cmd == "indexnow":
+        print(avisar_indexnow(carregar_config(), urls_do_sitemap()))
+        return 0
     if args.cmd == "achado":
         return cmd_achado(args)
     return 1

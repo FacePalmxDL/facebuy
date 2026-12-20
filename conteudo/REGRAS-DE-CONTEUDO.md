@@ -23,7 +23,7 @@ Um arquivo por post: `conteudo/posts/<slug>.md`, UTF-8. Começa com um bloco JSO
 Corpo em Markdown...
 ```
 
-- `categoria`: exatamente uma de `Dicas de compra`, `PC e Hardware`, `Casa e Rede`, `Áudio e TV`, `Dispositivos Amazon`, `Games`.
+- `categoria`: exatamente uma de `Dicas de compra`, `PC e Hardware`, `Casa e Rede` (rede, energia, segurança), `Casa e Cozinha` (eletroportáteis, climatização, limpeza), `Áudio e TV`, `Dispositivos Amazon`, `Games`.
 - `tipo`: `guia` ou `comparativo`.
 - `produtos`: 0 a 5 itens. Só ASINs conferidos (veja abaixo).
 
@@ -34,6 +34,7 @@ Corpo em Markdown...
 - Listas com `- ` ou `1. `; citação com `> `.
 - Tabela simples com `|` (linha de cabeçalho + linha `|---|---|`).
 - Link comum: `[texto](https://...)`.
+- **Link para outro guia do FaceBuy:** `[texto](../slug-do-guia/)` (o slug é o nome do arquivo em `conteudo/posts/`, sem `.md`). Todo guia novo deve citar 1 ou 2 guias relacionados que já existam.
 - **Link para produto na Amazon:** `[texto](amazon:ASIN)`. O gerador põe a tag de associado e o aviso "publi". Nunca escreva URL da Amazon direto.
 - **Caixa de produto:** a linha `[[produto:ASIN]]` sozinha vira um quadro com nome, "para quem é" e botão; o ASIN precisa estar em `produtos`.
 

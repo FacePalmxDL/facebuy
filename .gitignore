@@ -2,3 +2,6 @@ publicar/
 __pycache__/
 *.pyc
 CONTINUIDADE.md
+conteudo/rascunhos/
+conteudo/descartados/
+ferramentas/estado-produtos.json

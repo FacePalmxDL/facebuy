@@ -1,0 +1,198 @@
+[
+  {
+    "slug": "ar-condicionado-climatizador-ou-ventilador",
+    "titulo_sugerido": "Ar-condicionado inverter, climatizador ou ventilador: o que resolve o seu calor",
+    "categoria": "Casa e Cozinha",
+    "tipo": "comparativo",
+    "notas": "Verão. BTUs por m² e insolação, inverter x convencional, selo Procel/Inmetro (classe de eficiência), consumo, instalação e tomada/disjuntor, portátil x split; climatizador só funciona com ar seco (umidade alta do litoral não), ventilador de coluna/teto. Não citar preço.",
+    "status": "pendente"
+  },
+  {
+    "slug": "air-fryer-como-escolher",
+    "titulo_sugerido": "Air fryer: tamanho, potência e o que evitar",
+    "categoria": "Casa e Cozinha",
+    "tipo": "guia",
+    "notas": "Capacidade em litros por número de pessoas, cesto x forno, potência e 127/220 V, revestimento antiaderente, janela, facilidade de limpeza, garantia e assistência no Brasil.",
+    "status": "pendente"
+  },
+  {
+    "slug": "notebook-para-estudar",
+    "titulo_sugerido": "Notebook para estudar: o que importa de verdade",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "Volta às aulas. Processador (geração), 8 x 16 GB de RAM, SSD, tela IPS x TN e resolução, bateria real, peso, Windows x ChromeOS, portas, garantia. Perfis: ensino médio, faculdade, engenharia/design.",
+    "publicar_ate": "2027-02-01",
+    "status": "pendente"
+  },
+  {
+    "slug": "fone-com-cancelamento-de-ruido",
+    "titulo_sugerido": "Fone com cancelamento de ruído: como escolher sem errar",
+    "categoria": "Áudio e TV",
+    "tipo": "guia",
+    "notas": "ANC de verdade x passivo, intra x over-ear, codecs (AAC, LDAC), multiponto, microfone para chamadas, bateria, app/equalizador, uso em ônibus e estudo.",
+    "publicar_ate": "2027-02-01",
+    "status": "pendente"
+  },
+  {
+    "slug": "tablet-para-estudar",
+    "titulo_sugerido": "Tablet para estudar: Fire, Galaxy Tab ou iPad?",
+    "categoria": "PC e Hardware",
+    "tipo": "comparativo",
+    "notas": "Volta às aulas. Loja de apps (Fire usa Appstore), caneta, tela, armazenamento e cartão, atualizações de sistema por quantos anos, teclado. Comparar com o Kindle para leitura (link ao guia qual-kindle-comprar).",
+    "publicar_ate": "2027-02-10",
+    "status": "pendente"
+  },
+  {
+    "slug": "robo-aspirador-vale-a-pena",
+    "titulo_sugerido": "Robô aspirador vale a pena? O que olhar antes",
+    "categoria": "Casa e Cozinha",
+    "tipo": "guia",
+    "notas": "Navegação (giroscópio x LiDAR), mapeamento, pano/passa pano, base autoesvaziante, tapetes e pets, altura para passar sob móveis, app e Alexa, peças de reposição no Brasil.",
+    "status": "pendente"
+  },
+  {
+    "slug": "monitor-gamer-como-escolher",
+    "titulo_sugerido": "Monitor gamer: resolução, Hz e painel na medida certa",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "1080p/1440p/4K por tamanho, 144-240 Hz e a placa de vídeo, IPS x VA x OLED, tempo de resposta real, HDR de verdade, G-Sync/FreeSync, DisplayPort x HDMI 2.1, consoles.",
+    "status": "pendente"
+  },
+  {
+    "slug": "fire-tv-stick-chromecast-ou-roku",
+    "titulo_sugerido": "Fire TV Stick, Chromecast ou Roku: qual deixa sua TV mais esperta",
+    "categoria": "Dispositivos Amazon",
+    "tipo": "comparativo",
+    "notas": "Modelos vendidos no Brasil hoje, 4K/HDR/Dolby Vision, apps disponíveis, controle por voz, Wi-Fi 6, quando a smart TV já basta.",
+    "status": "pendente"
+  },
+  {
+    "slug": "cafeteira-espresso-capsula-ou-filtro",
+    "titulo_sugerido": "Cafeteira de cápsula, espresso ou filtro: qual combina com você",
+    "categoria": "Casa e Cozinha",
+    "tipo": "comparativo",
+    "notas": "Custo por xícara sem citar preço de produto (explicar o raciocínio), pressão em bar, moedor, vaporizador, limpeza, cápsulas compatíveis.",
+    "status": "pendente"
+  },
+  {
+    "slug": "mouse-e-teclado-para-trabalho-e-jogo",
+    "titulo_sugerido": "Mouse e teclado: o que muda para trabalho e para jogo",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "Sensor e DPI de verdade, peso, sem fio 2.4G x Bluetooth, teclado mecânico x membrana, switches, ABNT2, ergonomia.",
+    "status": "pendente"
+  },
+  {
+    "slug": "headset-gamer-ou-fone-com-microfone",
+    "titulo_sugerido": "Headset gamer ou fone com microfone separado?",
+    "categoria": "Games",
+    "tipo": "comparativo",
+    "notas": "Som surround virtual, microfone, conforto, sem fio com dongle, console x PC, alternativa fone + microfone de lapela/USB.",
+    "status": "pendente"
+  },
+  {
+    "slug": "cadeira-gamer-ou-de-escritorio",
+    "titulo_sugerido": "Cadeira gamer ou de escritório: qual é melhor para a coluna",
+    "categoria": "PC e Hardware",
+    "tipo": "comparativo",
+    "notas": "Ergonomia (NR-17 como referência), apoio lombar, braço 3D/4D, pistão classe 4, tela mesh x couro sintético, peso máximo, garantia.",
+    "status": "pendente"
+  },
+  {
+    "slug": "purificador-de-agua-ou-filtro",
+    "titulo_sugerido": "Purificador de água, filtro de barro ou refil na torneira?",
+    "categoria": "Casa e Cozinha",
+    "tipo": "comparativo",
+    "notas": "Selo Inmetro e classes (eficiência de retenção, bacteriológica), troca de refil, água gelada, consumo de energia, instalação.",
+    "status": "pendente"
+  },
+  {
+    "slug": "smart-tv-como-escolher",
+    "titulo_sugerido": "Smart TV: tamanho, painel e sistema sem cair em armadilhas",
+    "categoria": "Áudio e TV",
+    "tipo": "guia",
+    "notas": "Distância do sofá x polegadas, LED/QLED/Mini LED/OLED, 60 x 120 Hz, HDMI 2.1 para console, HDR real, sistema (Google TV, Tizen, webOS, Roku), som (link ao guia como-escolher-soundbar).",
+    "status": "pendente"
+  },
+  {
+    "slug": "lampadas-e-tomadas-inteligentes",
+    "titulo_sugerido": "Lâmpadas e tomadas inteligentes: por onde começar a casa com Alexa",
+    "categoria": "Dispositivos Amazon",
+    "tipo": "guia",
+    "notas": "Wi-Fi x Zigbee x Matter, hub (link qual-echo-alexa-escolher), interruptor x lâmpada, tomada com medição de consumo, padrão brasileiro de tomada, 10 x 20 A.",
+    "status": "pendente"
+  },
+  {
+    "slug": "camera-de-seguranca-wifi",
+    "titulo_sugerido": "Câmera de segurança Wi-Fi: o que olhar antes de instalar",
+    "categoria": "Casa e Rede",
+    "tipo": "guia",
+    "notas": "Resolução, visão noturna, interna x externa (IP65+), gravação em cartão x nuvem (assinatura), privacidade e LGPD, Wi-Fi 2,4 GHz, alimentação.",
+    "status": "pendente"
+  },
+  {
+    "slug": "dia-do-consumidor-2027",
+    "titulo_sugerido": "Dia do Consumidor 2027: como se preparar para as ofertas",
+    "categoria": "Dicas de compra",
+    "tipo": "guia",
+    "notas": "Data (15/03/2027 — conferir em que dia da semana cai), lojas que costumam participar, como acompanhar preço antes, links aos guias como-saber-se-promocao-e-verdadeira e calendario-de-promocoes-no-brasil. Publicar até o fim de fevereiro.",
+    "publicar_ate": "2027-03-01",
+    "status": "pendente"
+  },
+  {
+    "slug": "powerbank-e-carregador-rapido",
+    "titulo_sugerido": "Powerbank e carregador rápido: mAh, watts e o que é seguro",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "mAh real x Wh, USB-C PD e PPS, watts por aparelho, regras de avião (Wh), selo Anatel, cabos certificados.",
+    "status": "pendente"
+  },
+  {
+    "slug": "hd-externo-ou-ssd-externo",
+    "titulo_sugerido": "HD externo ou SSD externo: qual usar para backup e jogos",
+    "categoria": "PC e Hardware",
+    "tipo": "comparativo",
+    "notas": "Velocidade USB 3.2 Gen1/Gen2/USB4, durabilidade, preço por TB sem citar valores, backup 3-2-1, consoles (PS5/Xbox), link ao guia como-escolher-ssd-nvme.",
+    "status": "pendente"
+  },
+  {
+    "slug": "memoria-ram-upgrade",
+    "titulo_sugerido": "Upgrade de memória RAM: quanto, qual e como não errar",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "DDR4 x DDR5, dual channel, frequência e latência, XMP/EXPO, notebook soldado x SO-DIMM, quanto basta para jogos e trabalho em 2027.",
+    "status": "pendente"
+  },
+  {
+    "slug": "panela-eletrica-de-pressao",
+    "titulo_sugerido": "Panela elétrica de pressão: vale a pena e como escolher",
+    "categoria": "Casa e Cozinha",
+    "tipo": "guia",
+    "notas": "Litros por família, programas, válvula e segurança (Inmetro), revestimento, 127/220 V, comparação com panela de pressão comum.",
+    "status": "pendente"
+  },
+  {
+    "slug": "placa-de-video-como-escolher",
+    "titulo_sugerido": "Placa de vídeo: como escolher para jogar em 1080p, 1440p e 4K",
+    "categoria": "PC e Hardware",
+    "tipo": "guia",
+    "notas": "Linhas atuais NVIDIA/AMD/Intel (conferir o que está à venda), VRAM, DLSS/FSR, consumo e fonte (link fonte-para-pc-potencia-e-80-plus), tamanho no gabinete, gargalo de CPU.",
+    "status": "pendente"
+  },
+  {
+    "slug": "cupons-como-funcionam",
+    "titulo_sugerido": "Cupons de desconto em lojas online: como funcionam e quando valem",
+    "categoria": "Dicas de compra",
+    "tipo": "guia",
+    "notas": "Tipos de cupom (loja, cartão, app, primeira compra), cupom que não aplica, regras escondidas, cashback, link ao guia como-saber-se-promocao-e-verdadeira. Sem citar preços.",
+    "status": "pendente"
+  },
+  {
+    "slug": "acessorios-nintendo-switch-2",
+    "titulo_sugerido": "Acessórios para Nintendo Switch 2 que valem a pena",
+    "categoria": "Games",
+    "tipo": "guia",
+    "notas": "Cartão microSD Express (exigência do console — conferir), case, película, controle Pro, base/dock, carregador; o que é oficial x licenciado.",
+    "status": "pendente"
+  }
+]
