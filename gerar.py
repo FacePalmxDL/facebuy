@@ -748,6 +748,11 @@ def build(silencioso: bool = False) -> int:
     (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
     if cfg.get("indexnow_key"):
         (SAIDA / f"{cfg['indexnow_key']}.txt").write_text(cfg["indexnow_key"], encoding="utf-8")
+    raiz_extra = RAIZ / "estatico-raiz"  # arquivos que precisam ficar na raiz do site (verificação do Google etc.)
+    if raiz_extra.exists():
+        for arq in raiz_extra.iterdir():
+            if arq.is_file():
+                shutil.copy2(arq, SAIDA / arq.name)
     if not silencioso:
         print(f"OK: {len(paginas)} páginas, {len(posts)} posts, {len(achados)} achados ativos -> {SAIDA}")
         if not cfg["amazon_tag"]:
