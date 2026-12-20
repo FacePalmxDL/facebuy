@@ -1,0 +1,28 @@
+# FaceBuy — site de achados e guias de compra
+
+Site estático no estilo Promobit, feito para a nova inscrição no Programa de Associados Amazon.
+Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:8790/.
+
+## Comandos (nesta pasta)
+
+| Comando | O que faz |
+|---|---|
+| `python -X utf8 gerar.py build` | Gera o site em `publicar/` |
+| `python -X utf8 gerar.py verificar` | Confere as regras (sem preço da Amazon, ASINs, tamanho dos posts, declaração) |
+| `python -X utf8 gerar.py servir` | Gera e abre a prévia local na porta 8790 |
+| `python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "Games" --comentario "..." [--guia slug] [--cupom COD --expira AAAA-MM-DD] [--destaque]` | Inclui um achado e gera de novo |
+
+## Onde fica cada coisa
+
+- `site.json` — nome, endereço publicado (`url`), **ID de associado** (`amazon_tag`) e e-mail de contato.
+- `conteudo/posts/*.md` — guias. Regras de escrita em `conteudo/REGRAS-DE-CONTEUDO.md`.
+- `conteudo/achados.json` — achados curtos da página inicial. Com `expira`, o achado sai do site sozinho no dia seguinte.
+- `estatico/` — CSS, JS e logotipo.
+- `publicar/` — resultado do build; é o que vai para a hospedagem.
+
+## Regras da Amazon que o site já cumpre
+
+- Não mostra preço, estrelas, avaliações nem imagens da Amazon (só permitidos via API oficial).
+- Declaração de associado no rodapé de todas as páginas e selo **publi** ao lado de cada link.
+- Links com `rel="sponsored nofollow"`; o ID de associado entra sozinho a partir de `site.json`.
+- Promoção com prazo sai do ar quando vence (`expira`).

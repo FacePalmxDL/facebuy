@@ -1,0 +1,113 @@
+[
+  {
+    "id": "kingston-nv3-1-tb-o-upgrade-de-ssd-que-mais-rende-por-real-i",
+    "titulo": "Kingston NV3 1 TB: o upgrade de SSD que mais rende por real investido",
+    "asin": "B0DBR3DZWG",
+    "categoria": "PC e Hardware",
+    "comentario": "PCIe 4.0 em formato 2280 para tirar o PC ou notebook do HD ou do SSD SATA. Não tem DRAM e varia de memória entre lotes, então serve muito bem para sistema e jogos, mas não é o indicado para PS5 nem para quem grava arquivos enormes o dia inteiro.",
+    "guia": "como-escolher-ssd-nvme",
+    "data": "2026-12-19",
+    "destaque": true
+  },
+  {
+    "id": "wd-black-sn850x-com-dissipador-pronto-para-o-ps5",
+    "titulo": "WD_BLACK SN850X com dissipador: pronto para o PS5",
+    "asin": "B0B7CPSN2K",
+    "categoria": "PC e Hardware",
+    "comentario": "Tem DRAM, PCIe 4.0 rápido e já vem com dissipador, que é o que o PS5 pede. Também é boa escolha para PC de jogos que vai encher o disco com títulos grandes.",
+    "guia": "como-escolher-ssd-nvme",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "corsair-rm750e-750-w-atx-3-1-na-medida-para-uma-rtx-3080",
+    "titulo": "Corsair RM750e: 750 W ATX 3.1 na medida para uma RTX 3080",
+    "asin": "B0DPR6X7JX",
+    "categoria": "PC e Hardware",
+    "comentario": "750 W é a potência que a NVIDIA recomenda para a RTX 3080. A RM750e segue o padrão ATX 3.1, é silenciosa e evita pagar por uma fonte maior do que o PC precisa.",
+    "guia": "fonte-para-pc-potencia-e-80-plus",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "intelbras-efb-12net-internet-de-pe-quando-a-luz-cai",
+    "titulo": "Intelbras EFB 12NET: internet de pé quando a luz cai",
+    "asin": "B0H4S2MGXZ",
+    "categoria": "Casa e Rede",
+    "comentario": "Mini nobreak de 12 V para roteador ou ONT. Como trabalha direto em corrente contínua, dura bem mais que um nobreak comum ligado só na internet. Confira se a fonte do seu roteador é de 12 V antes de comprar.",
+    "guia": "nobreak-para-pc-e-roteador",
+    "data": "2026-12-19",
+    "destaque": true
+  },
+  {
+    "id": "nobreak-intelbras-attiv-seno-700-va-para-pc-de-escritorio",
+    "titulo": "Nobreak Intelbras ATTIV Seno 700 VA para PC de escritório",
+    "asin": "B0CC9RNZVB",
+    "categoria": "Casa e Rede",
+    "comentario": "Onda senoidal pura, que é o que fontes com PFC ativo exigem para não desligar na queda de energia. Atende um PC de escritório com consumo total de até uns 350 W.",
+    "guia": "nobreak-para-pc-e-roteador",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "tp-link-deco-x50-mesh-wi-fi-6-para-casa-grande-ou-sobrado",
+    "titulo": "TP-Link Deco X50: mesh Wi-Fi 6 para casa grande ou sobrado",
+    "asin": "B0D4ZLWZBW",
+    "categoria": "Casa e Rede",
+    "comentario": "Kit com duas unidades para quando um roteador só não alcança os quartos. Rende mais com cabo de rede entre os pontos; sem cabo, posicione o segundo no meio do caminho.",
+    "guia": "roteador-wifi-6-ou-mesh",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "mercusys-mr80x-wi-fi-6-com-portas-gigabit-para-apartamento",
+    "titulo": "Mercusys MR80X: Wi-Fi 6 com portas gigabit para apartamento",
+    "asin": "B0G4NDB2P4",
+    "categoria": "Casa e Rede",
+    "comentario": "Troca simples para quem ainda usa um roteador antigo ou só o da operadora e quer Wi-Fi 6 com portas gigabit. Pode ser ligado com a ONT da operadora em modo bridge.",
+    "guia": "roteador-wifi-6-ou-mesh",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "jbl-bar-1000mk2-surround-de-verdade-sem-fio-ate-o-sofa",
+    "titulo": "JBL Bar 1000MK2: surround de verdade sem fio até o sofá",
+    "asin": "B0FPRN2K78",
+    "categoria": "Áudio e TV",
+    "comentario": "7.1.4 com Dolby Atmos e caixas traseiras que se destacam da barra e funcionam com bateria. Faz mais sentido em salas pequenas e médias; para salas grandes, veja a comparação com a 1300XMK2.",
+    "guia": "jbl-bar-1000-mk2-ou-1300x-mk2",
+    "data": "2026-12-19",
+    "destaque": true
+  },
+  {
+    "id": "jbl-cinema-sb595-canal-central-e-atmos-sem-gastar-com-sistem",
+    "titulo": "JBL Cinema SB595: canal central e Atmos sem gastar com sistema completo",
+    "asin": "B0FZXTYQ3V",
+    "categoria": "Áudio e TV",
+    "comentario": "3.1.2 com canal central dedicado, que é o que deixa os diálogos claros, e alto-falantes voltados para o teto. Boa opção para quem reclama que não entende as falas dos filmes.",
+    "guia": "como-escolher-soundbar",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "kindle-paperwhite-2026-o-kindle-para-quem-le-muito",
+    "titulo": "Kindle Paperwhite (2026): o Kindle para quem lê muito",
+    "asin": "B0GV5VHTL6",
+    "categoria": "Dispositivos Amazon",
+    "comentario": "Tela de 7 polegadas, luz quente para ler à noite e proteção contra água. Para a maioria dos leitores frequentes, é o melhor equilíbrio da linha.",
+    "guia": "qual-kindle-comprar",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "echo-dot-2026-a-alexa-para-qualquer-comodo",
+    "titulo": "Echo Dot (2026): a Alexa para qualquer cômodo",
+    "asin": "B0GMKBR3QH",
+    "categoria": "Dispositivos Amazon",
+    "comentario": "Som melhor que o do Echo Pop e hub de casa inteligente embutido. Se a ideia é começar a automatizar luzes e tomadas, é o ponto de partida mais equilibrado.",
+    "guia": "qual-echo-alexa-escolher",
+    "data": "2026-12-19"
+  },
+  {
+    "id": "8bitdo-ultimate-2c-controle-barato-com-analogicos-de-efeito-",
+    "titulo": "8BitDo Ultimate 2C: controle barato com analógicos de efeito Hall",
+    "asin": "B0D736BCNM",
+    "categoria": "Games",
+    "comentario": "Dongle 2.4G para jogar no PC com pouca latência e analógicos de efeito Hall, menos sujeitos ao drift que os de potenciômetro. Boa escolha para quem quer gastar pouco.",
+    "guia": "melhor-controle-para-pc",
+    "data": "2026-12-19"
+  }
+]
