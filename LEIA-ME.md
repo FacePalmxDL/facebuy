@@ -10,6 +10,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 | `python -X utf8 gerar.py build` | Gera o site em `publicar/` |
 | `python -X utf8 gerar.py verificar` | Confere as regras (sem preço da Amazon, ASINs, tamanho dos posts, declaração) |
 | `python -X utf8 gerar.py servir` | Gera e abre a prévia local na porta 8790 |
+| `python -X utf8 gerar.py publicar` | Gera, confere e envia para https://facepalmxdl.github.io/facebuy/ (1 a 2 min para atualizar) |
 | `python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "Games" --comentario "..." [--guia slug] [--cupom COD --expira AAAA-MM-DD] [--destaque]` | Inclui um achado e gera de novo |
 
 ## Onde fica cada coisa
@@ -18,7 +19,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 - `conteudo/posts/*.md` — guias. Regras de escrita em `conteudo/REGRAS-DE-CONTEUDO.md`.
 - `conteudo/achados.json` — achados curtos da página inicial. Com `expira`, o achado sai do site sozinho no dia seguinte.
 - `estatico/` — CSS, JS e logotipo.
-- `publicar/` — resultado do build; é o que vai para a hospedagem.
+- `publicar/` — resultado do build; é uma cópia de trabalho do ramo `gh-pages` do repositório https://github.com/FacePalmxDL/facebuy (não apague a pasta `.git` de dentro dela).
 
 ## Regras da Amazon que o site já cumpre
 
