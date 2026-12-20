@@ -17,7 +17,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 
 - Segunda e quinta, 9h: o Hermes escreve um guia novo da pauta (`conteudo/pauta.json`) e manda o resumo no Telegram. Responda **ok** para publicar, peça mudanças ou responda **descarta**.
 - Domingo, 8h: um robô confere se os produtos citados ainda estão à venda. Só avisa quando há problema.
-- Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>`, `gerar.py indexnow`.
+- Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>`, `gerar.py canal <slug>` (posta um guia publicado no canal https://t.me/facebuyachados; o `aprovar` já faz isso sozinho), `gerar.py indexnow`.
 
 ## Onde fica cada coisa
 
