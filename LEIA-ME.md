@@ -15,9 +15,15 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 
 ## Rotina editorial (automática)
 
-- Segunda e quinta, 9h: o Hermes escreve um guia novo da pauta (`conteudo/pauta.json`) e manda o resumo no Telegram. Responda **ok** para publicar, peça mudanças ou responda **descarta**.
-- Domingo, 8h: um robô confere se os produtos citados ainda estão à venda. Só avisa quando há problema.
-- Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>`, `gerar.py canal <slug>` (posta um guia publicado no canal https://t.me/facebuyachados; o `aprovar` já faz isso sozinho), `gerar.py indexnow`.
+- Segunda e quinta, 9h: o Hermes do **servidor Oracle** escreve um guia novo da pauta (`conteudo/pauta.json`) e manda o resumo no Telegram, mesmo com o PC desligado. Responda **ok** para publicar, peça mudanças ou responda **descarta**. A resposta é tratada lá, seguindo `ferramentas/servidor/RESPOSTAS.md`.
+- Domingo, 8h: o **PC de casa** confere se os produtos citados ainda estão à venda (a Amazon bloqueia o servidor). Só avisa quando há problema; se o PC estiver desligado, roda quando ligar.
+- Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho [--obs "..."]|aprovar|descartar <slug>`, `gerar.py canal <slug>` (posta um guia publicado no canal https://t.me/facebuyachados; o `aprovar` já faz isso sozinho), `gerar.py indexnow`, `gerar.py amazon "termo"`, `gerar.py conferir-asin B0...`, `gerar.py diagnostico [--push]`.
+
+## Servidor
+
+- Pasta `/home/ubuntu/facebuy-site` no servidor Oracle; instalação e atualização com `ferramentas/servidor/instalar.sh` (feitas pela conversa "VPS Oracle" do notebook). Envio ao GitHub por uma chave só deste repositório.
+- `local.json` (fora do Git) diz como avisar: `{"telegram": "direto"}` no servidor; no PC, sem o arquivo, os avisos vão pela ponte do NioTheBot.
+- Servidor e PC podem publicar: o `publicar` traz antes o que a outra máquina enviou. Para editar à mão no PC, rode `git pull` primeiro.
 
 ## Onde fica cada coisa
 
