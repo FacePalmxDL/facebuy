@@ -1113,7 +1113,7 @@ def enviar_telegram(texto_html: str, titulo_codigo: str, sessao: str, esperar: i
     return "na fila (o gateway entrega quando voltar)", cod
 
 
-def texto_aviso_rascunho(r: dict, lembrete: bool = False) -> str:
+def texto_aviso_rascunho(r: dict, lembrete: bool = False, obs: str = "") -> str:
     secoes = [s for s in re.findall(r"^##\s+(.+)$", r["corpo_md"], re.M) if s.strip().lower() != "fontes"]
     fontes = len(re.findall(r"^- \[.+\]\(https?://", r["corpo_md"].split("## Fontes")[-1], re.M))
     prods = "; ".join(p["nome"] for p in r["produtos"]) or "nenhum"
@@ -1121,15 +1121,16 @@ def texto_aviso_rascunho(r: dict, lembrete: bool = False) -> str:
     return (f"{cab}\n\n<b>{esc(r['titulo'])}</b>\n{esc(r['resumo'])}\n\n"
             f"<b>Seções:</b> {esc(' · '.join(secoes))}\n<b>Produtos:</b> {esc(prods)}\n"
             f"{esc(r['categoria'])} · {r['palavras']} palavras · {fontes} fontes\n\n"
-            "Responda <b>ok</b> para publicar, ou escreva o que mudar (ou <b>descarta</b>).")
+            + (f"⚠️ {esc(obs)}\n\n" if obs else "")
+            + "Responda <b>ok</b> para publicar, ou escreva o que mudar (ou <b>descarta</b>).")
 
 
-def cmd_avisar_rascunho(slug: str, lembrete: bool, seco: bool) -> int:
+def cmd_avisar_rascunho(slug: str, lembrete: bool, seco: bool, obs: str = "") -> int:
     r, probs = problemas_rascunho(slug)
     if not r or [x for x in probs if not x.startswith("aviso:")]:
         print("Rascunho com problema; corrija antes de avisar:", *probs, sep="\n  ")
         return 1
-    texto = texto_aviso_rascunho(r, lembrete)
+    texto = texto_aviso_rascunho(r, lembrete, obs)
     if seco:
         print(texto)
         return 0
@@ -1403,6 +1404,7 @@ def main() -> int:
     av.add_argument("slug")
     av.add_argument("--lembrete", action="store_true")
     av.add_argument("--seco", action="store_true", help="só mostra o texto, não envia")
+    av.add_argument("--obs", default="", help="observação para o Antonio (ex.: oferta não conferida)")
     sub.add_parser("indexnow")
     sub.add_parser("amazon").add_argument("termo")
     sub.add_parser("conferir-asin").add_argument("asins", nargs="+")
@@ -1435,7 +1437,7 @@ def main() -> int:
     if args.cmd == "verificar-rascunho":
         return cmd_verificar_rascunho(args.slug)
     if args.cmd == "avisar-rascunho":
-        return cmd_avisar_rascunho(args.slug, args.lembrete, args.seco)
+        return cmd_avisar_rascunho(args.slug, args.lembrete, args.seco, args.obs)
     if args.cmd == "aprovar":
         return cmd_aprovar(args.slug)
     if args.cmd == "descartar":
