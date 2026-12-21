@@ -94,7 +94,7 @@ def tirar_achados(ids: set[str]) -> list[str]:
             a["expira"] = ontem
             a["motivo_saida"] = "produto sem oferta na Amazon (robô semanal)"
             tirados.append(a["titulo"])
-    gerar.ACHADOS.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    gerar.ACHADOS.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return tirados
 
 
@@ -139,7 +139,7 @@ def main() -> int:
             if v["estado"] == "nao_conferido" and k in anterior:  # guarda o último estado conhecido
                 v = {**anterior[k], "ultima_falha": agora}
             anterior[k] = v
-        ESTADO.write_text(json.dumps(anterior, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        ESTADO.write_text(json.dumps(anterior, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         if para_tirar:
             tirados = tirar_achados(para_tirar)
             if tirados:

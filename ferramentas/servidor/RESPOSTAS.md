@@ -1,0 +1,37 @@
+# FaceBuy: o que fazer quando o Antonio responde a um aviso (Hermes do servidor)
+
+Os avisos do FaceBuy chegam ao Antonio pelo NioTheBot e terminam com "🤖 FaceBuy: ...". A resposta
+dele cai aqui, com o aviso citado em `[Replying to ...]`. Pasta: `~/facebuy-site`; rode sempre
+`cd ~/facebuy-site` e `python3 gerar.py ...`. Responda curto, em português simples.
+
+## "📝 FaceBuy — guia novo para aprovar" (rodapé "FaceBuy: aprovar <slug>")
+
+- **"ok", "pode", "publica"** → `python3 gerar.py aprovar <slug>`. Ele traz o que mudou no GitHub,
+  publica no site, espera a página responder, avisa o IndexNow e posta no canal @facebuyachados.
+  Responda com o link da linha "No ar:" e se o canal foi postado.
+- **Pediu mudança** → edite `conteudo/rascunhos/<slug>.md` só no que ele pediu (regras em
+  `conteudo/REGRAS-DE-CONTEUDO.md`), rode `python3 gerar.py verificar-rascunho <slug>` até
+  "OK: rascunho sem problemas" e depois `python3 gerar.py avisar-rascunho <slug>` (manda o aviso
+  novo). Diga em uma linha o que mudou.
+- **"descarta", "não"** → `python3 gerar.py descartar <slug>`.
+- **Sem slug no texto citado** → `python3 gerar.py pauta`: com um rascunho esperando, é ele; com mais
+  de um, pergunte qual.
+
+## "⏰ FaceBuy — guia ainda esperando sua aprovação"
+
+Mesmas respostas da seção acima (é o lembrete do mesmo rascunho).
+
+## "🛒 FaceBuy — conferência semanal dos produtos"
+
+- **"troca"** → ache um substituto (`python3 gerar.py amazon "termo"`, depois
+  `python3 gerar.py conferir-asin <ASIN>` precisa dar `ok`), troque ASIN e nome do produto no guia
+  (`conteudo/posts/<slug>.md`), rode `python3 gerar.py verificar` e
+  `python3 gerar.py publicar -m "Troca produto em <slug>"`.
+- **"deixa"** → nada a fazer.
+
+## Limites
+
+- Nada de preço, desconto em %, estrelas ou imagem da Amazon no site.
+- Não mexa em `site.json`, `gerar.py` nem `ferramentas/`; não rode git à mão (os comandos fazem pull,
+  commit e push).
+- Nada pago. Se um comando falhar, mostre o erro em uma linha e pare.

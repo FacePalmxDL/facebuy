@@ -7,7 +7,8 @@ Uso (na pasta do projeto):
   python -X utf8 gerar.py servir [porta]   # prévia em http://127.0.0.1:8790
   python -X utf8 gerar.py publicar [-m msg] # gera, confere e envia ao GitHub Pages
   python -X utf8 gerar.py pauta [proximo]   # pauta editorial / próximo tema
-  python -X utf8 gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar <slug>
+  python -X utf8 gerar.py verificar-rascunho|avisar-rascunho|aprovar|descartar|canal <slug>
+  python -X utf8 gerar.py amazon "termo" | conferir-asin B0... | diagnostico [--push]
   python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "..." --comentario "..." [--guia slug] [--cupom COD --cupom-regra "..."] [--expira AAAA-MM-DD]
 
 Só biblioteca padrão. Configuração em site.json; conteúdo em conteudo/.
@@ -18,6 +19,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import re
 import shutil
 import sys
@@ -30,7 +32,9 @@ CONTEUDO = RAIZ / "conteudo"
 POSTS = CONTEUDO / "posts"
 RASCUNHOS = CONTEUDO / "rascunhos"
 PAUTA = CONTEUDO / "pauta.json"
-HERMES = Path(r"F:/IA/Hermes")
+# Hermes desta máquina: F:/IA/Hermes no PC de casa, ~/.hermes no servidor (ou HERMES_HOME).
+HERMES = Path(os.environ.get("HERMES_HOME") or (r"F:/IA/Hermes" if os.name == "nt" else "~/.hermes")).expanduser()
+LOCAL = RAIZ / "local.json"  # ajustes desta máquina, fora do Git (ex.: {"telegram": "direto"})
 ACHADOS = CONTEUDO / "achados.json"
 ESTATICO = RAIZ / "estatico"
 SAIDA = RAIZ / "publicar"
@@ -743,12 +747,12 @@ def build(silencioso: bool = False) -> int:
     for caminho, conteudo in paginas:
         destino = SAIDA / caminho
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(conteudo, encoding="utf-8")
+        destino.write_text(conteudo, encoding="utf-8", newline="\n")
     for nome, conteudo in gerar_extras(cfg, posts, achados, [c for c, _ in paginas]).items():
-        (SAIDA / nome).write_text(conteudo, encoding="utf-8")
-    (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
+        (SAIDA / nome).write_text(conteudo, encoding="utf-8", newline="\n")
+    (SAIDA / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
     if cfg.get("indexnow_key"):
-        (SAIDA / f"{cfg['indexnow_key']}.txt").write_text(cfg["indexnow_key"], encoding="utf-8")
+        (SAIDA / f"{cfg['indexnow_key']}.txt").write_text(cfg["indexnow_key"], encoding="utf-8", newline="\n")
     raiz_extra = RAIZ / "estatico-raiz"  # arquivos que precisam ficar na raiz do site (verificação do Google etc.)
     if raiz_extra.exists():
         for arq in raiz_extra.iterdir():
@@ -867,14 +871,39 @@ def cmd_achado(args) -> int:
     if args.destaque:
         novo["destaque"] = True
     itens.append(novo)
-    ACHADOS.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ACHADOS.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("Achado incluído:", novo["id"])
     return build()
+
+
+def sincronizar_git() -> str | None:
+    """Traz o que outra máquina publicou antes de gerar (servidor e PC usam o mesmo repositório).
+    main: pull --rebase guardando mudanças locais; gh-pages: volta para o do GitHub (o build regenera tudo).
+    Devolve a mensagem de erro, ou None se deu certo."""
+    import subprocess
+
+    def g(pasta: Path, *a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(pasta), *a], capture_output=True, text=True, encoding="utf-8")
+    f = g(RAIZ, "pull", "--rebase", "--autostash", "origin", "main")
+    saida = (f.stdout or "") + (f.stderr or "")
+    if f.returncode or "CONFLICT" in saida.upper() or "conflito" in saida.lower():
+        g(RAIZ, "rebase", "--abort")
+        return "não consegui trazer o main do GitHub: " + saida.strip()[-300:]
+    if (SAIDA / ".git").exists():
+        e = g(SAIDA, "fetch", "-q", "origin", "gh-pages")
+        if e.returncode:
+            return "não consegui buscar o gh-pages: " + (e.stderr or "").strip()[-300:]
+        g(SAIDA, "reset", "-q", "--hard", "origin/gh-pages")
+    return None
 
 
 def cmd_publicar(mensagem: str | None) -> int:
     """Gera, confere e envia publicar/ (worktree do ramo gh-pages) para o GitHub."""
     import subprocess
+    erro = sincronizar_git()
+    if erro:
+        print("Publicação cancelada:", erro)
+        return 1
     if build():
         return 1
     problemas = [x for x in validar(carregar_config(), carregar_posts(), carregar_achados(incluir_expirados=True))
@@ -915,7 +944,7 @@ def ler_pauta() -> list[dict]:
 
 def gravar_pauta(itens: list[dict]) -> None:
     tmp = PAUTA.with_suffix(".tmp")
-    tmp.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     tmp.replace(PAUTA)
 
 
@@ -994,8 +1023,70 @@ def _caixa_telegram():
                      transmitir=lambda m, p: (_ for _ in ()).throw(RuntimeError("somente fila")))
 
 
+def config_local() -> dict:
+    try:
+        return json.loads(LOCAL.read_text(encoding="utf-8")) if LOCAL.exists() else {}
+    except ValueError:
+        return {}
+
+
+def modo_telegram() -> str:
+    """ponte = PC de casa (fila do NioTheBot com código 🔗 que volta para a conversa editorial);
+    direto = servidor (Bot API para o chat do Antonio; a resposta cai no Hermes do servidor);
+    desligado = não manda nada (testes)."""
+    m = (os.environ.get("FACEBUY_TELEGRAM") or config_local().get("telegram") or "").strip().lower()
+    if m in ("ponte", "direto", "desligado"):
+        return m
+    return "ponte" if os.name == "nt" else "direto"
+
+
+def _env_telegram() -> dict:
+    """TELEGRAM_BOT_TOKEN e TELEGRAM_HOME_CHANNEL: ambiente > arquivo de local.json > ponte/telegram.env > HERMES/.env."""
+    chaves = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_HOME_CHANNEL")
+    vals: dict[str, str] = {k: os.environ[k] for k in chaves if os.environ.get(k)}
+    extra = config_local().get("telegram_env")
+    arquivos = ([Path(extra).expanduser()] if extra else []) + [HERMES / "ponte" / "telegram.env", HERMES / ".env"]
+    for arq in arquivos:
+        if not arq.exists():
+            continue
+        for linha in arq.read_text(encoding="utf-8", errors="replace").splitlines():
+            linha = linha.strip()
+            if linha.startswith("#") or "=" not in linha:
+                continue
+            k, v = linha.split("=", 1)
+            k = k.strip().removeprefix("export ").strip()
+            v = v.strip().strip('"').strip("'")
+            if k in chaves and v and k not in vals:
+                vals[k] = v
+    return vals
+
+
+def enviar_direto(texto_html: str) -> str:
+    env = _env_telegram()
+    if not env.get("TELEGRAM_BOT_TOKEN") or not env.get("TELEGRAM_HOME_CHANNEL"):
+        return "falhou (faltam TELEGRAM_BOT_TOKEN/TELEGRAM_HOME_CHANNEL)"
+    try:
+        r = telegram_api("sendMessage", chat_id=env["TELEGRAM_HOME_CHANNEL"], text=texto_html[:4000],
+                         parse_mode="HTML", disable_web_page_preview="true")
+    except Exception as e:  # noqa: BLE001  (a mensagem do urllib não traz o token)
+        return f"falhou ({type(e).__name__})"
+    return f"entregue (message_id={r['result']['message_id']})" if r.get("ok") else f"falhou ({r.get('description')})"
+
+
+def rodape_servidor(ref: str) -> str:
+    """Instrução para o Hermes do servidor, que recebe a resposta do Antonio a este aviso."""
+    return (f"\n\n<i>🤖 {esc(ref)} · Hermes do servidor: siga "
+            f"<code>{esc(RAIZ / 'ferramentas' / 'servidor' / 'RESPOSTAS.md')}</code></i>")
+
+
 def enviar_telegram(texto_html: str, titulo_codigo: str, sessao: str, esperar: int = 90) -> tuple[str, str]:
-    """Enfileira no NioTheBot com código de resposta ligado à conversa editorial. Devolve (estado, código)."""
+    """Avisa o Antonio no Telegram. No PC: fila do NioTheBot com código de resposta ligado à conversa
+    editorial. No servidor: Bot API direto, com rodapé que diz ao Hermes de lá o que fazer. Devolve (estado, código)."""
+    modo = modo_telegram()
+    if modo == "desligado":
+        return "não enviado (FACEBUY_TELEGRAM=desligado)", ""
+    if modo == "direto":
+        return enviar_direto(texto_html + rodape_servidor(titulo_codigo)), ""
     import sqlite3
     import time
     sys.path.insert(0, str(HERMES / "ponte"))
@@ -1104,12 +1195,11 @@ def urls_do_sitemap() -> list[str]:
 
 
 def _token_bot() -> str:
-    """Token do NioTheBot, lido do arquivo da ponte (fora do Git)."""
-    arq = HERMES / "ponte" / "telegram.env"
-    for linha in arq.read_text(encoding="utf-8").splitlines():
-        if linha.startswith("TELEGRAM_BOT_TOKEN="):
-            return linha.split("=", 1)[1].strip()
-    raise RuntimeError("TELEGRAM_BOT_TOKEN não encontrado em " + str(arq))
+    """Token do NioTheBot, lido dos arquivos do Hermes desta máquina (fora do Git)."""
+    tok = _env_telegram().get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN não encontrado (ponte/telegram.env, .env do Hermes ou ambiente)")
+    return tok
 
 
 def telegram_api(metodo: str, **params) -> dict:
@@ -1161,7 +1251,7 @@ def cmd_aprovar(slug: str) -> int:
     destino = POSTS / f"{slug}.md"
     hoje_iso = hoje().isoformat()
     texto = re.sub(r'("data"\s*:\s*")\d{4}-\d{2}-\d{2}(")', rf"\g<1>{hoje_iso}\g<2>", origem.read_text(encoding="utf-8"), count=1)
-    destino.write_text(texto, encoding="utf-8")
+    destino.write_text(texto, encoding="utf-8", newline="\n")
     origem.unlink()
     marcar_pauta(slug, status="publicado", publicado_em=hoje_iso)
     rc = cmd_publicar(f"Publica: {r['titulo']}")
@@ -1192,6 +1282,102 @@ def cmd_descartar(slug: str) -> int:
     return 0
 
 
+def _baixar_amazon(url: str) -> tuple[int, str]:
+    sys.path.insert(0, str(RAIZ / "ferramentas"))
+    import checar_produtos  # noqa: E402
+    return checar_produtos.baixar(url)
+
+
+def cmd_amazon(termo: str) -> int:
+    """Acha o ASIN de um produto na busca da Amazon (para os redatores; não mostra preço)."""
+    import urllib.parse
+    try:
+        status, t = _baixar_amazon("https://www.amazon.com.br/s?k=" + urllib.parse.quote_plus(termo))
+    except Exception as e:  # noqa: BLE001
+        print(f"Busca falhou ({type(e).__name__}).")
+        return 1
+    vistos: list[str] = []
+    for m in re.finditer(r'<h2[^>]*>(.*?)</h2>', t, re.S):
+        titulo = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        j = t.rfind('data-asin="', 0, m.start())
+        asin = t[j + 11:j + 21] if j >= 0 else ""
+        if not re.fullmatch(r"B0[A-Z0-9]{8}", asin) or asin in vistos or not titulo:
+            continue
+        vistos.append(asin)
+        print(f"{asin}  {titulo[:100]}")
+        if len(vistos) >= 12:
+            break
+    if not vistos:
+        print(f"Nenhum resultado (HTTP {status}). A Amazon pode ter pedido verificação anti-robô; "
+              "confirme o ASIN com `gerar.py conferir-asin` ou deixe o produto de fora.")
+        return 1
+    return 0
+
+
+def cmd_conferir_asin(asins: list[str]) -> int:
+    """Abre /dp/ASIN e diz se existe, o título e se tem oferta nova (mesma regra do robô semanal)."""
+    sys.path.insert(0, str(RAIZ / "ferramentas"))
+    import checar_produtos  # noqa: E402
+    ruim = 0
+    for a in asins:
+        r = checar_produtos.conferir(a.strip().upper())
+        ruim += r["estado"] != "ok"
+        print(f"{a}: {r['estado']}" + (f" — {r.get('titulo')}" if r.get("titulo") else "")
+              + (f" ({r['detalhe']})" if r.get("detalhe") else ""))
+    return 1 if ruim else 0
+
+
+def cmd_diagnostico(testar_push: bool) -> int:
+    """Confere se esta máquina consegue rodar o FaceBuy sozinha. Não publica nem manda mensagem."""
+    import platform
+    import subprocess
+
+    def g(pasta: Path, *a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(pasta), *a], capture_output=True, text=True, encoding="utf-8")
+    d: dict = {"maquina": platform.node(), "sistema": f"{platform.system()} {platform.machine()}",
+               "python": sys.version.split()[0], "pasta": str(RAIZ), "hermes": str(HERMES),
+               "telegram_modo": modo_telegram()}
+    gv = subprocess.run(["git", "--version"], capture_output=True, text=True)
+    d["git"] = gv.stdout.strip()
+    d["origin_fetch"] = g(RAIZ, "remote", "get-url", "origin").stdout.strip()
+    d["origin_push"] = g(RAIZ, "remote", "get-url", "--push", "origin").stdout.strip()
+    d["main_limpo"] = not g(RAIZ, "status", "--porcelain", "--untracked-files=no").stdout.strip()
+    d["gh_pages_worktree"] = (SAIDA / ".git").exists() and g(SAIDA, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    if testar_push:
+        for nome, pasta, ramo in (("push_main", RAIZ, "main"), ("push_gh_pages", SAIDA, "gh-pages")):
+            r = g(pasta, "push", "--dry-run", "origin", ramo)
+            d[nome] = "ok" if r.returncode == 0 else ("falhou: " + (r.stderr or r.stdout).strip()[-200:])
+    env = _env_telegram()
+    d["telegram_token"] = bool(env.get("TELEGRAM_BOT_TOKEN"))
+    d["telegram_chat_antonio"] = bool(env.get("TELEGRAM_HOME_CHANNEL"))
+    cfg = carregar_config()
+    if env.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            me = telegram_api("getMe")["result"]
+            d["bot"] = "@" + me["username"]
+            if cfg.get("telegram_canal"):
+                m = telegram_api("getChatMember", chat_id=f"@{cfg['telegram_canal']}", user_id=me["id"])["result"]
+                d["canal"] = f"@{cfg['telegram_canal']}: {m['status']}, pode postar={m.get('can_post_messages')}"
+        except Exception as e:  # noqa: BLE001
+            d["bot"] = f"falhou ({type(e).__name__})"
+    sys.path.insert(0, str(RAIZ / "ferramentas"))
+    import checar_produtos  # noqa: E402
+    d["amazon_produto"] = {a: checar_produtos.conferir(a)["estado"] for a in ("B0G4SL3W21", "B09B8VGCR8")}
+    try:
+        st, t = _baixar_amazon("https://www.amazon.com.br/s?k=kindle")
+        n = len(set(re.findall(r'data-asin="(B0[A-Z0-9]{8})"', t)))
+        d["amazon_busca"] = f"HTTP {st}, {n} ASINs"
+    except Exception as e:  # noqa: BLE001
+        d["amazon_busca"] = f"falhou ({type(e).__name__})"
+    d["build"] = "ok" if build() == 0 else "falhou"
+    probs = validar(cfg, carregar_posts(), carregar_achados(incluir_expirados=True))
+    d["verificar_erros"] = [x for x in probs if not x.startswith("aviso:")]
+    d["guias"] = len(carregar_posts())
+    d["rascunhos"] = [x.stem for x in RASCUNHOS.glob("*.md")] if RASCUNHOS.exists() else []
+    print(json.dumps(d, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_servir(porta: int) -> int:
     import functools
     import http.server
@@ -1218,6 +1404,9 @@ def main() -> int:
     av.add_argument("--lembrete", action="store_true")
     av.add_argument("--seco", action="store_true", help="só mostra o texto, não envia")
     sub.add_parser("indexnow")
+    sub.add_parser("amazon").add_argument("termo")
+    sub.add_parser("conferir-asin").add_argument("asins", nargs="+")
+    sub.add_parser("diagnostico").add_argument("--push", action="store_true", help="testa permissão de envio (dry-run)")
     pb = sub.add_parser("publicar")
     pb.add_argument("-m", "--mensagem")
     s = sub.add_parser("servir")
@@ -1258,6 +1447,12 @@ def main() -> int:
         return 0
     if args.cmd == "achado":
         return cmd_achado(args)
+    if args.cmd == "amazon":
+        return cmd_amazon(args.termo)
+    if args.cmd == "conferir-asin":
+        return cmd_conferir_asin(args.asins)
+    if args.cmd == "diagnostico":
+        return cmd_diagnostico(args.push)
     return 1
 
 
