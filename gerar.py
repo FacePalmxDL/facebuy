@@ -920,7 +920,8 @@ def cmd_publicar(mensagem: str | None) -> int:
 
     git("add", "-A")
     if not git("status", "--porcelain").stdout.strip():
-        print("Nada mudou desde a última publicação.")
+        print("Nada mudou no site desde a última publicação.")
+        print(git_fonte(mensagem or "Atualiza a fonte"))
         return 0
     msg = mensagem or f"Atualiza o site ({dt.datetime.now():%Y-%m-%d %H:%M})"
     c = git("commit", "-m", msg)
@@ -1148,10 +1149,9 @@ def git_fonte(mensagem: str) -> str:
     def g(*a):
         return subprocess.run(["git", "-C", str(RAIZ), *a], capture_output=True, text=True, encoding="utf-8")
     g("add", "-A")
-    if not g("status", "--porcelain").stdout.strip():
-        return "fonte sem mudanças"
-    g("commit", "-m", mensagem)
-    e = g("push", "-q", "origin", "main")
+    if g("status", "--porcelain").stdout.strip():
+        g("commit", "-m", mensagem)
+    e = g("push", "-q", "origin", "main")  # também envia commits locais ainda não enviados
     return "fonte enviada" if e.returncode == 0 else f"fonte: push falhou ({e.stderr.strip()[:120]})"
 
 
