@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://facepalmxdl.github.io/facebuy/sitemap.xml
+Sitemap: https://facebuy.pages.dev/sitemap.xml

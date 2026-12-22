@@ -1,190 +1,77 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>(function(novo,antigos){var aqui=location.origin+location.pathname;antigos.forEach(function(a){if((aqui+'/').indexOf(a+'/')!==0)return;var para=novo+(aqui.slice(a.length)||'/')+location.search+location.hash;document.documentElement.setAttribute('data-mudou','');location.replace(para);addEventListener('DOMContentLoaded',function(){var p=document.createElement('p'),l=document.createElement('a');p.className='mudou';p.textContent='O FaceBuy mudou de endereço. ';l.href=para;l.textContent='Abrir esta página no endereço novo';p.appendChild(l);document.body.prepend(p)})})})("https://facebuy.pages.dev",["https://facepalmxdl.github.io/facebuy"])</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscar · FaceBuy</title>
 <meta name="description" content="Busca nos achados e guias do FaceBuy.">
-<meta name="robots" content="noindex,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buscar">
 <meta property="og:description" content="Busca nos achados e guias do FaceBuy.">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="FaceBuy">
-<meta property="og:image" content="https://facepalmxdl.github.io/facebuy/assets/og/facebuy.png">
+<meta name="robots" content="noindex,follow">
+<meta property="og:image" content="https://facebuy.pages.dev/assets/og/facebuy.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Buscar">
 <meta name="twitter:card" content="summary_large_image">
-
-<meta name="theme-color" content="#4f46e5">
-
+<meta name="referrer" content="origin">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111319" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/icone-192.png">
 <link rel="alternate" type="application/rss+xml" title="FaceBuy" href="../feed.xml">
-<link rel="stylesheet" href="../assets/site.css?v=058a0b99">
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="../assets/site.css?v=fc6495d7">
 </head>
-<body data-raiz="../">
+<body data-raiz="../" data-ga="G-0MHVQ3SN2Z" data-gc="facebuy" data-pagina="/busca/">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="../" aria-label="FaceBuy, página inicial">
-      <img src="../assets/logo.svg" alt="" width="34" height="34"><span>Face<b>Buy</b></span>
+      <img src="../assets/logo.svg" alt="" width="30" height="30"><span>FaceBuy</span>
     </a>
-    <form class="busca" action="../busca/" method="get" role="search">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" placeholder="O que você quer comprar?" aria-label="Buscar no FaceBuy" autocomplete="off">
-    </form>
-    <nav class="menu" aria-label="Principal"><a href="../guias/">Guias</a><a href="../achados/">Achados</a><a href="../como-funciona/">Como escolhemos</a></nav>
+    <nav class="nav" aria-label="Principal">
+      <details class="menu">
+        <summary><span class="so-largo">Assuntos</span><span class="so-estreito">Menu</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="painel">
+          <ul><li><a href="../categoria/dicas-de-compra/">Dicas de compra</a></li><li><a href="../categoria/pc-e-hardware/">PC e Hardware</a></li><li><a href="../categoria/casa-e-rede/">Casa e Rede</a></li><li><a href="../categoria/celular-e-energia/">Celular e energia</a></li><li><a href="../categoria/audio-e-tv/">Áudio e TV</a></li><li><a href="../categoria/dispositivos/">Kindle e Alexa</a></li><li><a href="../categoria/games/">Games</a></li><li><a href="../categoria/casa-e-cozinha/">Casa e clima</a></li><li><a href="../guias/">Todos os guias</a></li></ul>
+          <ul class="so-estreito"><li><a href="../comparar/">Comparar</a></li><li><a href="../achados/">Achados</a></li><li><a href="../como-funciona/">Como escolhemos</a></li></ul>
+        </div>
+      </details>
+      <span class="so-largo nav-links"><a href="../comparar/">Comparar</a><a href="../achados/">Achados</a><a href="../como-funciona/">Como escolhemos</a></span>
+    </nav>
+    
   </div>
-  <nav class="cats" aria-label="Assuntos"><div class="cats-in"><a href="../categoria/dicas-de-compra/">Dicas de compra</a><a href="../categoria/pc-e-hardware/">PC e Hardware</a><a href="../categoria/casa-e-rede/">Casa e Rede</a><a href="../categoria/audio-e-tv/">Áudio e TV</a><a href="../categoria/dispositivos/">Kindle e Alexa</a><a href="../categoria/games/">Games</a><a href="../categoria/casa-e-cozinha/">Casa e Cozinha</a></div></nav>
 </header>
-<main id="conteudo">
-<div class="grade">
-  <section class="feed">
-    <header class="cabeca"><h1>Buscar</h1><p id="busca-status">Digite na busca acima o que você quer comprar.</p></header>
-    <div class="lista" id="resultados"></div>
-    <div id="busca-sugestoes"><h2>Todos os guias</h2><div class="lista"><article class="card card-post" data-cat="casa-e-cozinha">
-  <div class="tile" style="--c:#a16207"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12"/><path d="M7 16c0 2-2 2-2 4M12 16c0 2-1 2-1 4M17 16c0 2 2 2 2 4"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#a16207">Casa e Cozinha</p>
-    <h3><a class="card-link" href="../p/ar-condicionado-climatizador-ou-ventilador/">Ar-condicionado inverter, climatizador ou ventilador: o que resolve o seu calor</a></h3>
-    <p class="card-texto">Ventilador refresca você, climatizador só funciona com ar seco e o ar-condicionado é o único que baixa a temperatura. Veja BTUs, etiqueta do Inmetro e instalação.</p>
-    <p class="card-info">Comparativo · 6 min · <time datetime="2026-12-20">20 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="casa-e-rede">
-  <div class="tile" style="--c:#15803d"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#15803d">Casa e Rede</p>
-    <h3><a class="card-link" href="../p/roteador-wifi-6-ou-mesh/">Wi-Fi 6, Wi-Fi 7 ou mesh: o que comprar para a sua casa</a></h3>
-    <p class="card-texto">Quando o roteador da operadora basta, o que muda de verdade no Wi-Fi 6, 6E e 7, e quando um kit mesh com cabo resolve a casa toda.</p>
-    <p class="card-info">Guia · 7 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="audio-e-tv">
-  <div class="tile" style="--c:#c2410c"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/><path d="M6 19h12"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#c2410c">Áudio e TV</p>
-    <h3><a class="card-link" href="../p/como-escolher-soundbar/">Soundbar: o que olhar antes de comprar</a></h3>
-    <p class="card-texto">Canais, subwoofer, Dolby Atmos real ou virtual, HDMI eARC, passthrough e tamanho da sala: o que conferir para não pagar por recurso que sua TV nem vai usar.</p>
-    <p class="card-info">Guia · 7 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="pc-e-hardware">
-  <div class="tile" style="--c:#0e7490"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M5 17v2M8 17v2M11 17v2"/><rect x="6" y="10" width="5" height="4"/><rect x="14" y="10" width="4" height="4"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#0e7490">PC e Hardware</p>
-    <h3><a class="card-link" href="../p/como-escolher-ssd-nvme/">SSD NVMe: como escolher sem pagar a mais</a></h3>
-    <p class="card-texto">PCIe 3, 4 ou 5? DRAM ou HMB? TLC ou QLC? O que muda no uso real, como conferir se o SSD serve no seu PC, notebook ou PS5 e quais modelos valem olhar.</p>
-    <p class="card-info">Guia · 7 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="dispositivos">
-  <div class="tile" style="--c:#7c3aed"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 9.5h8M8 13h5"/><circle cx="12" cy="18" r="1"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#7c3aed">Kindle e Alexa</p>
-    <h3><a class="card-link" href="../p/qual-kindle-comprar/">Qual Kindle comprar: guia da linha vendida no Brasil em 2026</a></h3>
-    <p class="card-texto">Kindle básico, Paperwhite, Colorsoft ou Scribe? O que muda entre os oito modelos vendidos no Brasil e qual faz sentido para cada tipo de leitor.</p>
-    <p class="card-info">Guia · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="dicas-de-compra">
-  <div class="tile" style="--c:#4f46e5"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="m7.500 5.500 9 5"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#4f46e5">Dicas de compra</p>
-    <h3><a class="card-link" href="../p/amazon-prime-vale-a-pena/">Prime vale a pena? O que vem incluído no Brasil</a></h3>
-    <p class="card-texto">Frete grátis, Prime Video com anúncios, música, leitura, jogos e ofertas: o que a assinatura inclui hoje no Brasil, o que fica de fora e para quem compensa.</p>
-    <p class="card-info">Guia · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="casa-e-rede">
-  <div class="tile" style="--c:#15803d"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3"/><path d="m11 9-2.5 3.5h4L10 16"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#15803d">Casa e Rede</p>
-    <h3><a class="card-link" href="../p/nobreak-para-pc-e-roteador/">Nobreak para PC e roteador: como dimensionar sem errar</a></h3>
-    <p class="card-texto">VA não é watt, onda senoidal importa para fonte PFC ativo e roteador de 12 V dura mais num mini nobreak. Veja como escolher o tamanho certo.</p>
-    <p class="card-info">Guia · 7 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="audio-e-tv">
-  <div class="tile" style="--c:#c2410c"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/><path d="M6 19h12"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#c2410c">Áudio e TV</p>
-    <h3><a class="card-link" href="../p/jbl-bar-1000-mk2-ou-1300x-mk2/">JBL Bar 1000MK2 ou Bar 1300XMK2: qual faz sentido para a sua sala</a></h3>
-    <p class="card-texto">As duas soundbars da JBL têm traseiras destacáveis com bateria e Dolby Atmos. Veja o que muda entre 7.1.4 e 11.1.4, subwoofer e tamanho, e para quem cada uma vale.</p>
-    <p class="card-info">Comparativo · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="pc-e-hardware">
-  <div class="tile" style="--c:#0e7490"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#0e7490">PC e Hardware</p>
-    <h3><a class="card-link" href="../p/fonte-para-pc-potencia-e-80-plus/">Fonte de PC: potência certa e o que o 80 Plus quer dizer</a></h3>
-    <p class="card-texto">Como calcular o consumo do PC, quanta margem deixar, o que mudam o ATX 3.1 e o 12V-2x6, o que 80 Plus e Cybenetics medem e um exemplo com RTX 3080.</p>
-    <p class="card-info">Guia · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="dispositivos">
-  <div class="tile" style="--c:#7c3aed"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 7v9c0 2 3.6 3.5 8 3.5s8-1.500 8-3.500V7"/><path d="M4 13c1.500 1.600 4.500 2.500 8 2.500s6.500-.9 8-2.500"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#7c3aed">Kindle e Alexa</p>
-    <h3><a class="card-link" href="../p/qual-echo-alexa-escolher/">Echo Pop, Echo Dot ou Echo Show: qual Alexa escolher</a></h3>
-    <p class="card-texto">Echo Pop, novo Echo Dot, Echo Dot Max ou Echo Show? Compare som, tela, hub de casa inteligente e uso no quarto, já com a Alexa+ funcionando no Brasil.</p>
-    <p class="card-info">Guia · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="games">
-  <div class="tile" style="--c:#be123c"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#be123c">Games</p>
-    <h3><a class="card-link" href="../p/melhor-controle-para-pc/">Controle para jogar no PC: Xbox, DualSense ou 8BitDo?</a></h3>
-    <p class="card-texto">Xbox, DualSense ou 8BitDo no PC? Comparamos compatibilidade com Windows e Steam, conexão, gatilhos, giroscópio, drift, bateria e latência.</p>
-    <p class="card-info">Comparativo · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="dicas-de-compra">
-  <div class="tile" style="--c:#4f46e5"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="m20.500 20.500-5-5"/><path d="M8 13l5-5"/><circle cx="8.500" cy="8.500" r=".6"/><circle cx="12.500" cy="12.500" r=".6"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#4f46e5">Dicas de compra</p>
-    <h3><a class="card-link" href="../p/como-saber-se-promocao-e-verdadeira/">Como saber se uma promoção é de verdade</a></h3>
-    <p class="card-texto">Histórico de preço, cupom que não entra, vendedor parceiro, frete e Pix x parcelado: como separar desconto real da velha &quot;metade do dobro&quot;.</p>
-    <p class="card-info">Guia · 7 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article><article class="card card-post" data-cat="dicas-de-compra">
-  <div class="tile" style="--c:#4f46e5"><svg class="tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></div>
-  <div class="card-corpo">
-    <p class="card-cat" style="--c:#4f46e5">Dicas de compra</p>
-    <h3><a class="card-link" href="../p/calendario-de-promocoes-no-brasil/">Calendário de promoções: quando costuma valer a pena comprar</a></h3>
-    <p class="card-texto">As datas de promoção de 2026 conferidas na imprensa, o que costuma acontecer em 2027 e como usar cada uma sem cair em desconto de fachada.</p>
-    <p class="card-info">Guia · 6 min · <time datetime="2026-12-19">19 dez 2026</time></p>
-  </div>
-</article></div></div>
-  </section>
-  <aside class="lateral">
-  <section class="caixa">
-    <h2>Guias recentes</h2>
-    <ul class="lista-links"><li><a href="../p/ar-condicionado-climatizador-ou-ventilador/">Ar-condicionado inverter, climatizador ou ventilador: o que resolve o seu calor</a></li><li><a href="../p/roteador-wifi-6-ou-mesh/">Wi-Fi 6, Wi-Fi 7 ou mesh: o que comprar para a sua casa</a></li><li><a href="../p/como-escolher-soundbar/">Soundbar: o que olhar antes de comprar</a></li><li><a href="../p/como-escolher-ssd-nvme/">SSD NVMe: como escolher sem pagar a mais</a></li><li><a href="../p/qual-kindle-comprar/">Qual Kindle comprar: guia da linha vendida no Brasil em 2026</a></li><li><a href="../p/amazon-prime-vale-a-pena/">Prime vale a pena? O que vem incluído no Brasil</a></li></ul>
-  </section>
-  <section class="caixa">
-    <h2>Por que não tem preço aqui?</h2>
-    <p>Porque ele muda toda hora. O botão leva à página do produto, onde o valor é o de agora.</p>
-    <a href="../como-funciona/">Como escolhemos</a>
-  </section>
-  <section class="caixa caixa-aviso">
-    <p><span class="publi">publi</span> marca links de afiliado. O preço é o mesmo e o FaceBuy pode receber comissão da loja.</p>
-  </section>
-</aside>
+<main id="conteudo" tabindex="-1">
+<div class="largura estreita">
+<header class="abre"><h1>Buscar</h1><form class="busca busca-grande" action="../busca/" method="get" role="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" placeholder="Ex.: roteador, Kindle" aria-label="Buscar um guia" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Buscar</button></form></header>
+<p id="busca-status" role="status"></p>
+<ul class="itens" id="resultados"></ul>
+<section id="sem-busca"><h2>Escolha pelo assunto</h2><ul class="assuntos"><li><a href="../categoria/dicas-de-compra/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Dicas de compra</span></a></li><li><a href="../categoria/pc-e-hardware/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>PC e Hardware</span></a></li><li><a href="../categoria/casa-e-rede/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><span>Casa e Rede</span></a></li><li><a href="../categoria/celular-e-energia/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.500" y="4.500" width="11" height="17" rx="2.500"/><path d="M10 4.500v-2h4v2"/><path d="m12.700 8.500-2.700 4.300h4l-2.700 4.200"/></svg><span>Celular e energia</span></a></li><li><a href="../categoria/audio-e-tv/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/><path d="M6 19h12"/></svg><span>Áudio e TV</span></a></li><li><a href="../categoria/dispositivos/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 9.5h8M8 13h5"/><circle cx="12" cy="18" r="1"/></svg><span>Kindle e Alexa</span></a></li><li><a href="../categoria/games/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 10.5v3M5.5 12h3"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></svg><span>Games</span></a></li><li><a href="../categoria/casa-e-cozinha/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12"/><path d="M7 16c0 2-2 2-2 4M12 16c0 2-1 2-1 4M17 16c0 2 2 2 2 4"/></svg><span>Casa e clima</span></a></li></ul></section>
 </div>
 </main>
 <footer class="rodape">
   <div class="rodape-in">
-    <div>
-      <p class="rodape-marca">Face<b>Buy</b></p>
-      <p>Achados selecionados e guias de compra explicados: o que olhar antes de comprar tecnologia, casa, áudio e games.</p>
-      <p class="declaracao"><strong>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</strong>
-      Links marcados com <span class="publi">publi</span> são de afiliado: o preço para você é o mesmo.</p>
-    </div>
-    <nav aria-label="Institucional">
+    <nav aria-label="Rodapé">
       <a href="../sobre/">Sobre</a>
       <a href="../como-funciona/">Como escolhemos</a>
       <a href="../privacidade/">Privacidade</a>
-      <a href="../contato/">Contato</a>
+      
       <a href="https://t.me/facebuyachados" rel="noopener">Canal no Telegram</a>
       <a href="../feed.xml">RSS</a>
+      <button type="button" class="mudar-cookies" hidden>Mudar a escolha dos cookies</button>
     </nav>
+    <p><strong>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</strong>
+    Links marcados com <span class="publi">publi</span> são de afiliado: o preço para você é o mesmo.</p>
+    
+    <p>Preço e estoque mudam a toda hora. Confira na página da loja antes de comprar. © 2026 FaceBuy</p>
   </div>
-  <p class="copy">© 2026 FaceBuy. Preços e disponibilidade mudam a todo momento: confira sempre na página da loja antes de comprar.</p>
 </footer>
-<script src="../assets/site.js?v=058a0b99" defer></script>
+<script src="../assets/medicao.js?v=fc6495d7" defer></script>
+<script src="../assets/site.js?v=fc6495d7" defer></script>
 </body>
 </html>
