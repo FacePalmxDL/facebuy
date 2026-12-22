@@ -6,6 +6,9 @@
   "categoria": "Dispositivos Amazon",
   "tipo": "guia",
   "resumo": "Echo Pop, novo Echo Dot, Echo Dot Max ou Echo Show? Compare som, tela, hub de casa inteligente e uso no quarto, já com a Alexa+ funcionando no Brasil.",
+  "curto": "Alexa",
+  "icone": "alexa",
+  "busca": ["assistente de voz", "caixa de som inteligente", "casa inteligente", "casa conectada", "despertador", "presente"],
   "produtos": [
     {"asin": "B09ZXN77L2", "nome": "Echo Pop (branco)", "para_quem": "Quem quer a primeira Alexa para um cômodo pequeno e vai usar só lâmpadas e tomadas Wi-Fi."},
     {"asin": "B0GMKBR3QH", "nome": "Echo Dot, geração 2026 (grafite)", "para_quem": "Quem quer uma Alexa para qualquer cômodo, com som melhor que o do Pop e hub de casa inteligente embutido."},
@@ -92,9 +95,9 @@ Qualquer Echo toca alarme, mas ver a hora no escuro ajuda. O Echo Show 5 mostra 
 
 ## Perguntas rápidas
 
-**Precisa de internet?** Sim. Os Echo dependem do Wi-Fi para quase tudo, inclusive para responder perguntas.
+**Precisa de internet?** Sim. Os Echo dependem do Wi-Fi para quase tudo, inclusive para responder perguntas. Se o sinal não chega bem no cômodo, resolva isso antes: veja [Wi-Fi 6, Wi-Fi 7 ou mesh](../roteador-wifi-6-ou-mesh/).
 
-**Serve como caixa de som do celular?** Sim. Dá para parear o celular por Bluetooth e tocar o áudio dele no Echo.
+**Serve como caixa de som do celular?** Sim. Dá para parear o celular por Bluetooth e tocar o áudio dele no Echo. Para o som da TV, o caminho é uma [soundbar](../como-escolher-soundbar/).
 
 **Funciona com Spotify?** Sim. Segundo a Amazon, a Alexa+ trabalha com Amazon Music, Spotify, Deezer, Apple Music e outros serviços.
 

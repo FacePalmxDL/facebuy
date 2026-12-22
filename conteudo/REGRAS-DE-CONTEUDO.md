@@ -1,6 +1,6 @@
 # Regras de conteúdo — site FaceBuy
 
-O FaceBuy é um site de achados e guias de compra no estilo Promobit, mantido por Antonio, que vai se inscrever no Programa de Associados Amazon (Brasil) com ele. A Amazon só aprova sites com conteúdo **original, útil e bem desenvolvido mesmo sem os links** (mínimo de 10 posts, recentes). Todo post deve cumprir as regras abaixo.
+O FaceBuy é um site de achados e guias de compra. Todo texto precisa ser **original, útil e bem desenvolvido mesmo sem os links**. Todo post deve cumprir as regras abaixo.
 
 ## Formato do arquivo
 
@@ -26,6 +26,16 @@ Corpo em Markdown...
 - `categoria`: exatamente uma de `Dicas de compra`, `PC e Hardware`, `Casa e Rede` (rede, energia, segurança), `Casa e Cozinha` (eletroportáteis, climatização, limpeza), `Áudio e TV`, `Dispositivos Amazon`, `Games`.
 - `tipo`: `guia` ou `comparativo`.
 - `produtos`: 0 a 5 itens. Só ASINs conferidos (veja abaixo).
+- A lista `produtos` vira sozinha o quadro **Resposta rápida** no começo do guia, na mesma ordem. Ponha primeiro o que serve para mais gente e escreva `para_quem` como resposta completa.
+
+Campos opcionais, logo depois de `resumo` (sem eles o guia funciona do mesmo jeito):
+
+- `titulo_google`: título de até 60 letras para o Google, quando o título do guia passa disso.
+- `descricao_google`: descrição de até 160 letras, quando o resumo passa disso.
+- `curto`: nome de até 22 letras para o atalho da página inicial (ex.: "Kindle"). Só nos guias mais procurados.
+- `icone`: um dos desenhos de `ICONES` em `gerar.py` (ex.: `ssd`, `bateria`, `lampada`, `cartao`). Sem ele, vale o da categoria.
+- `busca`: palavras que as pessoas digitam e que não estão no título (ex.: ["queda de luz", "chuva"]).
+- `atualizado`: data (AAAA-MM-DD) da última revisão de um guia já publicado.
 
 ## Corpo (Markdown suportado)
 
@@ -48,6 +58,8 @@ Corpo em Markdown...
 6. **Tamanho:** 700 a 1.200 palavras de corpo. Estrutura útil: para quem é, o que importa na escolha, armadilhas, recomendação por perfil, perguntas rápidas.
 7. Não usar a palavra "Amazon" em títulos de forma que pareça site oficial; nada de logotipo da Amazon. Citar "na Amazon" como loja é permitido.
 8. Não prometer resultado nem usar urgência falsa ("corre que acaba").
+9. **Não pedir apoio pelos links** ("compre por aqui e ajude o site"): a Amazon proíbe. Também não pedir para amigos ou parentes comprarem pelos links.
+10. Superlativo só com fonte ("o mais rápido", "o melhor da categoria"). Sem fonte, diga para quem serve.
 
 ## Conferir ASIN
 

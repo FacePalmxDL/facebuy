@@ -6,6 +6,10 @@
   "categoria": "Dispositivos Amazon",
   "tipo": "guia",
   "resumo": "Kindle básico, Paperwhite, Colorsoft ou Scribe? O que muda entre os oito modelos vendidos no Brasil e qual faz sentido para cada tipo de leitor.",
+  "curto": "Kindle",
+  "icone": "leitor",
+  "titulo_google": "Qual Kindle comprar em 2026: todos os modelos comparados",
+  "busca": ["leitor digital", "livro", "ler", "ebook", "paperwhite", "scribe", "colorsoft", "presente", "estudar", "pdf"],
   "produtos": [
     {"asin": "B0G4SL3W21", "nome": "Kindle 16 GB (2026)", "para_quem": "Para quem lê de vez em quando, quer o aparelho mais leve e compacto da linha e não precisa de luz quente nem de proteção contra água."},
     {"asin": "B0GV5VHTL6", "nome": "Kindle Paperwhite 16 GB (2026)", "para_quem": "Para quem lê bastante, inclusive à noite ou perto da água, e quer tela de 7 polegadas com luz quente e bateria longa."},
@@ -87,7 +91,9 @@ O [Kindle Scribe](amazon:B0FC1PBJRB) traz tela de 11 polegadas, caneta na caixa 
 
 ## Perguntas rápidas
 
-**Preciso de assinatura para usar o Kindle?** Não. Você pode comprar e-books avulsos. A assinatura de leitura Kindle+ (antigo Kindle Unlimited) é opcional, e quem já é Prime tem acesso ao catálogo rotativo do Prime Reading.
+**Preciso de assinatura para usar o Kindle?** Não. Você pode comprar e-books avulsos. A assinatura de leitura Kindle+ (antigo Kindle Unlimited) é opcional, e quem já é Prime tem acesso ao catálogo rotativo do Prime Reading (veja [o que mais o Prime inclui](../amazon-prime-vale-a-pena/)).
+
+**Tem época melhor para comprar?** Os aparelhos da Amazon costumam entrar nas campanhas grandes do ano. As datas estão no nosso [calendário de promoções](../calendario-de-promocoes-no-brasil/).
 
 **O Kindle básico serve para quadrinhos e PDF?** Funciona, mas a tela de 6 polegadas é pequena para páginas com muita informação. Para mangá em preto e branco, o Paperwhite de 7 polegadas é mais confortável; para PDF, o ideal é o Scribe.
 

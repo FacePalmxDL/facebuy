@@ -6,6 +6,9 @@
   "categoria": "Casa e Rede",
   "tipo": "guia",
   "resumo": "VA não é watt, onda senoidal importa para fonte PFC ativo e roteador de 12 V dura mais num mini nobreak. Veja como escolher o tamanho certo.",
+  "curto": "Nobreak",
+  "icone": "bateria",
+  "busca": ["queda de luz", "falta de energia", "acabou a luz", "ups", "estabilizador", "filtro de linha", "raio", "chuva", "bateria"],
   "produtos": [
     {"asin": "B0H4S2MGXZ", "nome": "Intelbras EFB 12NET (fonte nobreak 12 V 1,5 A)", "para_quem": "Quem só quer manter roteador ou ONT de 12 V ligados quando a luz cai."},
     {"asin": "B0C9X9Z65V", "nome": "Nobreak SMS Lite 600 VA (entrada bivolt)", "para_quem": "Roteador, modem e PC simples sem fonte PFC ativo, num orçamento de entrada."},
@@ -48,7 +51,7 @@ Quando a energia cai, o nobreak passa a gerar a tensão a partir da bateria. Mod
 
 Isso pesa para fontes com **PFC ativo**, comuns em PCs atuais. Uma nota técnica da APC explica que esse tipo de fonte pode puxar um pico de corrente quando o nobreak passa para a bateria e sobrecarregá-lo; nesses casos, a fabricante recomenda nobreak de onda senoidal pura. Nem toda fonte PFC ativo dá problema, mas o risco aparece justamente quando você precisa do nobreak.
 
-Regra prática: PC com fonte PFC ativo (procure "Active PFC" na etiqueta ou na ficha da fonte) pede nobreak senoidal. A Intelbras indica os modelos ATTIV Seno e Gamer Ultimate para esse tipo de fonte.
+Regra prática: PC com fonte PFC ativo (procure "Active PFC" na etiqueta ou na ficha da fonte) pede nobreak senoidal. O que mais olhar na fonte está no guia de [potência e 80 Plus](../fonte-para-pc-potencia-e-80-plus/). A Intelbras indica os modelos ATTIV Seno e Gamer Ultimate para esse tipo de fonte.
 
 ## Bivolt, tensão de saída e tomadas
 
@@ -68,7 +71,7 @@ Roteador e ONT (o aparelho de fibra da operadora) consomem pouco, e muitos funci
 
 A Intelbras EFB 12NET é um exemplo: entrada bivolt automática, saída de 12 V com até 1,5 A (18 W), dois conectores P4 e bateria de lítio interna. A Intelbras estima até 4 horas de autonomia, variando conforme o aparelho ligado. Atenção a um detalhe da ficha: as duas saídas **dividem** os 1,5 A. Se a ONT pede 1 A e o roteador mais 1 A, a soma passa do limite.
 
-Antes de comprar qualquer mini nobreak, confira na fonte original a tensão, a corrente, o tamanho do conector e a polaridade. E lembre que ele mantém só os equipamentos da sua casa: se a queda de energia derrubar equipamentos da operadora na rua, a internet cai do mesmo jeito.
+Antes de comprar qualquer mini nobreak, confira na fonte original a tensão, a corrente, o tamanho do conector e a polaridade. E lembre que ele mantém só os equipamentos da sua casa: se a queda de energia derrubar equipamentos da operadora na rua, a internet cai do mesmo jeito. E, se o problema é sinal fraco mesmo com luz, o caminho é o guia de [Wi-Fi e mesh](../roteador-wifi-6-ou-mesh/).
 
 ## Filtro de linha, DPS e nobreak
 

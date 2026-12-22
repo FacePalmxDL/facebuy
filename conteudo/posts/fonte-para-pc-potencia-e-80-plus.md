@@ -6,6 +6,8 @@
   "categoria": "PC e Hardware",
   "tipo": "guia",
   "resumo": "Como calcular o consumo do PC, quanta margem deixar, o que mudam o ATX 3.1 e o 12V-2x6, o que 80 Plus e Cybenetics medem e um exemplo com RTX 3080.",
+  "icone": "raio",
+  "busca": ["fonte de alimentação", "watts", "rtx", "montar pc", "pc gamer", "psu", "computador"],
   "produtos": [
     {"asin": "B0DPR6X7JX", "nome": "Corsair RM750e (2025) 750 W", "para_quem": "Quem tem placa de vídeo na faixa de 300 W, como a RTX 3080, e quer uma ATX 3.1 silenciosa sem exagerar na potência."},
     {"asin": "B0CB9MSJ5N", "nome": "MSI MAG A850GL PCIE5 850 W", "para_quem": "Quem quer 850 W totalmente modular, com quatro conectores PCIe de 8 pinos para placas que pedem vários cabos."},
@@ -74,7 +76,7 @@ E na conta de luz? Com 545 W de consumo, uma fonte no mínimo do Gold (90% a mei
 
 - Potência "de pico" ou "máxima" no anúncio, em vez de potência contínua.
 - Selo de eficiência que não aparece no banco de dados da certificadora.
-- Chave seletora 110/220 V, sinal de PFC passivo. Fontes com PFC ativo aceitam de 100 a 240 V sozinhas.
+- Chave seletora 110/220 V, sinal de PFC passivo. Fontes com PFC ativo aceitam de 100 a 240 V sozinhas (e pedem cuidado na hora de escolher o [nobreak](../nobreak-para-pc-e-roteador/)).
 - Nenhuma lista de proteções. Procure OCP, OVP, UVP, SCP, OPP e OTP.
 - Poucos conectores PCIe, compensados com adaptadores.
 - Garantia curta.
@@ -115,6 +117,8 @@ Os prazos de garantia abaixo são os informados pelos fabricantes e podem variar
 **Uma fonte de 650 W segura uma RTX 3080?** A NVIDIA diz que uma potência menor pode funcionar, dependendo do resto do PC, mas recomenda 750 W. No limite, os picos podem desligar a máquina.
 
 **Fonte maior gasta mais energia?** Não. A fonte entrega o que o PC pede; o que muda é a eficiência em cada faixa de carga.
+
+Se a ideia do upgrade é deixar o PC mais rápido, veja também o guia de [SSD NVMe](../como-escolher-ssd-nvme/).
 
 ## Fontes
 

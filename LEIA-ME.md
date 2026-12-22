@@ -1,6 +1,6 @@
 # FaceBuy — site de achados e guias de compra
 
-Site estático no estilo Promobit, feito para a nova inscrição no Programa de Associados Amazon.
+Site estático de guias de compra e achados, em português simples.
 Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:8790/.
 
 ## Comandos (nesta pasta)
@@ -29,6 +29,9 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 
 - `site.json` — nome, endereço publicado (`url`), **ID de associado** (`amazon_tag`) e e-mail de contato.
 - `conteudo/posts/*.md` — guias. Regras de escrita em `conteudo/REGRAS-DE-CONTEUDO.md`.
+- `conteudo/vitrine.json` — os 3 guias em destaque no alto da página inicial, com data de início (`de`) e fim (`ate`).
+- `conteudo/sinonimos.json` — palavras que a busca trata como iguais (ex.: "barra de som" = soundbar).
+- `estatico/og/` — imagem que aparece ao compartilhar um link; guia sem imagem própria usa a da categoria (`ferramentas/gerar_imagens.py`).
 - `conteudo/achados.json` — achados curtos da página inicial. Com `expira`, o achado sai do site sozinho no dia seguinte.
 - `estatico/` — CSS, JS e logotipo.
 - `publicar/` — resultado do build; é uma cópia de trabalho do ramo `gh-pages` do repositório https://github.com/FacePalmxDL/facebuy (não apague a pasta `.git` de dentro dela).

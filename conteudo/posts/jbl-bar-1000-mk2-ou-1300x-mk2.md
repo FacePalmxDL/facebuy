@@ -6,6 +6,9 @@
   "categoria": "Áudio e TV",
   "tipo": "comparativo",
   "resumo": "As duas soundbars da JBL têm traseiras destacáveis com bateria e Dolby Atmos. Veja o que muda entre 7.1.4 e 11.1.4, subwoofer e tamanho, e para quem cada uma vale.",
+  "icone": "som",
+  "titulo_google": "JBL Bar 1000MK2 ou 1300XMK2: qual serve para a sua sala",
+  "busca": ["soundbar", "home theater", "som da tv", "caixa de som para tv", "cinema em casa"],
   "produtos": [
     {"asin": "B0FPRN2K78", "nome": "JBL Bar 1000MK2 (7.1.4)", "para_quem": "Salas pequenas e médias e TVs de até 55 polegadas, para quem quer surround real sem passar fio até o sofá."},
     {"asin": "B0FZLCK7GR", "nome": "JBL Bar 1300XMK2 (11.1.4)", "para_quem": "Salas grandes ou integradas e TVs de 65 polegadas ou mais, para quem quer mais volume, mais canais e grave mais fundo."}
@@ -15,6 +18,8 @@
 A JBL renovou em 2025 sua linha de soundbars com caixas traseiras destacáveis. As duas maiores dessa geração MK2 miram quem quer som surround de verdade sem passar fio até o fundo da sala. A [JBL Bar 1000MK2](amazon:B0FPRN2K78) é a intermediária-alta; a [JBL Bar 1300XMK2](amazon:B0FZLCK7GR) é o topo da linha. A ideia é a mesma. O que muda é a escala.
 
 Antes de comparar, um detalhe de nome. Em vários mercados, a JBL vende a **Bar 1300MK2**, com um subwoofer compacto de dois alto-falantes de 8 polegadas. A versão listada no site brasileiro da JBL, e a que aparece na Amazon brasileira, é a **Bar 1300XMK2**, com subwoofer de 12 polegadas. A barra e as caixas traseiras são as mesmas. Este comparativo trata da 1300XMK2.
+
+Se você ainda está decidindo se precisa de caixas traseiras, comece pelo guia de [como escolher uma soundbar](../como-escolher-soundbar/).
 
 ## As diferenças em uma tabela
 

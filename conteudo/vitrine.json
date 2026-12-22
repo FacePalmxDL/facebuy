@@ -1,0 +1,67 @@
+[
+  {
+    "titulo": "Para este verão",
+    "texto": "Calor, chuva forte e tempo para ler.",
+    "ate": "2027-01-10",
+    "guias": [
+      {
+        "guia": "ar-condicionado-climatizador-ou-ventilador",
+        "motivo": "No litoral, climatizador decepciona. Veja o que resolve o calor da sua casa."
+      },
+      {
+        "guia": "nobreak-para-pc-e-roteador",
+        "motivo": "Temporal derruba a luz. Um aparelho pequeno mantém a internet de pé."
+      },
+      {
+        "guia": "qual-kindle-comprar",
+        "motivo": "Para a praia, escolha um com proteção contra água. Nem todos têm."
+      }
+    ]
+  },
+  {
+    "titulo": "Volta às aulas",
+    "texto": "O que ajuda a estudar melhor em casa.",
+    "de": "2027-01-11",
+    "ate": "2027-02-28",
+    "guias": [
+      {
+        "guia": "notebook-para-estudar"
+      },
+      {
+        "guia": "tablet-para-estudar"
+      },
+      {
+        "guia": "fone-com-cancelamento-de-ruido"
+      },
+      {
+        "guia": "qual-kindle-comprar",
+        "motivo": "Livros e PDFs sem a distração do celular."
+      },
+      {
+        "guia": "roteador-wifi-6-ou-mesh",
+        "motivo": "Aula em vídeo travando no quarto? Quase sempre é cobertura."
+      },
+      {
+        "guia": "como-escolher-ssd-nvme",
+        "motivo": "O notebook velho pode voltar a ficar rápido sem trocar de aparelho."
+      }
+    ]
+  },
+  {
+    "titulo": "Antes das ofertas de março",
+    "texto": "O Dia do Consumidor cai em 15 de março.",
+    "de": "2027-03-01",
+    "ate": "2027-03-21",
+    "guias": [
+      {
+        "guia": "dia-do-consumidor-2027"
+      },
+      {
+        "guia": "como-saber-se-promocao-e-verdadeira"
+      },
+      {
+        "guia": "calendario-de-promocoes-no-brasil"
+      }
+    ]
+  }
+]

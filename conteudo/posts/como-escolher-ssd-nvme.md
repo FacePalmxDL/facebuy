@@ -6,6 +6,9 @@
   "categoria": "PC e Hardware",
   "tipo": "guia",
   "resumo": "PCIe 3, 4 ou 5? DRAM ou HMB? TLC ou QLC? O que muda no uso real, como conferir se o SSD serve no seu PC, notebook ou PS5 e quais modelos valem olhar.",
+  "curto": "SSD",
+  "icone": "ssd",
+  "busca": ["pc lento", "notebook lento", "armazenamento", "hd", "m.2", "ps5", "upgrade de pc", "computador"],
   "produtos": [
     {"asin": "B0DBR3DZWG", "nome": "Kingston NV3 1 TB (M.2 2280)", "para_quem": "Quem quer sair do HD ou do SSD SATA gastando pouco, para sistema, programas e jogos no PC ou notebook."},
     {"asin": "B0FD2LGBZF", "nome": "Kingston NV3 1 TB (M.2 2230)", "para_quem": "Notebooks finos e portáteis com slot M.2 curto, de 30 mm (confira o manual antes)."},
@@ -96,6 +99,8 @@ No PC de mesa, use o dissipador M.2 da placa-mãe, se houver. No notebook, compr
 **Vale pagar por PCIe 5.0 para jogar?** Pelos testes citados, o ganho no carregamento é pequeno demais para justificar a diferença.
 
 **Preciso reinstalar o Windows?** Não necessariamente: dá para clonar o disco antigo para o novo.
+
+Vai aproveitar para mexer no resto do PC? Veja também [como acertar a potência da fonte](../fonte-para-pc-potencia-e-80-plus/).
 
 ## Fontes
 

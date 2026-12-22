@@ -6,6 +6,9 @@
   "categoria": "Áudio e TV",
   "tipo": "guia",
   "resumo": "Canais, subwoofer, Dolby Atmos real ou virtual, HDMI eARC, passthrough e tamanho da sala: o que conferir para não pagar por recurso que sua TV nem vai usar.",
+  "curto": "Soundbar",
+  "icone": "som",
+  "busca": ["home theater", "som da tv", "caixa de som para tv", "cinema em casa", "filme"],
   "produtos": [
     {"asin": "B0FRHSY74T", "nome": "Samsung HW-B450F (2.1)", "para_quem": "Quarto ou sala pequena com TV de até 50 polegadas, para quem quer só um som mais cheio que o da TV."},
     {"asin": "B0FZXTYQ3V", "nome": "JBL Cinema SB595 (3.1.2)", "para_quem": "Quem quer canal central para as vozes e Dolby Atmos com alto-falantes para cima, sem gastar com um sistema completo."},

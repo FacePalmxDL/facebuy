@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -38,15 +39,25 @@ LOCAL = RAIZ / "local.json"  # ajustes desta máquina, fora do Git (ex.: {"teleg
 ACHADOS = CONTEUDO / "achados.json"
 ESTATICO = RAIZ / "estatico"
 SAIDA = RAIZ / "publicar"
+VITRINE = CONTEUDO / "vitrine.json"      # destaques da página inicial, com data de início e fim
+SINONIMOS = CONTEUDO / "sinonimos.json"  # palavras que a busca trata como iguais
 
+# "rotulo" é o nome que o visitante vê (sem ele, vale o nome da categoria); "intro" abre a página da categoria.
 CATEGORIAS = {
-    "Dicas de compra": {"slug": "dicas-de-compra", "icone": "tag", "cor": "#4f46e5"},
-    "PC e Hardware": {"slug": "pc-e-hardware", "icone": "chip", "cor": "#0e7490"},
-    "Casa e Rede": {"slug": "casa-e-rede", "icone": "wifi", "cor": "#15803d"},
-    "Áudio e TV": {"slug": "audio-e-tv", "icone": "som", "cor": "#c2410c"},
-    "Dispositivos Amazon": {"slug": "dispositivos", "icone": "leitor", "cor": "#7c3aed"},
-    "Games": {"slug": "games", "icone": "controle", "cor": "#be123c"},
-    "Casa e Cozinha": {"slug": "casa-e-cozinha", "icone": "panela", "cor": "#a16207"},
+    "Dicas de compra": {"slug": "dicas-de-compra", "icone": "tag", "cor": "#4f46e5",
+                        "intro": "Como reconhecer desconto de verdade, em que época comprar e o que conferir antes de pagar."},
+    "PC e Hardware": {"slug": "pc-e-hardware", "icone": "chip", "cor": "#0e7490",
+                      "intro": "Peças e acessórios para computador e notebook: o que muda no uso e o que é só número na caixa."},
+    "Casa e Rede": {"slug": "casa-e-rede", "icone": "wifi", "cor": "#15803d",
+                    "intro": "Wi-Fi que chega em todos os cômodos e aparelhos protegidos quando a luz cai."},
+    "Áudio e TV": {"slug": "audio-e-tv", "icone": "som", "cor": "#c2410c",
+                   "intro": "Som e imagem para a sala: o que combina com o tamanho do ambiente e com a sua TV."},
+    "Dispositivos Amazon": {"slug": "dispositivos", "rotulo": "Kindle e Alexa", "icone": "leitor", "cor": "#7c3aed",
+                            "intro": "Leitores Kindle e aparelhos Echo com Alexa: a diferença entre os modelos e para quem é cada um."},
+    "Games": {"slug": "games", "icone": "controle", "cor": "#be123c",
+              "intro": "Controles e acessórios para jogar no PC e no console, com o que muda na prática."},
+    "Casa e Cozinha": {"slug": "casa-e-cozinha", "icone": "panela", "cor": "#a16207",
+                       "intro": "Aparelhos para a casa: tamanho certo, consumo, instalação e o que evitar."},
 }
 TIPOS = {"guia": "Guia", "comparativo": "Comparativo"}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -70,6 +81,25 @@ ICONES = {
     "busca": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     "externo": '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     "copiar": '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    # Ícones por assunto: o guia escolhe com "icone" no bloco JSON; sem ele, vale o da categoria.
+    "ar": '<rect x="2" y="4" width="20" height="8" rx="2"/><path d="M6 9h12"/>'
+          '<path d="M7 16c0 2-2 2-2 4M12 16c0 2-1 2-1 4M17 16c0 2 2 2 2 4"/>',
+    "ssd": '<rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M5 17v2M8 17v2M11 17v2"/>'
+           '<rect x="6" y="10" width="5" height="4"/><rect x="14" y="10" width="4" height="4"/>',
+    "tomada": '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="11" r=".8"/><circle cx="15.5" cy="11" r=".8"/>'
+              '<circle cx="12" cy="14.5" r=".8"/>',
+    "raio": '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
+    "bateria": '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3"/><path d="m11 9-2.5 3.5h4L10 16"/>',
+    "alexa": '<ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 7v9c0 2 3.6 3.5 8 3.5s8-1.500 8-3.500V7"/>'
+             '<path d="M4 13c1.500 1.600 4.500 2.500 8 2.500s6.500-.9 8-2.500"/>',
+    "calendario": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    "lupa": '<circle cx="10.500" cy="10.500" r="7"/><path d="m20.500 20.500-5-5"/><path d="M8 13l5-5"/>'
+            '<circle cx="8.500" cy="8.500" r=".6"/><circle cx="12.500" cy="12.500" r=".6"/>',
+    "caixa": '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="m7.500 5.500 9 5"/>',
+    "lampada": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.500c.8.800 1 1.500 1 2.500h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/>',
+    "cartao": '<path d="M7 3h8l4 4v14H7z"/><path d="M10 6v3M13 6v3M16 7.500V9"/><path d="M10 15h6"/>',
+    "seta": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "certo": '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
     "livro": '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
 }
 
@@ -77,6 +107,11 @@ ICONES = {
 def icone(nome: str, classe: str = "ico") -> str:
     return (f'<svg class="{classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES[nome]}</svg>')
+
+
+def rotulo_cat(nome: str) -> str:
+    """Nome da categoria como o visitante lê."""
+    return CATEGORIAS[nome].get("rotulo", nome)
 
 
 def esc(texto) -> str:
@@ -141,7 +176,7 @@ class Markdown:
                     self.asins_usados.add(asin)
                     a = (f'<a class="afiliado" href="{esc(link_amazon(asin, self.cfg))}" target="_blank" '
                          f'rel="sponsored nofollow noopener">{self.enfase(esc(rotulo))}</a>'
-                         f'<span class="publi" title="Link de afiliado: o FaceBuy pode ganhar comissão">publi</span>')
+                         f'<span class="publi" title="Link de afiliado que abre a página do produto na Amazon">publi · Amazon</span>')
                 else:
                     externo = alvo.startswith("http")
                     extra = ' target="_blank" rel="noopener"' if externo else ""
@@ -175,8 +210,8 @@ class Markdown:
             raise ValueError(f"[[produto:{asin}]] sem item correspondente em 'produtos'")
         self.asins_usados.add(asin)
         return (
-            '<aside class="produto">'
-            f'<div class="produto-info"><span class="produto-loja">Amazon</span>'
+            f'<aside class="produto" id="p-{asin}">'
+            f'<div class="produto-info"><span class="produto-loja">Indicado neste guia</span>'
             f'<strong class="produto-nome">{esc(p["nome"])}</strong>'
             f'<p>{self.inline(p.get("para_quem", ""))}</p></div>'
             f'<div class="produto-acao"><a class="btn btn-loja" href="{esc(link_amazon(asin, self.cfg))}" '
@@ -269,6 +304,9 @@ def ler_post(caminho: Path) -> dict:
     meta["arquivo"] = caminho.name
     meta.setdefault("produtos", [])
     meta.setdefault("tipo", "guia")
+    meta.setdefault("busca", [])  # palavras que as pessoas digitam e que não aparecem no título
+    if meta.get("icone") not in ICONES:
+        meta["icone"] = CATEGORIAS.get(meta.get("categoria"), {}).get("icone", "tag")
     meta["palavras"] = len(re.findall(r"\w+", re.sub(r"\(amazon:[^)]+\)|\[\[produto:[^\]]+\]\]", "", m.group(2))))
     meta["leitura"] = max(1, round(meta["palavras"] / 200))
     return meta
@@ -290,17 +328,51 @@ def carregar_achados(incluir_expirados: bool = False) -> list[dict]:
     return itens
 
 
+def carregar_vitrine(posts_por_slug: dict) -> dict | None:
+    """Destaque da página inicial em vigor hoje: o primeiro de vitrine.json com data válida e 2+ guias publicados."""
+    if not VITRINE.exists():
+        return None
+    for v in json.loads(VITRINE.read_text(encoding="utf-8")):
+        if v.get("de") and dt.date.fromisoformat(v["de"]) > hoje():
+            continue
+        if v.get("ate") and dt.date.fromisoformat(v["ate"]) < hoje():
+            continue
+        itens = [(posts_por_slug[i["guia"]], i.get("motivo", "")) for i in v["guias"] if i["guia"] in posts_por_slug]
+        if len(itens) >= 2:
+            return {**v, "itens": itens[:3]}
+    return None
+
+
+def links_internos(p: dict) -> set[str]:
+    return set(re.findall(r"\]\(\.\./([a-z0-9-]+)/\)", p["corpo_md"]))
+
+
+def guias_relacionados(p: dict, posts: list[dict], n: int = 3) -> list[dict]:
+    """Os mais próximos do assunto: citados no texto, que citam este, mesma categoria, produtos e palavras em comum."""
+    daqui, asins, palavras = links_internos(p), {x["asin"] for x in p["produtos"]}, set(p["busca"])
+
+    def nota(x: dict) -> int:
+        return (4 * (x["slug"] in daqui) + 3 * (p["slug"] in links_internos(x)) + 2 * (x["categoria"] == p["categoria"])
+                + 2 * bool(asins & {y["asin"] for y in x["produtos"]}) + min(2, len(palavras & set(x["busca"]))))
+    outros = [x for x in posts if x["slug"] != p["slug"]]
+    return sorted(outros, key=nota, reverse=True)[:n]  # empate: mais recente primeiro (ordem de posts)
+
+
 # --------------------------------------------------------------------------- páginas
 
 class Pagina:
-    def __init__(self, cfg: dict, caminho: str):
-        """caminho: relativo à raiz do site, ex.: 'index.html' ou 'p/slug/index.html'."""
+    def __init__(self, cfg: dict, caminho: str, absoluta: bool = False):
+        """caminho: relativo à raiz do site, ex.: 'index.html' ou 'p/slug/index.html'.
+        absoluta: links com o endereço completo (página de erro, servida em qualquer pasta)."""
         self.cfg = cfg
         self.caminho = caminho
         self.prof = caminho.count("/")
+        self.absoluta = absoluta and bool(cfg["url"])
 
     def r(self, alvo: str) -> str:
         """Link relativo para um caminho a partir da raiz ('' = home)."""
+        if self.absoluta:
+            return f"{self.cfg['url']}/{alvo}"
         return "../" * self.prof + alvo if (self.prof or alvo) else "./"
 
     def url_absoluta(self) -> str:
@@ -309,19 +381,38 @@ class Pagina:
         c = self.caminho[:-10] if self.caminho.endswith("index.html") else self.caminho
         return f"{self.cfg['url']}/{c}"
 
-    def render(self, titulo: str, corpo: str, descricao: str = "", ativo: str = "", tipo_og: str = "website") -> str:
+    def render(self, titulo: str, corpo: str, descricao: str = "", ativo: str = "", tipo_og: str = "website",
+               titulo_google: str = "", imagem: str = "facebuy", dados: list[dict] | None = None,
+               indexar: bool = True, mostrar_cats: bool = True, cat_ativa: str = "") -> str:
         cfg = self.cfg
-        titulo_comp = f"{titulo} · {cfg['nome']}" if titulo != cfg["nome"] else f"{cfg['nome']} — {cfg['slogan']}"
+        if titulo == cfg["nome"]:
+            titulo_comp = f"{cfg['nome']}: {cfg['slogan']}"
+        else:
+            base = titulo_google or titulo  # o Google mostra perto de 60 letras: a marca só entra se couber
+            titulo_comp = f"{base} · {cfg['nome']}" if len(base) + len(cfg["nome"]) + 3 <= 65 else base
         desc = esc(descricao or cfg["descricao"])
-        canon = self.url_absoluta()
+        canon = self.url_absoluta() if indexar else ""
         canon_tag = f'<link rel="canonical" href="{esc(canon)}">\n<meta property="og:url" content="{esc(canon)}">' if canon else ""
-        nav = [("", "Início", "inicio"), ("achados/", "Achados", "achados"), ("guias/", "Guias", "guias"),
-               ("como-funciona/", "Como funciona", "como")]
+        robos = "" if indexar else '<meta name="robots" content="noindex,follow">'
+        og_img = ""
+        if cfg["url"]:
+            u = esc(f"{cfg['url']}/assets/og/{imagem}.png")
+            og_img = (f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n'
+                      f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{esc(titulo)}">\n'
+                      '<meta name="twitter:card" content="summary_large_image">')
+        ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>\n'
+                     for d in dados or [])
+        nav = [("guias/", "Guias", "guias"), ("achados/", "Achados", "achados"),
+               ("como-funciona/", "Como escolhemos", "como")]
         nav_html = "".join(
             f'<a href="{self.r(h)}"{" aria-current=\"page\"" if k == ativo else ""}>{t}</a>' for h, t, k in nav)
         cats = "".join(
-            f'<a href="{self.r("categoria/" + c["slug"] + "/")}">{esc(n)}</a>' for n, c in CATEGORIAS.items())
-        ano = hoje().year
+            f'<a href="{self.r("categoria/" + c["slug"] + "/")}"{" aria-current=\"page\"" if n == cat_ativa else ""}>{esc(rotulo_cat(n))}</a>'
+            for n, c in CATEGORIAS.items())
+        cats_html = f'<nav class="cats" aria-label="Assuntos"><div class="cats-in">{cats}</div></nav>' if mostrar_cats else ""
+        telegram = (f'<a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">Canal no Telegram</a>'
+                    if cfg.get("telegram_canal") else "")
+        ano, v = hoje().year, versao_estatico()
         return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -329,31 +420,35 @@ class Pagina:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo_comp)}</title>
 <meta name="description" content="{desc}">
+{robos}
 <meta property="og:type" content="{tipo_og}">
-<meta property="og:title" content="{esc(titulo)}">
+<meta property="og:title" content="{esc(titulo if titulo != cfg['nome'] else titulo_comp)}">
 <meta property="og:description" content="{desc}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{esc(cfg['nome'])}">
+{og_img}
 {canon_tag}
 <meta name="theme-color" content="#4f46e5">
 {('<meta name="google-site-verification" content="' + esc(cfg['google_verificacao']) + '">') if cfg.get('google_verificacao') else ''}
 <link rel="icon" href="{self.r('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{self.r('assets/icone-192.png')}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{self.r('assets/icone-192.png')}">
 <link rel="alternate" type="application/rss+xml" title="{esc(cfg['nome'])}" href="{self.r('feed.xml')}">
-<link rel="stylesheet" href="{self.r('assets/site.css')}">
-</head>
-<body>
+<link rel="stylesheet" href="{self.r('assets/site.css')}?v={v}">
+{ld}</head>
+<body data-raiz="{self.r('')}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="topo-in">
-    <a class="marca" href="{self.r('')}" aria-label="{esc(cfg['nome'])} — página inicial">
+    <a class="marca" href="{self.r('')}" aria-label="{esc(cfg['nome'])}, página inicial">
       <img src="{self.r('assets/logo.svg')}" alt="" width="34" height="34"><span>Face<b>Buy</b></span>
     </a>
     <form class="busca" action="{self.r('busca/')}" method="get" role="search">
-      {icone('busca')}<input type="search" name="q" placeholder="Buscar achados e guias" aria-label="Buscar">
+      {icone('busca')}<input type="search" name="q" placeholder="O que você quer comprar?" aria-label="Buscar no FaceBuy" autocomplete="off">
     </form>
     <nav class="menu" aria-label="Principal">{nav_html}</nav>
   </div>
-  <nav class="cats" aria-label="Categorias"><div class="cats-in">{cats}</div></nav>
+  {cats_html}
 </header>
 <main id="conteudo">
 {corpo}
@@ -364,42 +459,60 @@ class Pagina:
       <p class="rodape-marca">Face<b>Buy</b></p>
       <p>{esc(cfg['descricao'])}</p>
       <p class="declaracao"><strong>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</strong>
-      Links marcados com <span class="publi">publi</span> são de afiliado: você não paga nada a mais e o FaceBuy pode receber uma comissão.</p>
+      Links marcados com <span class="publi">publi</span> são de afiliado: o preço para você é o mesmo.</p>
     </div>
     <nav aria-label="Institucional">
       <a href="{self.r('sobre/')}">Sobre</a>
       <a href="{self.r('como-funciona/')}">Como escolhemos</a>
       <a href="{self.r('privacidade/')}">Privacidade</a>
       <a href="{self.r('contato/')}">Contato</a>
+      {telegram}
       <a href="{self.r('feed.xml')}">RSS</a>
-      {f'<a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">Telegram</a>' if cfg.get("telegram_canal") else ""}
     </nav>
   </div>
   <p class="copy">© {ano} {esc(cfg['nome'])}. Preços e disponibilidade mudam a todo momento: confira sempre na página da loja antes de comprar.</p>
 </footer>
-<script src="{self.r('assets/site.js')}" defer></script>
+<script src="{self.r('assets/site.js')}?v={v}" defer></script>
 </body>
 </html>
 """
 
 
-def tile(categoria: str, grande: bool = False) -> str:
+def versao_estatico() -> str:
+    """Muda quando o CSS ou o JS mudam, para o navegador do visitante não usar a versão antiga guardada."""
+    h = hashlib.sha256()
+    for nome in ("site.css", "site.js"):
+        h.update((ESTATICO / nome).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:8]
+
+
+def imagem_post(p: dict) -> str:
+    """Imagem que aparece ao compartilhar: a do guia, se existir em estatico/og/; senão, a da categoria."""
+    return p["slug"] if (ESTATICO / "og" / f"{p['slug']}.png").exists() else CATEGORIAS[p["categoria"]]["slug"]
+
+
+def tile(categoria: str, grande: bool = False, nome_icone: str = "") -> str:
     c = CATEGORIAS[categoria]
     return (f'<div class="tile{" tile-g" if grande else ""}" style="--c:{c["cor"]}">'
-            f'{icone(c["icone"], "tile-ico")}</div>')
+            f'{icone(nome_icone or c["icone"], "tile-ico")}</div>')
 
 
-def card_post(pg: Pagina, p: dict) -> str:
+def data_curta(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {MESES[d.month - 1][:3]} {d.year}"
+
+
+def card_post(pg: Pagina, p: dict, motivo: str = "") -> str:
+    """Cartão de guia: o cartão inteiro leva ao guia."""
     cat = CATEGORIAS[p["categoria"]]
-    return f"""<article class="card card-post" data-cat="{cat['slug']}" data-tipo="guia">
-  {tile(p['categoria'])}
+    d = p.get("atualizado") or p["data"]
+    return f"""<article class="card card-post" data-cat="{cat['slug']}">
+  {tile(p['categoria'], nome_icone=p['icone'])}
   <div class="card-corpo">
-    <div class="card-meta"><a class="chip" href="{pg.r('categoria/' + cat['slug'] + '/')}" style="--c:{cat['cor']}">{esc(p['categoria'])}</a>
-      <span class="badge">{icone('livro')}{TIPOS.get(p['tipo'], 'Guia')}</span><time datetime="{p['data']}">{data_br(p['data'])}</time></div>
-    <h3><a href="{pg.r('p/' + p['slug'] + '/')}">{esc(p['titulo'])}</a></h3>
-    <p>{esc(p['resumo'])}</p>
-    <div class="card-pe"><span class="leitura">{p['leitura']} min de leitura</span>
-      <a class="btn btn-sec" href="{pg.r('p/' + p['slug'] + '/')}">Ler guia</a></div>
+    <p class="card-cat" style="--c:{cat['cor']}">{esc(rotulo_cat(p['categoria']))}</p>
+    <h3><a class="card-link" href="{pg.r('p/' + p['slug'] + '/')}">{esc(p['titulo'])}</a></h3>
+    <p class="card-texto">{esc(motivo or p['resumo'])}</p>
+    <p class="card-info">{TIPOS.get(p['tipo'], 'Guia')} · {p['leitura']} min · <time datetime="{d}">{data_curta(d)}</time></p>
   </div>
 </article>"""
 
@@ -411,83 +524,106 @@ def card_achado(pg: Pagina, a: dict, posts_por_slug: dict, cfg: dict) -> str:
         regra = f'<small>{esc(a.get("cupom_regra", ""))}</small>' if a.get("cupom_regra") else ""
         cupom = (f'<div class="cupom"><span>Cupom</span><code>{esc(a["cupom"])}</code>'
                  f'<button type="button" class="copiar" data-copiar="{esc(a["cupom"])}">{icone("copiar")}Copiar</button>{regra}</div>')
-    guia = ""
-    if a.get("guia") and a["guia"] in posts_por_slug:
-        g = posts_por_slug[a["guia"]]
-        guia = f'<a class="link-guia" href="{pg.r("p/" + g["slug"] + "/")}">Entenda no guia: {esc(g["titulo"])}</a>'
-    validade = f' · vale até {data_br(a["expira"])}' if a.get("expira") else ""
-    fogo = f'<span class="quente">{icone("fogo")}Destaque</span>' if a.get("destaque") else ""
-    return f"""<article class="card card-achado" data-cat="{cat['slug']}" data-tipo="achado">
-  {tile(a['categoria'])}
+    g = posts_por_slug.get(a.get("guia", ""))
+    guia = (f'<a class="btn btn-sec" href="{pg.r("p/" + g["slug"] + "/")}">Ler o guia</a>' if g else "")
+    validade = f'<p class="card-info">Vale até {data_br(a["expira"])}</p>' if a.get("expira") else ""
+    return f"""<article class="card card-achado" data-cat="{cat['slug']}">
+  {tile(a['categoria'], nome_icone=a.get('icone') or (g['icone'] if g else ''))}
   <div class="card-corpo">
-    <div class="card-meta"><a class="chip" href="{pg.r('categoria/' + cat['slug'] + '/')}" style="--c:{cat['cor']}">{esc(a['categoria'])}</a>
-      {fogo}<time datetime="{a['data']}">{data_br(a['data'])}{validade}</time></div>
+    <p class="card-cat" style="--c:{cat['cor']}">{esc(rotulo_cat(a['categoria']))}</p>
     <h3>{esc(a['titulo'])}</h3>
-    <p>{esc(a['comentario'])}</p>
-    {cupom}
-    {guia}
-    <div class="card-pe"><span class="loja">Amazon</span>
-      <span class="acao"><span class="publi" title="Link de afiliado">publi</span>
-      <a class="btn btn-loja" href="{esc(link_amazon(a['asin'], cfg))}" target="_blank" rel="sponsored nofollow noopener">Ver preço na Amazon {icone('externo')}</a></span></div>
+    <p class="card-texto">{esc(a['comentario'])}</p>
+    {cupom}{validade}
+    <div class="card-pe"><span class="acao"><a class="btn btn-loja" href="{esc(link_amazon(a['asin'], cfg))}" target="_blank" rel="sponsored nofollow noopener">Ver preço na Amazon {icone('externo')}</a>
+      <span class="publi" title="Link de afiliado">publi</span></span>{guia}</div>
   </div>
 </article>"""
 
 
 def lado_direito(pg: Pagina, posts: list[dict]) -> str:
-    populares = "".join(
+    recentes = "".join(
         f'<li><a href="{pg.r("p/" + p["slug"] + "/")}">{esc(p["titulo"])}</a></li>' for p in posts[:6])
     return f"""<aside class="lateral">
   <section class="caixa">
-    <h2>Como escolhemos</h2>
-    <p>Cada achado vem com o motivo da indicação e, quando faz sentido, um guia explicando o que olhar antes de comprar.
-    Não mostramos preço: ele muda a toda hora, então o botão leva direto à página da loja.</p>
-    <a href="{pg.r('como-funciona/')}">Ler os critérios</a>
+    <h2>Guias recentes</h2>
+    <ul class="lista-links">{recentes}</ul>
   </section>
   <section class="caixa">
-    <h2>Guias recentes</h2>
-    <ul class="lista-links">{populares}</ul>
+    <h2>Por que não tem preço aqui?</h2>
+    <p>Porque ele muda toda hora. O botão leva à página do produto, onde o valor é o de agora.</p>
+    <a href="{pg.r('como-funciona/')}">Como escolhemos</a>
   </section>
   <section class="caixa caixa-aviso">
-    <p><span class="publi">publi</span> marca links de afiliado. Você paga o mesmo preço e o FaceBuy pode receber comissão da loja.</p>
+    <p><span class="publi">publi</span> marca links de afiliado. O preço é o mesmo e o FaceBuy pode receber comissão da loja.</p>
   </section>
 </aside>"""
 
 
+def assuntos(pg: Pagina, posts: list[dict]) -> str:
+    """Blocos de assunto da página inicial."""
+    out = []
+    for n, c in CATEGORIAS.items():
+        q = sum(p["categoria"] == n for p in posts)
+        if q:
+            out.append(f'<a class="assunto" href="{pg.r("categoria/" + c["slug"] + "/")}" style="--c:{c["cor"]}">'
+                       f'{icone(c["icone"], "assunto-ico")}<span>{esc(rotulo_cat(n))}<small>{q} guia{"s" if q > 1 else ""}</small></span></a>')
+    return "".join(out)
+
+
 def pagina_inicial(cfg, posts, achados, posts_por_slug) -> tuple[str, str]:
     pg = Pagina(cfg, "index.html")
-    # Intercala como num feed de promoções: dois achados, um guia.
-    feed = []
-    fila_a, fila_p = list(achados), list(posts)
-    while fila_a or fila_p:
-        for _ in range(2):
-            if fila_a:
-                feed.append(card_achado(pg, fila_a.pop(0), posts_por_slug, cfg))
-        if fila_p:
-            feed.append(card_post(pg, fila_p.pop(0)))
-    abas = ('<div class="abas" role="tablist" aria-label="Filtrar">'
-            '<button type="button" role="tab" aria-selected="true" data-filtro="todos">Tudo</button>'
-            '<button type="button" role="tab" aria-selected="false" data-filtro="achado">Achados</button>'
-            '<button type="button" role="tab" aria-selected="false" data-filtro="guia">Guias</button></div>')
+    atalhos = "".join(f'<a href="{pg.r("p/" + p["slug"] + "/")}">{esc(p["curto"])}</a>'
+                      for p in [p for p in posts if p.get("curto")][:10])  # os 10 mais novos cabem no celular
+    vit = carregar_vitrine(posts_por_slug)
+    vit_html, na_vitrine = "", set()
+    if vit:
+        na_vitrine = {p["slug"] for p, _ in vit["itens"]}
+        cards = "".join(card_post(pg, p, motivo) for p, motivo in vit["itens"])
+        vit_html = f"""<section class="bloco">
+  <div class="bloco-cab"><h2>{esc(vit['titulo'])}</h2><p>{esc(vit.get('texto', ''))}</p></div>
+  <div class="vitrine">{cards}</div>
+</section>"""
+    recentes = [p for p in posts if p["slug"] not in na_vitrine][:6]
     corpo = f"""<div class="faixa">
   <div class="faixa-in">
-    <h1>Achados que valem o clique, com o porquê explicado</h1>
-    <p>Selecionamos produtos e escrevemos guias curtos para você comprar sabendo o que está levando.
-    Sem preço inflado na vitrine e sem pressa fabricada.</p>
+    <h1>Saiba o que comprar antes de gastar</h1>
+    <p>Guias curtos que dizem o que olhar, o que evitar e qual modelo combina com você.</p>
+    <nav class="atalhos" aria-label="Guias mais diretos"><span>Estou procurando</span>{atalhos}</nav>
   </div>
 </div>
-<div class="grade">
-  <section class="feed" aria-label="Achados e guias">
-    {abas}
-    <div class="lista" id="lista">
-{chr(10).join(feed)}
-    </div>
-  </section>
-  {lado_direito(pg, posts)}
+<div class="inicio">
+{vit_html}
+<section class="bloco">
+  <div class="bloco-cab"><h2>Escolha pelo assunto</h2></div>
+  <div class="assuntos">{assuntos(pg, posts)}</div>
+</section>
+<section class="bloco">
+  <div class="bloco-cab"><h2>Guias novos</h2><a class="ver-todos" href="{pg.r('guias/')}">Ver os {len(posts)} guias {icone('seta')}</a></div>
+  <div class="lista lista-3">{"".join(card_post(pg, p) for p in recentes)}</div>
+</section>
+<section class="bloco">
+  <div class="bloco-cab"><h2>Achados</h2><p>Produtos escolhidos nos guias, cada um com o motivo.</p>
+  <a class="ver-todos" href="{pg.r('achados/')}">Ver os {len(achados)} achados {icone('seta')}</a></div>
+  <div class="lista lista-3 lista-achados">{"".join(card_achado(pg, a, posts_por_slug, cfg) for a in achados[:6])}</div>
+</section>
+<section class="bloco compromissos" aria-label="Como o FaceBuy trabalha">
+  <div>{icone('certo')}<p><strong>Fontes no fim de cada guia.</strong> Fabricantes, órgãos oficiais e imprensa especializada.</p></div>
+  <div>{icone('certo')}<p><strong>Nenhuma marca paga para aparecer.</strong> Links de afiliado levam o selo <span class="publi">publi</span>.</p></div>
+  <div>{icone('certo')}<p><strong>Sem pressa fabricada.</strong> Nada de contagem regressiva nem "últimas unidades". <a href="{pg.r('como-funciona/')}">Como escolhemos</a></p></div>
+</section>
 </div>"""
-    return pg.caminho, pg.render(cfg["nome"], corpo, ativo="inicio")
+    dados = []
+    if cfg["url"]:
+        raiz = cfg["url"] + "/"
+        dados = [{"@context": "https://schema.org", "@type": "WebSite", "name": cfg["nome"], "url": raiz,
+                  "inLanguage": "pt-BR", "description": cfg["descricao"],
+                  "publisher": {"@type": "Organization", "name": cfg["nome"], "url": raiz,
+                                "logo": f"{raiz}assets/icone-192.png"}}]
+    return pg.caminho, pg.render(cfg["nome"], corpo, dados=dados, mostrar_cats=False)
 
 
-def pagina_lista(cfg, caminho, titulo, intro, cards_fn, itens, posts, ativo="", descricao="") -> tuple[str, str]:
+def pagina_lista(cfg, caminho, titulo, intro, cards_fn, itens, posts, ativo="", descricao="",
+                 titulo_google="", imagem="facebuy", cat_ativa="") -> tuple[str, str]:
     pg = Pagina(cfg, caminho)
     cards = "\n".join(cards_fn(pg, x) for x in itens) or '<p class="vazio">Nada por aqui ainda.</p>'
     corpo = f"""<div class="grade">
@@ -499,7 +635,26 @@ def pagina_lista(cfg, caminho, titulo, intro, cards_fn, itens, posts, ativo="", 
   </section>
   {lado_direito(pg, posts)}
 </div>"""
-    return caminho, pg.render(titulo, corpo, descricao=descricao, ativo=ativo)
+    return caminho, pg.render(titulo, corpo, descricao=descricao, ativo=ativo, titulo_google=titulo_google,
+                              imagem=imagem, cat_ativa=cat_ativa)
+
+
+def quadro_resposta(p: dict, cfg: dict, asins_no_texto: set[str]) -> str:
+    """Resposta rápida no começo do guia: cada indicado, para quem é e o botão da loja."""
+    if not p["produtos"]:
+        return ""
+    itens = []
+    for x in p["produtos"]:
+        porque = f' <a class="porque" href="#p-{x["asin"]}">Ver no guia</a>' if x["asin"] in asins_no_texto else ""
+        itens.append(
+            f'<li><div class="op-info"><strong>{esc(x["nome"])}</strong><p>{esc(x.get("para_quem", ""))}{porque}</p></div>'
+            f'<div class="op-acao"><a class="btn btn-loja" href="{esc(link_amazon(x["asin"], cfg))}" target="_blank" '
+            f'rel="sponsored nofollow noopener" aria-label="Ver preço na Amazon: {esc(x["nome"])}">Ver preço na Amazon {icone("externo")}</a>'
+            '<span class="publi">publi</span></div></li>')
+    return (f'<section class="resposta" id="indicados" aria-labelledby="t-resposta"><h2 id="t-resposta">Resposta rápida: qual combina com você</h2>'
+            f'<ul>{"".join(itens)}</ul>'
+            '<p class="aviso-publi"><span class="publi">publi</span> Links de afiliado da Amazon. O preço para você é o mesmo, '
+            'o FaceBuy pode receber uma comissão e isso não muda o que recomendamos.</p></section>')
 
 
 def pagina_post(cfg, p, posts) -> tuple[str, str, set]:
@@ -511,53 +666,61 @@ def pagina_post(cfg, p, posts) -> tuple[str, str, set]:
     toc = ""
     itens_toc = [t for t in md.toc if t[0] == 2 and t[2].lower() != "fontes"]
     if len(itens_toc) >= 3:
-        toc = ('<nav class="indice" aria-label="Neste guia"><strong>Neste guia</strong><ol>'
-               + "".join(f'<li><a href="#{h}">{esc(t)}</a></li>' for _, h, t in itens_toc) + "</ol></nav>")
-    aviso = ""
-    if p["produtos"] or md.asins_usados:
-        aviso = ('<p class="aviso-publi"><span class="publi">publi</span> Este guia tem links de afiliado da Amazon. '
-                 'Se você comprar por eles, o preço é o mesmo e o FaceBuy pode receber uma comissão. '
-                 'Isso não muda o que recomendamos.</p>')
-    relacionados = [x for x in posts if x["slug"] != p["slug"] and x["categoria"] == p["categoria"]]
-    relacionados += [x for x in posts if x["slug"] != p["slug"] and x not in relacionados]
-    rel_html = "".join(card_post(pg, x) for x in relacionados[:3])
-    jsonld = {
-        "@context": "https://schema.org", "@type": "Article", "headline": p["titulo"],
-        "description": p["resumo"], "datePublished": p["data"], "inLanguage": "pt-BR",
-        "author": {"@type": "Organization", "name": cfg["nome"]},
-        "publisher": {"@type": "Organization", "name": cfg["nome"]},
-    }
-    if pg.url_absoluta():
-        jsonld["mainEntityOfPage"] = pg.url_absoluta()
+        toc = (f'<details class="indice"><summary>O que tem neste guia <small>{len(itens_toc)} partes</small></summary><ol>'
+               + "".join(f'<li><a href="#{h}">{esc(t)}</a></li>' for _, h, t in itens_toc) + "</ol></details>")
+    resposta = quadro_resposta(p, cfg, set(re.findall(r"\[\[produto:([A-Z0-9]{10})\]\]", p["corpo_md"])))
+    if md.asins_usados and not resposta:
+        resposta = ('<p class="aviso-publi"><span class="publi">publi</span> Este guia tem links de afiliado da Amazon. '
+                    'O preço para você é o mesmo, o FaceBuy pode receber uma comissão e isso não muda o que recomendamos.</p>')
+    n_fontes = len(re.findall(r"^- \[.+\]\(https?://", p["corpo_md"].split("## Fontes")[-1], re.M)) if "## Fontes" in p["corpo_md"] else 0
+    fontes = f' · <a href="#fontes">{n_fontes} fontes consultadas</a>' if n_fontes else ""
+    atual = p.get("atualizado") or p["data"]
+    rotulo_data = "Atualizado em " if p.get("atualizado") and p["atualizado"] != p["data"] else ""
+    rel_html = "".join(card_post(pg, x) for x in guias_relacionados(p, posts))
+    canal = ""
+    if cfg.get("telegram_canal"):
+        canal = (f'<p class="convite">Sai guia novo toda segunda e quinta. <a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">'
+                 'Receber no Telegram</a></p>')
+    dados = []
+    if cfg["url"]:
+        raiz = cfg["url"] + "/"
+        org = {"@type": "Organization", "name": cfg["nome"], "url": raiz, "logo": f"{raiz}assets/icone-192.png"}
+        dados = [
+            {"@context": "https://schema.org", "@type": "Article", "headline": p["titulo"], "description": p["resumo"],
+             "image": f"{raiz}assets/og/{imagem_post(p)}.png", "datePublished": p["data"], "dateModified": atual,
+             "inLanguage": "pt-BR", "author": org, "publisher": org, "mainEntityOfPage": pg.url_absoluta()},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": raiz},
+                {"@type": "ListItem", "position": 2, "name": rotulo_cat(p["categoria"]), "item": f"{raiz}categoria/{cat['slug']}/"},
+                {"@type": "ListItem", "position": 3, "name": p["titulo"], "item": pg.url_absoluta()}]}]
     corpo = f"""<article class="post">
-  <nav class="trilha" aria-label="Você está em"><a href="{pg.r('')}">Início</a> › <a href="{pg.r('categoria/' + cat['slug'] + '/')}">{esc(p['categoria'])}</a></nav>
+  <nav class="trilha" aria-label="Você está em"><a href="{pg.r('')}">Início</a> › <a href="{pg.r('categoria/' + cat['slug'] + '/')}">{esc(rotulo_cat(p['categoria']))}</a></nav>
   <header class="post-cabeca">
-    {tile(p['categoria'], grande=True)}
-    <div>
-      <p class="card-meta"><span class="badge">{icone('livro')}{TIPOS.get(p['tipo'], 'Guia')}</span>
-      <time datetime="{p['data']}">{data_br(p['data'])}</time> · {p['leitura']} min de leitura</p>
-      <h1>{esc(p['titulo'])}</h1>
-      <p class="lead">{esc(p['resumo'])}</p>
-    </div>
+    {tile(p['categoria'], grande=True, nome_icone=p['icone'])}
+    <h1>{esc(p['titulo'])}</h1>
+    <p class="lead">{esc(p['resumo'])}</p>
+    <p class="card-info">{rotulo_data}<time datetime="{atual}">{data_br(atual)}</time> · {p['leitura']} min de leitura{fontes}</p>
   </header>
-  {aviso}
+  {resposta}
   {toc}
   <div class="texto">
 {corpo_html}
   </div>
+  {canal}
 </article>
 <section class="relacionados">
-  <h2>Leia também</h2>
+  <h2>Continue por aqui</h2>
   <div class="lista lista-3">{rel_html}</div>
-</section>
-<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>"""
-    return pg.caminho, pg.render(p["titulo"], corpo, descricao=p["resumo"], tipo_og="article"), md.asins_usados
+</section>"""
+    return pg.caminho, pg.render(p["titulo"], corpo, descricao=p.get("descricao_google") or p["resumo"], tipo_og="article",
+                                 titulo_google=p.get("titulo_google", ""), imagem=imagem_post(p), dados=dados,
+                                 cat_ativa=p["categoria"]), md.asins_usados
 
 
 def pagina_texto(cfg, caminho, titulo, html_corpo, descricao="", ativo="") -> tuple[str, str]:
     pg = Pagina(cfg, caminho)
     corpo = f"""<article class="post post-simples">
-  <header class="post-cabeca"><div><h1>{esc(titulo)}</h1></div></header>
+  <header class="post-cabeca"><h1>{esc(titulo)}</h1></header>
   <div class="texto">{html_corpo.replace('{{raiz}}', pg.r(''))}</div>
 </article>"""
     return caminho, pg.render(titulo, corpo, descricao=descricao, ativo=ativo)
@@ -566,7 +729,10 @@ def pagina_texto(cfg, caminho, titulo, html_corpo, descricao="", ativo="") -> tu
 def paginas_institucionais(cfg) -> list[tuple[str, str]]:
     email = cfg.get("contato_email") or ""
     contato_html = (f'<p>Escreva para <a href="mailto:{esc(email)}">{esc(email)}</a>. Respondemos em até 3 dias úteis.</p>'
-                    if email else "<p>O endereço de contato será publicado aqui em breve.</p>")
+                    if email else "<p>O FaceBuy ainda não tem um e-mail público.</p>")
+    if cfg.get("telegram_canal"):
+        contato_html += (f'<p>Guias novos e correções importantes saem no canal do Telegram: '
+                         f'<a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">@{esc(cfg["telegram_canal"])}</a>.</p>')
     sobre = f"""
 <p>O <strong>{esc(cfg['nome'])}</strong> é um site independente de achados e guias de compra, criado por {esc(cfg['responsavel'])},
 que trabalha com tecnologia da informação e vive comparando especificações antes de comprar qualquer coisa.</p>
@@ -581,7 +747,7 @@ e também o lado prático das compras online, como reconhecer uma promoção de 
 </ul>
 <h2>Independência</h2>
 <p>Nenhuma marca paga para aparecer. Parte dos links é de afiliado (marcados com <span class="publi">publi</span>):
-se você comprar por eles, o preço é o mesmo e o site pode receber uma comissão, o que ajuda a manter o projeto no ar.
+se você comprar por eles, o preço é o mesmo e o site pode receber uma comissão. Isso não muda o que recomendamos.
 Os critérios de escolha estão em <a href="{{{{raiz}}}}como-funciona/">Como escolhemos</a>.</p>
 """
     como = """
@@ -625,7 +791,7 @@ pode pedir a exclusão da mensagem pelo mesmo canal, na página de <a href="{{ra
         pagina_texto(cfg, "privacidade/index.html", "Política de privacidade", privacidade,
                      "Como o FaceBuy trata dados de visitantes e cookies de lojas parceiras."),
         pagina_texto(cfg, "contato/index.html", "Contato",
-                     contato_html + "<p>Sugestões de guias, correções e pedidos de produto são bem-vindos.</p>",
+                     contato_html + ("<p>Sugestões de guias, correções e pedidos de produto são bem-vindos.</p>" if email else ""),
                      "Fale com o FaceBuy."),
     ]
 
@@ -634,26 +800,22 @@ def pagina_busca(cfg, posts) -> tuple[str, str]:
     pg = Pagina(cfg, "busca/index.html")
     corpo = f"""<div class="grade">
   <section class="feed">
-    <header class="cabeca"><h1>Buscar</h1><p id="busca-status">Digite um termo na busca acima.</p></header>
+    <header class="cabeca"><h1>Buscar</h1><p id="busca-status">Digite na busca acima o que você quer comprar.</p></header>
     <div class="lista" id="resultados"></div>
+    <div id="busca-sugestoes"><h2>Todos os guias</h2><div class="lista">{"".join(card_post(pg, p) for p in posts)}</div></div>
   </section>
   {lado_direito(pg, posts)}
 </div>"""
-    return pg.caminho, pg.render("Buscar", corpo, descricao="Busca nos achados e guias do FaceBuy.")
+    return pg.caminho, pg.render("Buscar", corpo, descricao="Busca nos achados e guias do FaceBuy.", indexar=False)
 
 
-def pagina_404(cfg) -> tuple[str, str]:
-    # 404.html é servido em qualquer profundidade: usa links absolutos pelo url configurado quando houver.
-    pg = Pagina(cfg, "404.html")
-    corpo = """<article class="post post-simples"><header class="post-cabeca"><div><h1>Página não encontrada</h1></div></header>
+def pagina_404(cfg, posts) -> tuple[str, str]:
+    pg = Pagina(cfg, "404.html", absoluta=True)  # servida em qualquer pasta: usa o endereço completo
+    corpo = f"""<article class="post post-simples"><header class="post-cabeca"><h1>Página não encontrada</h1></header>
 <div class="texto"><p>O endereço pode ter mudado ou o achado já saiu do ar porque a campanha terminou.</p>
-<p><a class="btn btn-sec" href="./">Voltar ao início</a></p></div></article>"""
-    out = pg.render("Página não encontrada", corpo)
-    if cfg["url"]:
-        out = out.replace('href="./', f'href="{cfg["url"]}/').replace('src="./', f'src="{cfg["url"]}/')
-        out = re.sub(r'(href|src)="(assets/|busca/|achados/|guias/|como-funciona/|categoria/|sobre/|privacidade/|contato/|feed\.xml)',
-                     lambda m: f'{m.group(1)}="{cfg["url"]}/{m.group(2)}', out)
-    return pg.caminho, out
+<p><a class="btn btn-loja" href="{pg.r('')}">Voltar ao início</a></p></div></article>
+<section class="relacionados"><h2>Guias recentes</h2><div class="lista lista-3">{"".join(card_post(pg, p) for p in posts[:3])}</div></section>"""
+    return pg.caminho, pg.render("Página não encontrada", corpo, indexar=False)
 
 
 # --------------------------------------------------------------------------- feed, sitemap, busca
@@ -661,19 +823,32 @@ def pagina_404(cfg) -> tuple[str, str]:
 def gerar_extras(cfg, posts, achados, caminhos: list[str]) -> dict[str, str]:
     extras: dict[str, str] = {}
     base = cfg["url"]
-    indice = [{"t": p["titulo"], "r": p["resumo"], "c": p["categoria"], "u": f"p/{p['slug']}/", "k": "guia"} for p in posts]
-    indice += [{"t": a["titulo"], "r": a["comentario"], "c": a["categoria"],
-                "u": f"p/{a['guia']}/" if a.get("guia") else "achados/", "k": "achado"} for a in achados]
-    extras["busca.json"] = json.dumps(indice, ensure_ascii=False)
+    por_slug = {p["slug"]: p for p in posts}
+
+    def item(t, r, cat, u, k, ic, extra) -> dict:
+        return {"t": t, "r": r, "c": rotulo_cat(cat), "u": u, "k": k, "x": " ".join(extra),
+                "i": ICONES[ic], "cor": CATEGORIAS[cat]["cor"]}
+    indice = [item(p["titulo"], p["resumo"], p["categoria"], f"p/{p['slug']}/", "Guia", p["icone"],
+                   p["busca"] + [x["nome"] for x in p["produtos"]]
+                   + re.findall(r"^##+\s+(.+)$", p["corpo_md"], re.M)) for p in posts]
+    indice += [item(a["titulo"], a["comentario"], a["categoria"], f"p/{a['guia']}/" if a.get("guia") else "achados/", "Achado",
+                    por_slug[a["guia"]]["icone"] if a.get("guia") in por_slug else CATEGORIAS[a["categoria"]]["icone"], [])
+               for a in achados]
+    iguais = json.loads(SINONIMOS.read_text(encoding="utf-8")) if SINONIMOS.exists() else {}
+    extras["busca.json"] = json.dumps({"itens": indice, "iguais": iguais}, ensure_ascii=False)
     extras["robots.txt"] = "User-agent: *\nAllow: /\n" + (f"Sitemap: {base}/sitemap.xml\n" if base else "")
     if base:
         urls = []
         for c in caminhos:
-            if c == "404.html":
+            if c in ("404.html", "busca/index.html"):
                 continue
             loc = c[:-10] if c.endswith("index.html") else c
             m = re.fullmatch(r"p/([^/]+)/", loc)
-            data = next((p["data"] for p in posts if m and p["slug"] == m.group(1)), "")
+            data = next((p.get("atualizado") or p["data"] for p in posts if m and p["slug"] == m.group(1)), "")
+            if not m and re.match(r"(guias/|categoria/|$)", loc):  # listas mudam quando entra guia novo
+                dessa = [p["data"] for p in posts if not loc.startswith("categoria/")
+                         or CATEGORIAS[p["categoria"]]["slug"] == loc.split("/")[1]]
+                data = max(dessa, default="")
             lastmod = f"<lastmod>{data}</lastmod>" if data else ""
             urls.append(f"  <url><loc>{esc(base + '/' + loc)}</loc>{lastmod}</url>")
         extras["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -713,12 +888,14 @@ def build(silencioso: bool = False) -> int:
     paginas.append(pagina_lista(
         cfg, "guias/index.html", "Guias de compra",
         "Explicações diretas sobre o que olhar antes de comprar.", card_post, posts, posts, ativo="guias",
-        descricao="Todos os guias de compra e comparativos do FaceBuy."))
+        titulo_google="Guias de compra: o que olhar antes de comprar",
+        descricao="Guias e comparativos em português simples: Kindle, Alexa, ar-condicionado, SSD, nobreak, Wi-Fi, soundbar e mais."))
     paginas.append(pagina_lista(
         cfg, "achados/index.html", "Achados",
         "Produtos selecionados, cada um com o motivo da indicação. O preço atual fica na página da loja.",
         lambda pg, a: card_achado(pg, a, posts_por_slug, cfg), achados, posts, ativo="achados",
-        descricao="Achados selecionados com o motivo de cada indicação."))
+        titulo_google="Achados: produtos escolhidos e o motivo de cada um",
+        descricao="Produtos escolhidos nos guias do FaceBuy, cada um com o motivo da indicação e para quem ele serve."))
     for nome, c in CATEGORIAS.items():
         ps = [p for p in posts if p["categoria"] == nome]
         ac = [a for a in achados if a["categoria"] == nome]
@@ -726,12 +903,12 @@ def build(silencioso: bool = False) -> int:
 
         def cards(pg, item, _ps=ps):
             return card_post(pg, item) if item in _ps else card_achado(pg, item, posts_por_slug, cfg)
-        itens = sorted(ac + ps, key=lambda x: x["data"], reverse=True)
-        paginas.append(pagina_lista(cfg, pg_cat, nome, f"Achados e guias de {nome.lower()}.", cards, itens, posts,
-                                    descricao=f"Achados e guias de compra de {nome.lower()} no FaceBuy."))
+        rot, itens = rotulo_cat(nome), ps + ac  # guias primeiro, achados depois
+        paginas.append(pagina_lista(cfg, pg_cat, rot, esc(c["intro"]), cards, itens, posts, descricao=c["intro"],
+                                    titulo_google=f"{rot}: guias e achados", imagem=c["slug"], cat_ativa=nome))
     paginas += paginas_institucionais(cfg)
     paginas.append(pagina_busca(cfg, posts))
-    paginas.append(pagina_404(cfg))
+    paginas.append(pagina_404(cfg, posts))
 
     # Limpa o conteúdo anterior, mas preserva a pasta (pode estar aberta no servidor de prévia),
     # o repositório Git de publicação e o CNAME do domínio.
@@ -775,6 +952,7 @@ PADROES_PROIBIDOS = [
     (r"(?<![a-z])amazon\.com\.br/(dp|gp|s\?)", "URL da Amazon escrita direto (use amazon:ASIN)"),
     (r"\b(testei|testamos|comprei|compramos|uso há|usei por)\b", "experiência pessoal inventada"),
     (r"(estrelas|avaliações de clientes|nota \d[,.]\d)", "nota/avaliação de clientes da Amazon"),
+    (r"(ajud\w+ a manter o (site|projeto)|apoi\w+ o (site|projeto|facebuy))", "pedir apoio pelos links (a Amazon proíbe)"),
 ]
 
 
@@ -816,6 +994,13 @@ def validar(cfg, posts, achados, apenas_bloqueantes=False) -> list[str]:
             avisos.append(f"{nome}: sem seção '## Fontes'")
         if re.search(r"^#\s", p["corpo_md"], re.M):
             avisos.append(f"{nome}: usa '# ' (H1) no corpo")
+        if len(p.get("titulo_google") or p["titulo"]) > 60:
+            avisos.append(f"{nome}: título com {len(p.get('titulo_google') or p['titulo'])} letras; "
+                          "ponha 'titulo_google' com até 60 para o Google não cortar")
+        if p.get("descricao_google") and len(p["descricao_google"]) > 160:
+            avisos.append(f"{nome}: descricao_google com {len(p['descricao_google'])} letras (máximo 160)")
+        if p.get("curto") and len(p["curto"]) > 22:
+            avisos.append(f"{nome}: 'curto' com {len(p['curto'])} letras (máximo 22)")
         if len(p.get("resumo", "")) > 220:
             avisos.append(f"{nome}: resumo com {len(p['resumo'])} caracteres")
     for a in achados:

@@ -6,6 +6,9 @@
   "categoria": "Casa e Rede",
   "tipo": "guia",
   "resumo": "Quando o roteador da operadora basta, o que muda de verdade no Wi-Fi 6, 6E e 7, e quando um kit mesh com cabo resolve a casa toda.",
+  "curto": "Wi-Fi em casa",
+  "icone": "wifi",
+  "busca": ["roteador", "internet lenta", "repetidor de sinal", "wifi não chega no quarto", "rede", "fibra", "modem", "tp-link", "deco"],
   "produtos": [
     {"asin": "B0G4NDB2P4", "nome": "Mercusys MR80X V4 (Wi-Fi 6 AX3000)", "para_quem": "Apartamento ou casa pequena que quer trocar um roteador antigo por Wi-Fi 6 com portas gigabit."},
     {"asin": "B0D4ZLWZBW", "nome": "TP-Link Deco X50 (kit com 2 unidades)", "para_quem": "Casa grande, sobrado ou paredes grossas, de preferência com cabo de rede entre os pontos."},
@@ -93,6 +96,8 @@ A porta WAN limita a internet que entra no roteador. Porta gigabit atende planos
 **Mesh deixa a internet mais rápida?** Só se o problema for cobertura. Se o plano é lento, nenhum roteador acelera a conexão da operadora.
 
 **Preciso de 6 GHz?** Ajuda em prédios com muitas redes em 5 GHz e com aparelhos compatíveis perto do roteador. Para cobrir cômodos distantes, 5 GHz e um bom posicionamento ainda pesam mais.
+
+**Dá para manter o Wi-Fi quando a luz cai?** Dá, com um mini nobreak de 12 V no roteador e na ONT. Explicamos a conta no guia de [nobreak para PC e roteador](../nobreak-para-pc-e-roteador/).
 
 ## Fontes
 

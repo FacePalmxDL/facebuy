@@ -6,6 +6,9 @@
   "categoria": "Dicas de compra",
   "tipo": "guia",
   "resumo": "As datas de promoção de 2026 conferidas na imprensa, o que costuma acontecer em 2027 e como usar cada uma sem cair em desconto de fachada.",
+  "icone": "calendario",
+  "titulo_google": "Calendário de promoções 2027: quando vale a pena comprar",
+  "busca": ["black friday", "prime day", "dia do consumidor", "liquidação", "desconto", "oferta", "presente", "natal", "dia das mães"],
   "produtos": [
     {"asin": "B0G4SL3W21", "nome": "Kindle 16 GB (modelo mais recente)", "para_quem": "Para quem quer um leitor de e-books simples, de tela de 6 polegadas, para si ou como presente de Natal, Dia das Mães ou Dia dos Pais."},
     {"asin": "B09B8VGCR8", "nome": "Echo Dot com Alexa", "para_quem": "Para quem quer uma caixinha inteligente para música, alarmes, timers e controle de aparelhos compatíveis por voz."}

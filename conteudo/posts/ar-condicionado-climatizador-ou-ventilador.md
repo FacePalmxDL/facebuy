@@ -6,6 +6,11 @@
   "categoria": "Casa e Cozinha",
   "tipo": "comparativo",
   "resumo": "Ventilador refresca você, climatizador só funciona com ar seco e o ar-condicionado é o único que baixa a temperatura. Veja BTUs, etiqueta do Inmetro e instalação.",
+  "curto": "Ar-condicionado",
+  "icone": "ar",
+  "titulo_google": "Ar-condicionado, climatizador ou ventilador: qual escolher",
+  "descricao_google": "Ventilador refresca você, climatizador só funciona com ar seco e só o ar-condicionado baixa a temperatura. Veja BTUs, etiqueta e instalação.",
+  "busca": ["calor", "verão", "refrescar o quarto", "inverter", "split", "btu", "umidificador", "ventilador de teto"],
   "produtos": [
     {"asin": "B0F8Y5473Y", "nome": "Ventilador de coluna Arno X-Treme 7 VE72 40 cm (110 V)", "para_quem": "Quem quer alívio barato de operar, perto do corpo, sem obra nem instalação."},
     {"asin": "B0CCBGXKLP", "nome": "Climatizador Ventisol CLIN16 16 L 130 W (127 V)", "para_quem": "Quem mora em cidade de clima seco no verão e consegue manter uma janela aberta."},

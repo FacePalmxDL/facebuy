@@ -6,6 +6,9 @@
   "categoria": "Games",
   "tipo": "comparativo",
   "resumo": "Xbox, DualSense ou 8BitDo no PC? Comparamos compatibilidade com Windows e Steam, conexão, gatilhos, giroscópio, drift, bateria e latência.",
+  "curto": "Controle para PC",
+  "icone": "controle",
+  "busca": ["joystick", "gamepad", "manete", "drift", "ps5", "xbox", "jogar", "pc gamer"],
   "produtos": [
     {"asin": "B088GJR4B9", "nome": "Controle Sem Fio Xbox Series X|S (preto)", "para_quem": "Quem quer um controle que o Windows e a maioria dos jogos reconhecem sem nenhuma configuração."},
     {"asin": "B0FY6Y9WZT", "nome": "Controle DualSense Midnight Black", "para_quem": "Quem joga muito pela Steam, já tem PS5 ou quer giroscópio, gatilhos adaptáveis e resposta tátil nos jogos compatíveis."},
@@ -95,6 +98,8 @@ O controle do Xbox funciona com duas pilhas AA, que vêm na caixa: dá para troc
 **O DualSense funciona fora da Steam?** Sim, em jogos com suporte. A Sony avisa que a compatibilidade varia conforme o jogo.
 
 **Bluetooth atrapalha em jogo competitivo?** Pode. No controle do Xbox, o Bluetooth quase dobrou o atraso medido em relação ao cabo.
+
+Se o que incomoda é a tela de carregamento, o ganho vem de outro lugar: veja [como escolher um SSD](../como-escolher-ssd-nvme/).
 
 ## Fontes
 

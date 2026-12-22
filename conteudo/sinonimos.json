@@ -1,0 +1,71 @@
+{
+  "wifi": [
+    "wi fi",
+    "wireless",
+    "sinal de internet"
+  ],
+  "nobreak": [
+    "no break",
+    "ups"
+  ],
+  "ar condicionado": [
+    "arcondicionado",
+    "ar condicionados",
+    "split"
+  ],
+  "soundbar": [
+    "sound bar",
+    "barra de som",
+    "caixa de som da tv",
+    "caixa de som tv"
+  ],
+  "kindle": [
+    "leitor digital",
+    "leitor de livro",
+    "e reader",
+    "ereader"
+  ],
+  "alexa": [
+    "echo",
+    "eco dot",
+    "alexia"
+  ],
+  "controle": [
+    "joystick",
+    "manete",
+    "gamepad"
+  ],
+  "queda de luz": [
+    "falta de luz",
+    "apagao",
+    "caiu a luz",
+    "queda de energia"
+  ],
+  "powerbank": [
+    "power bank",
+    "bateria externa",
+    "carregador portatil"
+  ],
+  "airfryer": [
+    "air fryer",
+    "fritadeira sem oleo",
+    "fritadeira eletrica"
+  ],
+  "microsd": [
+    "micro sd",
+    "cartao de memoria",
+    "cartao sd"
+  ],
+  "ssd": [
+    "nvme",
+    "m 2"
+  ],
+  "notebook": [
+    "laptop",
+    "note book"
+  ],
+  "roteador": [
+    "router",
+    "modem"
+  ]
+}

@@ -6,6 +6,8 @@
   "categoria": "Dicas de compra",
   "tipo": "guia",
   "resumo": "Histórico de preço, cupom que não entra, vendedor parceiro, frete e Pix x parcelado: como separar desconto real da velha \"metade do dobro\".",
+  "icone": "lupa",
+  "busca": ["desconto", "oferta", "cupom", "golpe", "black friday", "histórico de preço", "metade do dobro"],
   "produtos": []
 }
 ---

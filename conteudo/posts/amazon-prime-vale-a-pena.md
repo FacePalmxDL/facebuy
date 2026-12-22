@@ -6,6 +6,8 @@
   "categoria": "Dicas de compra",
   "tipo": "guia",
   "resumo": "Frete grátis, Prime Video com anúncios, música, leitura, jogos e ofertas: o que a assinatura inclui hoje no Brasil, o que fica de fora e para quem compensa.",
+  "icone": "caixa",
+  "busca": ["amazon prime", "frete grátis", "assinatura", "prime video", "entrega"],
   "produtos": []
 }
 ---
@@ -40,7 +42,7 @@ Mais de 100 milhões de músicas e milhões de episódios de podcast, sem anúnc
 
 ### Prime Reading
 
-Um catálogo rotativo com milhares de e-books e revistas, sem custo adicional, para ler no Kindle ou no aplicativo. Não confunda com o Kindle+ (antigo Kindle Unlimited), a assinatura de leitura paga separadamente.
+Um catálogo rotativo com milhares de e-books e revistas, sem custo adicional, para ler no Kindle ou no aplicativo. Não confunda com o Kindle+ (antigo Kindle Unlimited), a assinatura de leitura paga separadamente. Se você ainda não tem o aparelho, veja [qual Kindle comprar](../qual-kindle-comprar/).
 
 ### Jogos: Prime Gaming, agora Amazon Luna
 
@@ -48,7 +50,7 @@ A página de assinatura ainda chama o benefício de Prime Gaming: jogos e conte�
 
 ### Ofertas exclusivas e acesso antecipado
 
-Membros Prime veem ofertas exclusivas na página de ofertas (filtro "Exclusivo Prime") e algumas promoções antes dos demais clientes (filtro "Acesso Antecipado Prime"). A Amazon também promove eventos anuais de ofertas só para assinantes.
+Membros Prime veem ofertas exclusivas na página de ofertas (filtro "Exclusivo Prime") e algumas promoções antes dos demais clientes (filtro "Acesso Antecipado Prime"). A Amazon também promove eventos anuais de ofertas só para assinantes: as datas estão no [calendário de promoções](../calendario-de-promocoes-no-brasil/).
 
 ### Audible
 
