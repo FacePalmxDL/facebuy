@@ -6,8 +6,9 @@
 set -euo pipefail
 
 DEST="${FACEBUY_DIR:-$HOME/facebuy-site}"
-REPO_HTTPS="https://github.com/FacePalmxDL/facebuy.git"
-REPO_SSH="git@github.com:FacePalmxDL/facebuy.git"
+REPO="${FACEBUY_REPO:-FacePalmxDL/facebuy}"
+REPO_HTTPS="https://github.com/$REPO.git"
+REPO_SSH="git@github.com:$REPO.git"
 CHAVE="$HOME/.ssh/facebuy_deploy"
 HOSTS="$HOME/.ssh/known_hosts_github"
 ESTADO_TGZ="${1:-}"
@@ -28,12 +29,15 @@ curl -fsS https://api.github.com/meta \
   | python3 -c 'import json,sys; [print("github.com", k) for k in json.load(sys.stdin)["ssh_keys"]]' > "$HOSTS.tmp"
 if [ -s "$HOSTS.tmp" ]; then mv "$HOSTS.tmp" "$HOSTS"; chmod 644 "$HOSTS"; else rm -f "$HOSTS.tmp"; echo "ERRO: não li as chaves do GitHub"; exit 1; fi
 
-# 3) Código: busca pelo HTTPS público, envio pelo SSH com a chave acima.
-[ -d "$DEST/.git" ] || git clone -q "$REPO_HTTPS" "$DEST"
+# 3) Código: envio pelo SSH com a chave acima. Busca pelo HTTPS público ou, com o repositório privado, pelo mesmo SSH.
+SSH="ssh -i $CHAVE -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOSTS -o StrictHostKeyChecking=yes"
+BUSCA="$REPO_HTTPS"
+GIT_TERMINAL_PROMPT=0 git ls-remote -q "$REPO_HTTPS" >/dev/null 2>&1 || BUSCA="$REPO_SSH"
+[ -d "$DEST/.git" ] || GIT_SSH_COMMAND="$SSH" git clone -q "$BUSCA" "$DEST"
 cd "$DEST"
-git remote set-url origin "$REPO_HTTPS"
+git remote set-url origin "$BUSCA"
 git remote set-url --push origin "$REPO_SSH"
-git config core.sshCommand "ssh -i $CHAVE -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOSTS -o StrictHostKeyChecking=yes"
+git config core.sshCommand "$SSH"
 git config user.name "FacePalmxDL"
 git config user.email "326619354+FacePalmxDL@users.noreply.github.com"
 git fetch -q origin
@@ -70,5 +74,5 @@ install -m 644 ferramentas/servidor/facebuy_site_produtos.py "$HOME/.hermes/scri
 # 8) Diagnóstico (não publica nem manda mensagem) e chave pública para cadastrar no GitHub.
 python3 gerar.py diagnostico
 echo
-echo "CHAVE PUBLICA (deploy key com escrita em FacePalmxDL/facebuy):"
+echo "CHAVE PUBLICA (deploy key com escrita em $REPO):"
 cat "$CHAVE.pub"

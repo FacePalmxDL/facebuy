@@ -3,19 +3,30 @@
   "titulo": "Calendário de promoções: quando costuma valer a pena comprar",
   "slug": "calendario-de-promocoes-no-brasil",
   "data": "2026-12-19",
+  "atualizado": "2026-12-22",
   "categoria": "Dicas de compra",
   "tipo": "guia",
-  "resumo": "As datas de promoção de 2026 conferidas na imprensa, o que costuma acontecer em 2027 e como usar cada uma sem cair em desconto de fachada.",
+  "resumo": "As datas de 2026, conferidas na imprensa, a previsão para 2027 e o que fazer algumas semanas antes de cada uma.",
+  "curto": "Calendário",
   "icone": "calendario",
   "titulo_google": "Calendário de promoções 2027: quando vale a pena comprar",
+  "descricao_google": "Liquidações de janeiro, Dia do Consumidor, Prime Day, Black Friday e Cyber Monday: as datas de 2026 e a previsão para 2027, mês a mês.",
+  "principais": ["calendário", "black friday", "prime day", "cyber monday", "liquidação", "dia do consumidor"],
   "busca": ["black friday", "prime day", "dia do consumidor", "liquidação", "desconto", "oferta", "presente", "natal", "dia das mães"],
+  "conferido": "2026-12-20",
+  "resposta": "As lojas concentram campanhas no começo de janeiro, na semana de 15 de março, no Prime Day (meio do ano, só para assinantes) e na Black Friday, em novembro. Nenhuma data garante preço baixo: escolha o modelo antes e acompanhe o preço por algumas semanas.",
+  "fontes_conferidas": "2026-12-22",
   "produtos": [
-    {"asin": "B0G4SL3W21", "nome": "Kindle 16 GB (modelo mais recente)", "para_quem": "Para quem quer um leitor de e-books simples, de tela de 6 polegadas, para si ou como presente de Natal, Dia das Mães ou Dia dos Pais."},
-    {"asin": "B09B8VGCR8", "nome": "Echo Dot com Alexa", "para_quem": "Para quem quer uma caixinha inteligente para música, alarmes, timers e controle de aparelhos compatíveis por voz."}
+    {"asin": "B0G4SL3W21", "fonte": "https://www.aboutamazon.com.br/noticias/dispositivos/amazon-apresenta-a-nova-familia-kindle",
+     "nome": "Kindle 16 GB (modelo mais recente)", "nome_curto": "Kindle (2026)",
+     "para_quem": "O leitor de e-books mais simples da linha, com tela de 6 polegadas, para você ou de presente no Natal, no Dia das Mães ou no Dia dos Pais."},
+    {"asin": "B0GMKBR3QH", "fonte": "https://www.aboutamazon.com/news/devices/echo-speaker-lineup",
+     "nome": "Echo Dot (2026)", "nome_curto": "Echo Dot",
+     "para_quem": "Caixinha com Alexa para ouvir música e mandar na casa por voz. A de 2026 já conversa direto com lâmpada e tomada Zigbee, Matter e Thread."}
   ]
 }
 ---
-Comprar na data certa ajuda, mas não faz milagre. Nenhuma data garante preço baixo, e várias delas são justamente quando aparece a "metade do dobro": o preço sobe antes e "cai" no dia do evento. O calendário serve para duas coisas: saber **quando começar a acompanhar** um produto e **quando as lojas concentram campanhas**. Abaixo estão as datas de 2026, conferidas na imprensa, e o que costuma acontecer em 2027.
+Data de promoção não é garantia de preço baixo. Várias delas são justamente a época da "metade do dobro", em que o preço sobe antes e "cai" no dia. Mesmo assim o calendário ajuda, porque diz quando começar a olhar o preço e em que semanas as lojas fazem mais campanha.
 
 ## O ano em uma tabela
 
@@ -30,67 +41,65 @@ Comprar na data certa ajuda, mas não faz milagre. Nenhuma data garante preço b
 | Cyber Monday | 30/11 | Segunda depois da Black Friday (29/11) |
 | Natal | 25/12 (sexta) | 25/12 (sábado) |
 
-As datas de 2027 seguem a regra de cada evento e ainda dependem de anúncio das lojas. Trate-as como previsão.
+As datas de 2027 seguem a regra de cada evento. Trate como previsão, porque as campanhas ainda dependem de anúncio das lojas.
 
-## Janeiro: liquidações pós-Natal
+## Janeiro: estoque que sobrou
 
-Depois das festas, o varejo precisa girar estoque. Em janeiro de 2026, segundo a Folha, o Magalu fez a tradicional Liquidação Fantástica no dia 9, a Casas Bahia teve campanha de 2 a 17 de janeiro e várias liquidações se estenderam até a metade do mês. Na Liquidação Fantástica, as lojas físicas misturam itens novos e de mostruário.
+Depois das festas o varejo quer girar estoque. Em janeiro de 2026, segundo a Folha, o Magalu fez a Liquidação Fantástica no dia 9, a Casas Bahia teve campanha de 2 a 17 de janeiro e outras liquidações foram até a metade do mês.
 
-**O que esperar em 2027:** queimas de estoque concentradas na primeira quinzena de janeiro. É uma boa janela para modelos que estão saindo de linha. Dois cuidados: confira se o anúncio fala em "mostruário" e qual é a garantia, e, em eletrônicos, se o modelo antigo ainda recebe atualizações.
+É uma boa janela para modelo que está saindo de linha. Na Liquidação Fantástica as lojas físicas misturam produto novo e de mostruário, então procure a palavra "mostruário" no anúncio e pergunte da garantia. Em eletrônico, veja também se o modelo antigo ainda recebe atualização.
 
 ## Março: Dia do Consumidor
 
-O 15 de março virou uma semana, e às vezes um mês, de campanhas. Em 2026, segundo o Estadão, a Amazon fez a sua Semana do Consumidor de 9 a 15 de março, o Magazine Luiza teve ofertas de 14 a 20 de março e a Shopee fez o festival "15.3", com cupons distribuídos ao longo do mês.
+O 15 de março virou semana, às vezes mês. Em 2026, conta o Estadão, a Semana do Consumidor da Amazon foi de 9 a 15 de março, o Magazine Luiza fez ofertas de 14 a 20 e a Shopee teve o festival "15.3", com cupons ao longo do mês.
 
-**O que esperar em 2027:** o dia 15 cai numa segunda-feira, e as campanhas costumam ocupar a semana em torno da data. Como as campanhas de 2026 incluíram eletrônicos e eletrodomésticos, vale começar a anotar preços desses itens já em fevereiro.
+Em 2027 o dia 15 cai numa segunda-feira. As campanhas de 2026 incluíram eletrônicos e eletrodomésticos, então vale anotar o preço deles já em fevereiro.
 
-## Maio e agosto: Dia das Mães e Dia dos Pais
+## Maio e agosto: datas de presente
 
-As duas datas caem no segundo domingo do mês: em 2026, foram 10 de maio e 9 de agosto. Em 2027, pela mesma regra, devem ser 9 de maio e 8 de agosto. Nenhuma das duas é feriado, mas ambas movimentam o comércio.
+Dia das Mães e Dia dos Pais caem no segundo domingo do mês. Foram 10 de maio e 9 de agosto em 2026, e pela mesma regra devem ser 9 de maio e 8 de agosto em 2027.
 
-São datas de presente, então o que mais pesa é o **prazo de entrega**. Se o presente é um eletrônico, comece a olhar o histórico de preço algumas semanas antes, para ter base de comparação quando as campanhas começarem.
+Aqui o prazo de entrega pesa mais que o desconto. Se o presente é um eletrônico, olhe o histórico de preço algumas semanas antes, para ter com o que comparar.
 
 ## Julho: Prime Day
 
-O Prime Day é o evento de ofertas da Amazon exclusivo para assinantes do Prime. No Brasil, ele existe desde 2020. Em 2026, foi de 1º a 7 de julho, com mais de 35 categorias, incluindo os dispositivos da própria Amazon. As datas só foram oficializadas em 10 de junho, cerca de três semanas antes.
+É o evento da Amazon só para quem assina o Prime, e existe no Brasil desde 2020. Em 2026 foi de 1º a 7 de julho, com mais de 35 categorias. A data só ficou oficial em 10 de junho, umas três semanas antes.
 
-**O que esperar em 2027:** o evento costuma acontecer no meio do ano. A data exata depende do anúncio oficial. Se você não assina o Prime, faça a conta antes: as ofertas do evento não valem para quem não é membro.
+Se você não assina, [faça a conta do Prime](../amazon-prime-vale-a-pena/) antes, porque as ofertas do evento não valem para quem está de fora.
 
-Como os dispositivos da própria Amazon, a exemplo de Kindle e Echo, estão entre as categorias do evento, quem já pensa em um deles, para uso próprio ou para presentear, pode usar o Prime Day e a Black Friday como datas para comparar o preço com o histórico. Dois exemplos:
+Os aparelhos da própria Amazon entram no evento. Quem já pensa num Kindle ou num Echo pode usar o Prime Day e a Black Friday como datas para comparar o preço com o histórico. Dois exemplos:
 
 [[produto:B0G4SL3W21]]
 
-[[produto:B09B8VGCR8]]
-
-Confira o preço atual na loja e compare com o histórico antes de decidir.
+[[produto:B0GMKBR3QH]]
 
 ## Novembro: Black Friday e Cyber Monday
 
-Em 2026, a Black Friday caiu em 27 de novembro e a Cyber Monday em 30 de novembro. A Black Friday acompanha a sexta-feira seguinte ao Dia de Ação de Graças americano. Por essa regra, em 2027 ela deve cair em 26 de novembro, com a Cyber Monday em 29.
+Em 2026 foram nos dias 27 e 30 de novembro. A Black Friday acompanha a sexta depois do Dia de Ação de Graças americano, e por essa regra deve cair em 26 de novembro de 2027, com a Cyber Monday no dia 29.
 
-Um ponto que pouca gente considera: segundo especialista ouvido pelo TechTudo, no Brasil a Cyber Monday muitas vezes funciona como continuação da Black Friday. Ou seja, a segunda-feira não garante preço menor que a sexta. Se o produto chegou ao seu preço-alvo na sexta, esperar é apostar.
+Muita gente espera a segunda achando que vai baixar mais. Um especialista ouvido pelo TechTudo diz que, no Brasil, a Cyber Monday muitas vezes é só a continuação da Black Friday. Se o produto chegou ao seu preço-alvo na sexta, esperar é apostar.
 
-Essa também é a data em que mais se fala de "metade do dobro". O ideal é acompanhar o preço desde setembro ou outubro. Os passos estão no guia [como saber se uma promoção é de verdade](../como-saber-se-promocao-e-verdadeira/).
+Também é quando mais se fala em "metade do dobro". Comece a olhar o preço em setembro ou outubro e use os passos do guia [como saber se uma promoção é de verdade](../como-saber-se-promocao-e-verdadeira/).
 
 ## Dezembro: Natal
 
-O Natal cai em uma sexta-feira em 2026 e em um sábado em 2027. Para presentes, a estratégia mais simples é juntar a lista do Natal com a da Black Friday e resolver as duas em novembro. Quem deixa para dezembro precisa olhar, antes de pagar, o prazo de entrega informado no carrinho, e não só o preço.
+Cai numa sexta em 2026 e num sábado em 2027. O mais simples é juntar a lista do Natal com a da Black Friday e resolver as duas em novembro. Se ficou para dezembro, olhe o prazo de entrega no carrinho antes de pagar.
 
-## Como usar o calendário
+## O que fazer antes de cada data
 
-1. **Defina o modelo exato** antes da data: memória, voltagem, cor, geração.
-2. **Comece a acompanhar** algumas semanas antes, com histórico de preço ou alerta.
-3. **Escolha um preço-alvo** com base no menor valor dos últimos meses.
-4. **Na data, compare o total:** frete, Pix e parcelado, cupom aplicado no carrinho.
-5. **Se não chegar ao alvo, espere.** Quase todo trimestre tem uma campanha nova.
+1. Escolha o modelo exato: memória, voltagem, cor e geração.
+2. Acompanhe o preço por algumas semanas, com histórico ou alerta.
+3. Defina um preço-alvo com base no menor valor dos últimos meses.
+4. No dia, compare o total com frete, forma de pagamento e cupom já aplicado no carrinho.
+5. Não chegou ao alvo? Espere. Quase todo trimestre tem campanha nova.
 
 ## Perguntas rápidas
 
-**A Black Friday é sempre a data mais barata do ano?** Não necessariamente. Depende do produto e do histórico; às vezes o menor preço aparece em outra campanha ou num dia comum.
+**A Black Friday é sempre a data mais barata do ano?** Não necessariamente. Depende do produto. Às vezes o menor preço aparece em outra campanha ou num dia comum.
 
-**Preciso ser Prime para aproveitar o Prime Day?** Sim. As ofertas do evento são exclusivas para membros Prime.
+**Preciso ser Prime para aproveitar o Prime Day?** Sim. As ofertas são exclusivas para membros.
 
-**As datas de 2027 já estão confirmadas?** Não. As datas comemorativas seguem regras fixas, como o segundo domingo do mês, mas campanhas como Prime Day e liquidações dependem do anúncio de cada loja.
+**As datas de 2027 já estão confirmadas?** Não. As comemorativas seguem regra fixa, como o segundo domingo do mês. Prime Day e liquidações dependem do anúncio de cada loja.
 
 ## Fontes
 
@@ -100,3 +109,5 @@ O Natal cai em uma sexta-feira em 2026 e em um sábado em 2027. Para presentes, 
 - [Época Negócios: quando é o Dia dos Pais em 2026](https://epocanegocios.globo.com/brasil/noticia/2026/08/quando-e-o-dia-dos-pais-em-2026-veja-em-que-dia-cai-a-data-comemorativa.ghtml)
 - [Estadão/TecMundo: datas do Prime Day 2026 no Brasil](https://www.estadao.com.br/tecmundo/big-techs/413757-amazon-confirma-datas-do-prime-day-2026-com-descontos-para-assinantes/)
 - [TechTudo: Black Friday ou Cyber Monday em 2026](https://www.techtudo.com.br/guia/2026/11/black-friday-ou-cyber-monday-veja-quando-comprar-eletronicos-bf2026-edsoftwares.ghtml)
+- [Amazon Brasil: a nova família Kindle, de outubro de 2026](https://www.aboutamazon.com.br/noticias/dispositivos/amazon-apresenta-a-nova-familia-kindle)
+- [Amazon: o Echo Dot de 2026 (em inglês)](https://www.aboutamazon.com/news/devices/echo-speaker-lineup)

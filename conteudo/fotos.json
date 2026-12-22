@@ -1,0 +1,54 @@
+{
+  "B088GJR4B9": {
+    "nome": "Controle Xbox Series",
+    "arquivo": "xbox-series-preto.webp",
+    "largura": 300,
+    "altura": 215,
+    "alt": "Controle Xbox Series preto visto de frente",
+    "autor": "uKER",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+    "origem": "https://commons.wikimedia.org/wiki/File:Xbox_Series_Controller_Carbon_Black.jpg",
+    "mudancas": "recortada e sem o fundo",
+    "conferido": "2026-12-22"
+  },
+  "B0FY6Y9WZT": {
+    "nome": "DualSense",
+    "arquivo": "dualsense-midnight-black.webp",
+    "largura": 300,
+    "altura": 210,
+    "alt": "Controle DualSense preto visto de frente",
+    "autor": "Chris Woodrich",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+    "origem": "https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(front).jpg",
+    "mudancas": "recortada e sem o fundo",
+    "conferido": "2026-12-22"
+  },
+  "B0DKLQT9XR": {
+    "nome": "Echo Dot Max",
+    "arquivo": "echo-dot-max-grafite.webp",
+    "largura": 230,
+    "altura": 228,
+    "alt": "Echo Dot Max grafite visto de frente, com os botões de volume no painel redondo",
+    "autor": "TaurusEmerald",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+    "origem": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_Max.jpg",
+    "mudancas": "recortada, sem o fundo e sem o suporte",
+    "conferido": "2026-12-22"
+  },
+  "B0F6CY514C": {
+    "nome": "Controle Pro do Switch 2",
+    "arquivo": "controle-pro-switch-2.webp",
+    "largura": 300,
+    "altura": 209,
+    "alt": "Controle Pro do Nintendo Switch 2 preto visto de frente",
+    "autor": "Kyu3a",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+    "origem": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_Pro_Controller.jpg",
+    "mudancas": "recortada, sem o fundo e sem o reflexo colorido da luz",
+    "conferido": "2026-12-22"
+  }
+}

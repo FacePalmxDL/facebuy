@@ -4,7 +4,7 @@
     "titulo": "Kingston NV3 1 TB: para aposentar o HD ou o SSD SATA",
     "asin": "B0DBR3DZWG",
     "categoria": "PC e Hardware",
-    "comentario": "PCIe 4.0 em formato 2280 para tirar o PC ou notebook do HD ou do SSD SATA. Não tem DRAM e varia de memória entre lotes, então serve muito bem para sistema e jogos, mas não é o indicado para PS5 nem para quem grava arquivos enormes o dia inteiro.",
+    "comentario": "Para tirar o PC ou o notebook do HD ou do SSD SATA. É PCIe 4.0, no formato 2280, e vai muito bem com sistema e jogos. Não tem DRAM, e a Kingston não diz que tipo de memória usa. Para o PS5 ou para gravar arquivo enorme o dia inteiro, prefira outro.",
     "guia": "como-escolher-ssd-nvme",
     "data": "2026-12-19",
     "destaque": true
@@ -14,72 +14,79 @@
     "titulo": "WD_BLACK SN850X com dissipador: pronto para o PS5",
     "asin": "B0B7CPSN2K",
     "categoria": "PC e Hardware",
-    "comentario": "Tem DRAM, PCIe 4.0 rápido e já vem com dissipador, que é o que o PS5 pede. Também é boa escolha para PC de jogos que vai encher o disco com títulos grandes.",
+    "comentario": "O PS5 pede dissipador, e este já vem com um. Tem DRAM e lê até 7.300 MB/s. Confira no título se é a versão com a peça, porque a mesma linha é vendida sem.",
     "guia": "como-escolher-ssd-nvme",
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "icone": "controle"
   },
   {
     "id": "corsair-rm750e-750-w-atx-3-1-na-medida-para-uma-rtx-3080",
-    "titulo": "Corsair RM750e: 750 W ATX 3.1 na medida para uma RTX 3080",
+    "titulo": "Corsair RM750e: 750 W com ATX 3.1, para uma RTX 3080",
     "asin": "B0DPR6X7JX",
     "categoria": "PC e Hardware",
-    "comentario": "750 W é a potência que a NVIDIA recomenda para a RTX 3080. A RM750e segue o padrão ATX 3.1, é silenciosa e evita pagar por uma fonte maior do que o PC precisa.",
+    "comentario": "A NVIDIA recomenda 750 W para a RTX 3080, e é isso que a RM750e tem. A de 2025 segue o padrão ATX 3.1 e tem nota A de ruído na Cybenetics.",
     "guia": "fonte-para-pc-potencia-e-80-plus",
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "icone": "fonte"
   },
   {
     "id": "intelbras-efb-12net-internet-de-pe-quando-a-luz-cai",
     "titulo": "Intelbras EFB 12NET: internet de pé quando a luz cai",
     "asin": "B0H4S2MGXZ",
     "categoria": "Casa e Rede",
-    "comentario": "Mini nobreak de 12 V para roteador ou ONT. Como trabalha direto em corrente contínua, dura bem mais que um nobreak comum ligado só na internet. Confira se a fonte do seu roteador é de 12 V antes de comprar.",
+    "comentario": "Mini nobreak de 12 V para o roteador ou o aparelho de fibra. A Intelbras fala em até 4 horas com carga leve. Antes de comprar, veja se a fonte do seu roteador é de 12 V.",
     "guia": "nobreak-para-pc-e-roteador",
     "data": "2026-12-19",
-    "destaque": true
+    "destaque": true,
+    "icone": "bateria"
   },
   {
     "id": "nobreak-intelbras-attiv-seno-700-va-para-pc-de-escritorio",
     "titulo": "Nobreak Intelbras ATTIV Seno 700 VA para PC de escritório",
     "asin": "B0CC9RNZVB",
     "categoria": "Casa e Rede",
-    "comentario": "Onda senoidal pura, que é o que fontes com PFC ativo exigem para não desligar na queda de energia. Atende um PC de escritório com consumo total de até uns 350 W.",
+    "comentario": "Tem onda senoidal, que as fontes de PC com PFC ativo pedem, e atende um PC de escritório que gaste menos de 350 W no total. A marca avisa que algumas fontes podem não combinar: teste assim que chegar.",
     "guia": "nobreak-para-pc-e-roteador",
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "icone": "torre"
   },
   {
     "id": "tp-link-deco-x50-mesh-wi-fi-6-para-casa-grande-ou-sobrado",
     "titulo": "TP-Link Deco X50: mesh Wi-Fi 6 para casa grande ou sobrado",
     "asin": "B0D4ZLWZBW",
     "categoria": "Casa e Rede",
-    "comentario": "Kit com duas unidades para quando um roteador só não alcança os quartos. Rende mais com cabo de rede entre os pontos; sem cabo, posicione o segundo no meio do caminho.",
+    "comentario": "Duas unidades, para quando um roteador só não chega aos quartos. Rende mais com cabo de rede entre elas. Sem cabo, ponha a segunda no meio do caminho.",
     "guia": "roteador-wifi-6-ou-mesh",
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "icone": "wifi"
   },
   {
     "id": "mercusys-mr80x-wi-fi-6-com-portas-gigabit-para-apartamento",
     "titulo": "Mercusys MR80X: Wi-Fi 6 com portas gigabit para apartamento",
     "asin": "B0G4NDB2P4",
     "categoria": "Casa e Rede",
-    "comentario": "Troca simples para quem ainda usa um roteador antigo ou só o da operadora e quer Wi-Fi 6 com portas gigabit. Pode ser ligado com a ONT da operadora em modo bridge.",
+    "comentario": "Troca simples para quem ainda usa um roteador antigo ou só o da operadora. É Wi-Fi 6, tem portas gigabit e pode trabalhar com a ONT da operadora em modo bridge.",
     "guia": "roteador-wifi-6-ou-mesh",
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "icone": "roteador"
   },
   {
     "id": "jbl-bar-1000mk2-surround-de-verdade-sem-fio-ate-o-sofa",
-    "titulo": "JBL Bar 1000MK2: surround de verdade sem fio até o sofá",
+    "titulo": "JBL Bar 1000MK2: caixas de trás sem fio e com bateria",
     "asin": "B0FPRN2K78",
     "categoria": "Áudio e TV",
-    "comentario": "7.1.4 com Dolby Atmos e caixas traseiras que se destacam da barra e funcionam com bateria. Faz mais sentido em salas pequenas e médias; para salas grandes, veja a comparação com a 1300XMK2.",
+    "comentario": "As caixas de trás se soltam da barra e funcionam com bateria. É 7.1.4 com Dolby Atmos, para sala pequena ou média. Se a sua é grande, veja a comparação com a 1300XMK2.",
     "guia": "jbl-bar-1000-mk2-ou-1300x-mk2",
     "data": "2026-12-19",
-    "destaque": true
+    "destaque": true,
+    "icone": "caixas"
   },
   {
     "id": "jbl-cinema-sb595-canal-central-e-atmos-sem-gastar-com-sistem",
     "titulo": "JBL Cinema SB595: canal central e Atmos sem gastar com sistema completo",
     "asin": "B0FZXTYQ3V",
     "categoria": "Áudio e TV",
-    "comentario": "3.1.2 com canal central dedicado, que é o que deixa os diálogos claros, e alto-falantes voltados para o teto. Boa opção para quem reclama que não entende as falas dos filmes.",
+    "comentario": "Para quem vive aumentando o volume e mesmo assim não entende as falas do filme. É 3.1.2, com um alto-falante só para as vozes e outros virados para o teto.",
     "guia": "como-escolher-soundbar",
     "data": "2026-12-19"
   },
@@ -88,7 +95,7 @@
     "titulo": "Kindle Paperwhite (2026): o Kindle para quem lê muito",
     "asin": "B0GV5VHTL6",
     "categoria": "Dispositivos Amazon",
-    "comentario": "Tela de 7 polegadas, luz quente para ler à noite e proteção contra água. Para a maioria dos leitores frequentes, é o melhor equilíbrio da linha.",
+    "comentario": "É o que indicamos para a maioria de quem lê bastante: tela de 7 polegadas, luz quente para a noite e proteção contra água.",
     "guia": "qual-kindle-comprar",
     "data": "2026-12-19"
   },
@@ -97,7 +104,7 @@
     "titulo": "Echo Dot (2026): a Alexa para qualquer cômodo",
     "asin": "B0GMKBR3QH",
     "categoria": "Dispositivos Amazon",
-    "comentario": "Som melhor que o do Echo Pop e hub de casa inteligente embutido. Se a ideia é começar a automatizar luzes e tomadas, é o ponto de partida mais equilibrado.",
+    "comentario": "Já vem com hub, que comanda sensor de porta e fechadura sem fio. O Echo Pop não tem. Veja se o anúncio é o de 2026, porque o de 5ª geração continua à venda.",
     "guia": "qual-echo-alexa-escolher",
     "data": "2026-12-19"
   },
@@ -106,8 +113,44 @@
     "titulo": "8BitDo Ultimate 2C: analógicos de efeito Hall no modelo de entrada",
     "asin": "B0D736BCNM",
     "categoria": "Games",
-    "comentario": "Dongle 2.4G para jogar no PC com pouca latência e analógicos de efeito Hall, menos sujeitos ao drift que os de potenciômetro. Boa escolha para quem quer gastar pouco.",
+    "comentario": "O modelo mais simples da linha Ultimate, para jogar no PC pelo dongle ou pelo cabo. Os analógicos de efeito Hall não têm a peça que costuma causar o drift.",
     "guia": "melhor-controle-para-pc",
     "data": "2026-12-19"
+  },
+  {
+    "id": "controle-xbox-series-liga-de-tres-jeitos-no-windows",
+    "titulo": "Controle do Xbox: liga de três jeitos no Windows",
+    "asin": "B088GJR4B9",
+    "categoria": "Games",
+    "comentario": "Cabo, Bluetooth ou adaptador próprio. É o que indicamos para quem não quer mexer em ajuste. Usa duas pilhas AA, e o cabo é vendido à parte.",
+    "guia": "melhor-controle-para-pc",
+    "data": "2026-12-22"
+  },
+  {
+    "id": "dualsense-para-quem-joga-na-steam-ou-tem-ps5",
+    "titulo": "DualSense: para quem joga na Steam ou tem PS5",
+    "asin": "B0FY6Y9WZT",
+    "categoria": "Games",
+    "comentario": "O gatilho muda de resistência conforme a ação, nos jogos que aproveitam. No PC, a vibração detalhada só funciona pelo cabo, que não vem na versão comum.",
+    "guia": "melhor-controle-para-pc",
+    "data": "2026-12-22"
+  },
+  {
+    "id": "echo-dot-max-para-quem-ouve-musica-pela-alexa",
+    "titulo": "Echo Dot Max: para quem ouve música pela Alexa",
+    "asin": "B0DKLQT9XR",
+    "categoria": "Dispositivos Amazon",
+    "comentario": "Tem um alto-falante para os graves e outro para os agudos. A Amazon fala em quase três vezes mais graves que no Dot de 5ª geração. Para só dar comando de voz, o Echo Dot comum resolve.",
+    "guia": "qual-echo-alexa-escolher",
+    "data": "2026-12-22"
+  },
+  {
+    "id": "controle-pro-do-switch-2-sem-fio-com-movimento-e-amiibo",
+    "titulo": "Controle Pro do Switch 2: sem fio, com movimento e amiibo",
+    "asin": "B0F6CY514C",
+    "categoria": "Games",
+    "comentario": "Para quem joga muito na TV. Leva cerca de três horas para carregar, segundo a Nintendo, e não funciona no Switch antigo.",
+    "guia": "acessorios-nintendo-switch-2",
+    "data": "2026-12-22"
   }
 ]

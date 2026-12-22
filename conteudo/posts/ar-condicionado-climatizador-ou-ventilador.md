@@ -3,117 +3,135 @@
   "titulo": "Ar-condicionado inverter, climatizador ou ventilador: o que resolve o seu calor",
   "slug": "ar-condicionado-climatizador-ou-ventilador",
   "data": "2026-12-20",
+  "atualizado": "2026-12-22",
   "categoria": "Casa e Cozinha",
   "tipo": "comparativo",
-  "resumo": "Ventilador refresca você, climatizador só funciona com ar seco e o ar-condicionado é o único que baixa a temperatura. Veja BTUs, etiqueta do Inmetro e instalação.",
+  "resumo": "O ar-condicionado é o único que esfria o quarto em qualquer clima. Veja quando os outros dois bastam.",
   "curto": "Ar-condicionado",
   "icone": "ar",
   "titulo_google": "Ar-condicionado, climatizador ou ventilador: qual escolher",
-  "descricao_google": "Ventilador refresca você, climatizador só funciona com ar seco e só o ar-condicionado baixa a temperatura. Veja BTUs, etiqueta e instalação.",
-  "busca": ["calor", "verão", "refrescar o quarto", "inverter", "split", "btu", "umidificador", "ventilador de teto"],
+  "descricao_google": "Ventilador refresca você, climatizador depende de ar seco e o ar-condicionado esfria o quarto em qualquer clima. Veja BTUs, etiqueta e instalação.",
+  "principais": ["ar condicionado", "climatizador", "ventilador", "btu", "calor"],
+  "busca": ["calor", "verão", "maresia", "litoral", "gold fin", "refrescar o quarto", "inverter", "split", "btu", "umidificador", "ventilador de teto"],
+  "fontes_conferidas": "2026-12-22",
+  "comparar": "Ventilador, climatizador e ar-condicionado",
+  "na_duvida": "Sua cidade é úmida ou fica no litoral? Descarte o climatizador.",
   "produtos": [
-    {"asin": "B0F8Y5473Y", "nome": "Ventilador de coluna Arno X-Treme 7 VE72 40 cm (110 V)", "para_quem": "Quem quer alívio barato de operar, perto do corpo, sem obra nem instalação."},
-    {"asin": "B0CCBGXKLP", "nome": "Climatizador Ventisol CLIN16 16 L 130 W (127 V)", "para_quem": "Quem mora em cidade de clima seco no verão e consegue manter uma janela aberta."},
-    {"asin": "B0CKG2TCX9", "nome": "Ar-condicionado split Springer Midea Xtreme Save Connect 9.000 BTUs inverter, só frio (220 V)", "para_quem": "Quarto de até uns 12 m² com pouco sol, para quem quer inverter com Wi-Fi sem ir ao topo de linha."},
-    {"asin": "B0FY47ZRZF", "nome": "Ar-condicionado split LG AI Dual Inverter Voice 9.000 BTUs, só frio (220 V, S3-Q09JA31E)", "para_quem": "Quem mora perto do mar e quer proteção anticorrosão na serpentina e controle pelo celular ou pela Alexa."}
+    {"asin": "B0F8Y5473Y", "fonte": "https://www.arno.com.br/ventilador-de-coluna-40cm-arno-x-treme-7-7-pas-150w-ve7c-2720018330-1/p",
+     "nome": "Ventilador de coluna Arno X-Treme 7 40 cm (127 V)", "nome_curto": "Ventilador Arno",
+     "perfil": "Para calor moderado",
+     "porque": "O vento alcança até 11 metros, segundo a Arno, e não precisa de obra.",
+     "ficha": {"Esfria o quarto": "Não, só refresca quem está perto", "Onde funciona": "Em qualquer cidade, com o vento em você", "Perto do mar": "Funciona igual", "Instalação": "Só montar a coluna", "Potência": "150 W", "Consumo por ano na etiqueta": "Só a de ar-condicionado traz", "IDRS (quanto maior, melhor)": "Só existe para ar-condicionado", "Ruído": "A marca não informa", "Garantia": "2 anos", "Tensão": "127 V"}},
+    {"asin": "B0CCBGXKLP", "fonte": "https://www.ventisol.com.br/climatizador-16l-ventisol-130w-clin16",
+     "nome": "Climatizador Ventisol CLIN16 16 L 130 W (127 V)", "nome_curto": "Climatizador Ventisol",
+     "perfil": "Para cidade de clima seco",
+     "porque": "Esfria o ar com água. No litoral, decepciona.",
+     "ficha": {"Esfria o quarto": "Um pouco, só com ar seco", "Onde funciona": "Clima seco, com janela aberta", "Perto do mar": "Perde força com o ar úmido", "Instalação": "Nenhuma, mas pede água limpa sempre", "Potência": "130 W", "Consumo por ano na etiqueta": "Só a de ar-condicionado traz", "IDRS (quanto maior, melhor)": "Só existe para ar-condicionado", "Ruído": "A marca não informa", "Garantia": "1 ano", "Tensão": "127 V"}},
+    {"asin": "B0FY47ZRZF", "fonte": "https://www.lg.com/br/ar-condicionado-residencial/s3-q09ja31e/",
+     "nome": "Ar-condicionado split LG Inverter Voice 9.000 BTUs, só frio (220 V, S3-Q09JA31E)", "nome_curto": "Split LG 9.000",
+     "perfil": "Para quem já tem um técnico de confiança",
+     "porque": "Dois anos de garantia, e as páginas da LG não pedem credenciado. Faz a partir de 22 dB.",
+     "ficha": {"Esfria o quarto": "Sim", "Onde funciona": "Quarto de até uns 12 m² com pouco sol", "Perto do mar": "Serpentina com camada anticorrosão. A garantia não cobre maresia", "Instalação": "Profissional, com circuito só para ele", "Potência": "Varia: o compressor muda de velocidade", "Consumo por ano na etiqueta": "363,4 kWh", "IDRS (quanto maior, melhor)": "6,00", "Ruído": "De 22 a 42 dB(A), na unidade de dentro", "Garantia": "2 anos. As páginas da LG não pedem credenciado", "Tensão": "220 V"}},
+    {"asin": "B0CKG2TCX9", "fonte": "https://www.midea.com.br/ar-condicionado-split-inverter-9000-btu-xtreme-save-frio-midea/p",
+     "nome": "Ar-condicionado split Springer Midea Xtreme Save Connect 9.000 BTUs inverter, só frio (220 V)", "nome_curto": "Split Midea 9.000",
+     "perfil": "Para instalar com credenciado da Midea",
+     "porque": "Com credenciado, dois anos de garantia. Sem ele, o manual dá só 90 dias.",
+     "ficha": {"Esfria o quarto": "Sim", "Onde funciona": "Quarto de até uns 12 m² com pouco sol", "Perto do mar": "Unidade de fora com camada anticorrosão. A garantia adicional não vale onde há muito sal", "Instalação": "Profissional, com circuito só para ele", "Potência": "Varia: o compressor muda de velocidade", "Consumo por ano na etiqueta": "365,6 kWh", "IDRS (quanto maior, melhor)": "6,00", "Ruído": "A marca não informa", "Garantia": "Com credenciado, 2 anos (a página fala em até 3). Sem ele, 90 dias no manual", "Tensão": "220 V"}}
   ]
 }
 ---
-Os três aparelhos aparecem lado a lado nas lojas no verão, mas fazem coisas diferentes. O ventilador move o ar. O climatizador esfria o ar evaporando água. O ar-condicionado tira o calor do cômodo e joga para fora. Qual resolve o seu caso depende do tamanho do cômodo, do sol e, principalmente, da umidade do ar da sua cidade.
+No verão os três aparecem lado a lado na loja, como se fossem versões da mesma coisa. O ventilador só move o ar. O climatizador esfria o ar evaporando água. O ar-condicionado tira o calor do quarto e joga para fora. Para saber qual resolve o seu caso, olhe o tamanho do cômodo, o sol que bate nele e, antes de tudo, a umidade da sua cidade.
 
-## Para quem é este guia
+## Ventilador: o vento tem de bater em você
 
-- Quem vai comprar o primeiro aparelho para o quarto e não sabe se precisa mesmo de ar-condicionado.
-- Quem mora no litoral e ouviu que climatizador "gela igual".
-- Quem já decidiu pelo ar-condicionado e quer acertar os BTUs, a etiqueta e a instalação.
+Ele não baixa a temperatura do ambiente. O vento acelera a evaporação do suor na pele, e a sensação é de frescor enquanto ele bate em você. Saiu do quarto, pode desligar.
 
-## Ventilador: refresca você, não o cômodo
+Costuma ser a compra mais barata das três e resolve bem o calor moderado. O de coluna vai com você de um cômodo para outro. O de teto espalha o ar pelo ambiente todo, mas precisa de instalação e de pé-direito alto o bastante.
 
-O ventilador não baixa a temperatura do ambiente. Ele aumenta a evaporação do suor na pele, e a sensação é de frescor. O guia de climatização do governo australiano (energy.gov.au) estima que um ventilador reduz a temperatura *percebida* em cerca de 3 °C, desde que o vento esteja batendo em você. Com o quarto vazio, ele só gasta energia.
+## Climatizador: o litoral é o pior lugar para ele
 
-Na prática, é a opção mais barata de comprar e de manter, e funciona bem em calor moderado.
+Lá dentro, o ar passa por um filtro molhado. A água evapora, rouba calor, e o ar sai mais frio e mais úmido. Quando ele já chega carregado de umidade, quase nada evapora, e sobra um ventilador que molha o ambiente.
 
-- **Coluna:** leva o vento aonde você está e muda de cômodo.
-- **Teto:** espalha o ar pelo ambiente todo, mas exige instalação e altura de pé-direito suficiente.
+A Embrapa estudou esse resfriamento para granjas de frango, e o princípio é o mesmo: vai bem em clima quente e seco, e em região úmida só ajuda nas horas mais quentes e secas do dia. Um trabalho de pesquisadores da Unitau e da Unesp também aponta baixa eficiência onde a umidade é alta.
 
-## Climatizador: só funciona com ar seco
+Em cidade de clima seco, com janela ou porta aberta para o ar úmido sair, faz sentido. No litoral e em dia abafado, que é quando o calor mais incomoda, decepciona. E dá trabalho: o reservatório tem de ficar limpo, com troca frequente de água.
 
-O climatizador evaporativo puxa o ar através de um filtro molhado. A água evapora, rouba calor e o ar sai mais frio e mais úmido. O limite é físico: se o ar já está carregado de umidade, quase não há evaporação, e o aparelho vira um ventilador que molha o ambiente.
+## Ar-condicionado: quantos BTUs?
 
-O mesmo guia australiano diz que esses aparelhos funcionam bem em regiões secas do interior e perdem eficácia em dias úmidos. Sobre os modelos portáteis, há um alerta importante: como recirculam o ar de dentro e somam umidade a ele, podem até esquentar o cômodo se não houver saída de ar para fora.
+Ele esfria o quarto com qualquer umidade e ainda tira água do ar. O difícil é acertar o tamanho.
 
-- **Faz sentido** em cidades de clima seco no verão, com janela ou porta aberta.
-- **Decepciona** no litoral e em dias abafados, justamente quando o calor é mais desconfortável.
-- **Exige cuidado:** reservatório limpo e água trocada com frequência, para não acumular sujeira.
+A Consul usa uma conta simples: 600 BTU/h por m² em cômodo com pouco sol, ou 800 com sol forte, e mais 600 (ou 800) para cada pessoa. Dois exemplos no mesmo quarto de 12 m²:
 
-## Ar-condicionado: o único que baixa a temperatura
+| Quarto de 12 m² | Conta | Aparelho |
+|---|---|---|
+| Sol da manhã, uma pessoa | 7.800 BTU/h | 9.000 |
+| Sol forte, duas pessoas | Mais de 11.000 BTU/h | 12.000 |
 
-O ar-condicionado usa um ciclo de refrigeração para tirar calor de dentro e levar para fora. Por isso esfria o cômodo de verdade, independentemente da umidade, e ainda tira água do ar.
+O Inmetro lembra que a metragem não é tudo: aparelho que esquenta, quantidade de gente e fresta em porta e janela também pesam. Um ar fraco demais trabalha no limite o tempo todo e não chega à temperatura.
 
-### Quantos BTUs?
-
-A Consul usa uma regra simples: **600 BTU/h por m²** em cômodo com pouco sol e **800 BTU/h por m²** com sol forte, somando mais 600 (ou 800) para cada pessoa. Um quarto de 12 m² com sol da manhã e uma pessoa dá 7.800 BTU/h, e o aparelho indicado é o de 9.000. Com sol forte e duas pessoas, a conta passa de 11.000 e o indicado vira 12.000.
-
-O Inmetro lembra que a conta não para no tamanho: aparelhos que geram calor, quantidade de gente e vedação de portas e janelas também pesam. Aparelho fraco demais trabalha no limite o tempo todo e não chega na temperatura.
+Os dois splits deste guia são de 9.000 BTUs. Se a sua conta deu 12.000, procure um split inverter desse tamanho e use os mesmos critérios daqui para baixo: IDRS alto na etiqueta, a tensão que a sua casa tem e circuito só para ele.
 
 ### Inverter ou convencional
 
-No convencional, o compressor liga e desliga para manter a temperatura. No inverter, ele ajusta a velocidade conforme a necessidade, o que, segundo o Inmetro, pode reduzir o consumo de energia.
+No convencional o compressor liga e desliga para segurar a temperatura. No inverter ele muda de velocidade conforme a necessidade, e isso, segundo o Inmetro, pode reduzir o consumo.
 
-### A etiqueta mudou: compare o IDRS, não só a letra
+### A letra da etiqueta mudou
 
-A etiqueta do Inmetro (ENCE) classifica o ar-condicionado em letras. A Portaria Inmetro 269/2021 endureceu os critérios em etapas: desde 31 de dezembro de 2025, os splits fabricados ou importados seguem uma tabela de classes mais exigente. O varejo ainda pode vender os etiquetados pela tabela anterior até 30 de junho de 2027.
+As regras apertaram em etapas e hoje estão na Portaria Inmetro 550/2026. Desde 31 de dezembro de 2025, os splits fabricados ou importados seguem uma tabela mais exigente. As lojas têm até 31 de dezembro de 2027 para vender os que ainda trazem a etiqueta anterior.
 
-Resultado: o mesmo aparelho pode aparecer com letras diferentes. A própria LG avisa, nas páginas da linha Dual Inverter, que modelos com o mesmo consumo e o mesmo IDRS mudaram de letra na tabela nova. Por isso, compare o **IDRS** (índice de desempenho sazonal; quanto maior, melhor) e o **consumo anual em kWh** que aparecem na etiqueta. Os dados de cada modelo estão no sistema de consulta do Programa Brasileiro de Etiquetagem.
+Ou seja, o mesmo aparelho pode aparecer com letras diferentes. Os dois splits deste guia são um bom exemplo: na consulta do Inmetro o da LG está com B e o da Midea com A, e o IDRS dos dois é 6,00. Em vez da letra, compare o **IDRS** (o índice de desempenho sazonal; quanto maior, melhor) e o consumo anual em kWh, que também estão na etiqueta. Os números de cada modelo ficam no sistema de consulta do Programa Brasileiro de Etiquetagem.
 
 ### Split ou portátil
 
-O portátil dispensa obra, mas precisa de uma mangueira de exaustão saindo por uma janela. O guia australiano o descreve como mais barulhento e menos eficaz e eficiente que os aparelhos instalados. Ele faz sentido para quem aluga e não pode furar parede. Para uso diário, o split é a escolha mais sensata.
+O portátil dispensa obra, mas precisa de uma mangueira saindo pela janela, e o compressor fica dentro do quarto, fazendo barulho do seu lado. Serve para quem mora de aluguel e não pode furar a parede. Para usar todo dia, vá de split.
 
-## Instalação: a parte que mais dá problema
+## A instalação é onde mais dá problema
 
-- **Circuito exclusivo.** Os manuais de instalação de split, como o da Consul, pedem um circuito de alimentação individual para o aparelho, com tomada própria. Quem define o disjuntor e a bitola do fio é o eletricista, a partir da ficha do modelo.
-- **Tensão.** Splits costumam ser vendidos em versões separadas de 127 V e 220 V, e alguns modelos só existem em 220 V. Confira a tensão do ponto antes de escolher.
-- **Instalador.** O serviço inclui suporte da condensadora, tubulação de cobre, dreno e vácuo. Leia no manual o que o fabricante exige da instalação para manter a garantia.
-- **Surtos.** Aparelho caro ligado direto à rede merece um DPS no quadro. O assunto está no nosso guia de [nobreak e proteção contra surtos](../nobreak-para-pc-e-roteador/).
+O split pede um circuito só para ele, com tomada própria. Está nos manuais, como o da Consul. Quem define o disjuntor e a grossura do fio é o eletricista, a partir da ficha do modelo.
 
-## Armadilhas comuns
+Confira também a tensão do ponto antes de escolher. É comum haver uma versão de 127 V e outra de 220 V, e alguns modelos só existem em 220 V.
 
-- Comprar climatizador no litoral esperando efeito de ar-condicionado.
-- Escolher o ar-condicionado só pelo preço e descobrir depois que a instalação elétrica não comporta.
-- Comparar só a letra da etiqueta entre um modelo da tabela antiga e outro da nova.
+O serviço inclui o suporte da unidade de fora, a tubulação de cobre, o dreno e o vácuo. Leia no manual o que o fabricante exige da instalação para manter a garantia. E, já que o aparelho é caro, vale ter um DPS no quadro de luz: o guia de [nobreak e proteção contra surtos](../nobreak-para-pc-e-roteador/) explica o que é.
 
-## Recomendação por perfil
+## Qual levar
 
-**Calor moderado ou orçamento curto:** um ventilador de coluna bem posicionado resolve boa parte das noites e quase não pesa na conta.
+Antes de pagar por um split, tente uma semana com o [ventilador de coluna](amazon:B0F8Y5473Y) apontado para a cama e a janela aberta à noite. Se você ainda acorda suando, o ventilador não vai resolver.
 
-[[produto:B0F8Y5473Y]]
+O [climatizador](amazon:B0CCBGXKLP) só entra se a sua cidade é seca no verão. Ele existe em 127 V e em 220 V: confira qual está no anúncio.
 
-**Clima seco no verão, com janela aberta:** o climatizador faz sentido aqui, e só aqui. Confira a tensão do modelo antes de comprar.
+Entre os dois splits, o tamanho, o consumo e o IDRS são praticamente iguais, e os dois têm Wi-Fi e comando por Alexa ou Google. Decida por quem vai instalar.
 
-[[produto:B0CCBGXKLP]]
+O [da LG](amazon:B0FY47ZRZF) tem dois anos de garantia para peças e serviço. Nem o comunicado nem a página de garantia da marca pedem instalador credenciado, mas estrago de instalação malfeita fica de fora. Não achamos na internet o certificado que vem na caixa: leia essa parte antes de instalar. A LG também publica o ruído, o que ajuda quem tem sono leve.
 
-**Quarto pequeno com pouco sol:** um split inverter de 9.000 BTUs com Wi-Fi atende sem exagero.
+No [da Springer Midea](amazon:B0CKG2TCX9), chame um credenciado. Com ele, o manual dá 24 meses, e a página do produto fala em até 36. **Sem ele, o manual dá só 90 dias**, embora a página fale em 12 meses. Como as duas não batem, pergunte à Midea antes de comprar e guarde a nota da instalação.
 
-[[produto:B0CKG2TCX9]]
+O compressor tem dez anos nas duas marcas, com condição. A LG pede manutenção todo ano na autorizada, paga por você. A Midea pede instalação com credenciado e a nota do serviço.
 
-**Perto do mar:** a maresia ataca as serpentinas. O LG desta faixa tem proteção anticorrosão GoldFin, Wi-Fi e comando por Alexa ou Google Assistente.
+A Midea vende outros splits de 9.000 BTUs com nome quase igual e consumo diferente. O deste guia é o que traz 365,6 kWh por ano e IDRS 6 na etiqueta. Compare com a foto da etiqueta no anúncio.
 
-[[produto:B0FY47ZRZF]]
+**Mora perto do mar?** As duas marcas põem uma camada contra corrosão na serpentina, a Gold Fin, e nenhuma promete pagar estrago de maresia. Leia essa parte da garantia e pergunte ao instalador onde a unidade de fora fica mais protegida do vento do mar.
 
-Se ainda não for a hora de comprar, vale olhar o nosso [calendário de promoções](../calendario-de-promocoes-no-brasil/) para planejar a compra numa data de promoção.
+Se der para esperar, veja no [calendário de promoções](../calendario-de-promocoes-no-brasil/) qual é a próxima data boa.
 
 ## Perguntas rápidas
 
-**Climatizador gasta menos que ar-condicionado?** Gasta menos, mas entrega bem menos. Em ar úmido, o frio que ele produz é pequeno.
+**Climatizador gasta menos que ar-condicionado?** Gasta. O deste guia tem 130 W, menos até que o ventilador, de 150 W. Só que ele não segura a temperatura do quarto, e com ar úmido quase não esfria.
 
 **Posso ligar o ar-condicionado numa tomada comum?** Não é o recomendado. Os fabricantes pedem circuito individual, dimensionado por um eletricista.
 
 ## Fontes
 
-- [Inmetro — Portaria nº 269/2021 (condicionadores de ar e prazos da nova etiqueta)](http://www.inmetro.gov.br/legislacao/rtac/pdf/RTAC002783.pdf)
-- [Inmetro — Black Friday: 5 erros na compra de eletrodomésticos (BTUs, ENCE e inverter)](https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2026/black-friday-inmetro-alerta-para-5-erros-na-compra-de-eletrodomesticos)
-- [Consul — Como fazer o cálculo de BTUs](https://www.consul.com.br/facilita-consul/ihhh-agora/calculo-de-ar-condicionado)
-- [Consul — Manual de instalação do ar-condicionado split (circuito individual)](https://whirlpool.vteximg.com.br/arquivos/Consul_Ar_Condicionado_Split_Manual_De_Instalacao.pdf)
-- [LG Brasil — S3-Q15JL31A: nota sobre a nova classificação do Inmetro na linha Dual Inverter](https://www.lg.com/br/ar-condicionado-residencial/dual-inverter-split/s3-q15jl31a/)
-- [Governo da Austrália (energy.gov.au) — Heating and cooling: ventiladores, portáteis e climatizadores evaporativos](https://www.energy.gov.au/households/heating-and-cooling)
+- [LG Brasil: split 9.000 BTUs S3-Q09JA31E, com ruído, GoldFin e a nota sobre a mudança de letra](https://www.lg.com/br/ar-condicionado-residencial/s3-q09ja31e/)
+- [LG Brasil: termos da garantia (o que fica de fora, maresia incluída)](https://www.lg.com/br/suporte/garantia/)
+- [LG: garantia de dois anos para ar-condicionado comprado desde setembro de 2025 (comunicado)](https://www.prnewswire.com/br/comunicados-para-a-imprensa/garantia-estendida-de-ar-condicionado-lg-reforca-compromisso-com-qualidade-e-durabilidade-302640230.html)
+- [Midea: split Xtreme Save 9.000 BTUs só frio, com consumo, IDRS, Gold Fin e a garantia de 12 a 36 meses](https://www.midea.com.br/ar-condicionado-split-inverter-9000-btu-xtreme-save-frio-midea/p)
+- [Midea: manual do split Xtreme Save, com o certificado de garantia de 90 dias ou 24 meses (PDF)](https://conteudo.midea.com.br/manuais/ar-condicionado-split-inverter-9000-btu-xtremesave-frio-midea.pdf)
+- [Arno: ventilador de coluna X-Treme 7 de 40 cm, com a garantia](https://www.arno.com.br/ventilador-de-coluna-40cm-arno-x-treme-7-7-pas-150w-ve7c-2720018330-1/p)
+- [Ventisol: climatizador CLIN16 de 16 litros, com a garantia](https://www.ventisol.com.br/climatizador-16l-ventisol-130w-clin16)
+- [Inmetro: consulta de modelos do Programa Brasileiro de Etiquetagem (consumo, IDRS e letra dos dois splits)](https://pbe.inmetro.gov.br/#/programas)
+- [Portaria Inmetro 550/2026: regras e prazos da etiqueta (texto no LegisWeb)](https://www.legisweb.com.br/legislacao/?id=500844)
+- [Inmetro: cinco erros na compra de eletrodomésticos (BTUs, etiqueta e inverter)](https://www.gov.br/inmetro/pt-br/centrais-de-conteudo/noticias/2026/black-friday-inmetro-alerta-para-5-erros-na-compra-de-eletrodomesticos)
+- [Embrapa: resfriamento evaporativo na criação de frangos, com os climas em que funciona (PDF, 1999)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/437183/1/doc59.pdf)
+- [Unitau e Unesp: resfriamento evaporativo em cidades brasileiras (PDF, congresso de 2002)](https://abcm.org.br/anais/conem/2002/trabalhos/tema04/CPB0254.pdf)
+- [Consul: como fazer o cálculo de BTUs](https://www.consul.com.br/facilita-consul/ihhh-agora/calculo-de-ar-condicionado)
+- [Consul: manual de instalação do split, com o circuito individual (PDF)](https://whirlpool.vteximg.com.br/arquivos/Consul_Ar_Condicionado_Split_Manual_De_Instalacao.pdf)

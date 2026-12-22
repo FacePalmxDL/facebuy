@@ -1,7 +1,6 @@
 {
   "wifi": [
     "wi fi",
-    "wireless",
     "sinal de internet"
   ],
   "nobreak": [
@@ -28,18 +27,14 @@
   "alexa": [
     "echo",
     "eco dot",
-    "alexia"
+    "alexia",
+    "alxa",
+    "aleksa"
   ],
   "controle": [
     "joystick",
     "manete",
     "gamepad"
-  ],
-  "queda de luz": [
-    "falta de luz",
-    "apagao",
-    "caiu a luz",
-    "queda de energia"
   ],
   "powerbank": [
     "power bank",
@@ -67,5 +62,17 @@
   "roteador": [
     "router",
     "modem"
+  ],
+  "falta de luz": [
+    "queda de luz",
+    "apagao",
+    "caiu a luz",
+    "luz caiu",
+    "cai a luz",
+    "luz cai",
+    "queda de energia",
+    "falta de energia",
+    "falta luz",
+    "acaba a luz"
   ]
 }

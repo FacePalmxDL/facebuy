@@ -2,7 +2,7 @@
 
 Instalado em ~/.hermes/scripts/ pelo ferramentas/servidor/instalar.sh. Pasta do site: ~/facebuy-site
 (ou FACEBUY_DIR). Silencioso quando está tudo certo. Com problema, o próprio checar_produtos.py avisa o
-Antonio no Telegram; a saída daqui fica no registro do cron (entrega local, para não duplicar o aviso).
+responsável no Telegram; a saída daqui fica no registro do cron (entrega local, para não duplicar o aviso).
 """
 import os
 import subprocess

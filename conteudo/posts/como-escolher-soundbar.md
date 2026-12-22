@@ -3,27 +3,48 @@
   "titulo": "Soundbar: o que olhar antes de comprar",
   "slug": "como-escolher-soundbar",
   "data": "2026-12-19",
+  "atualizado": "2026-12-22",
   "categoria": "Áudio e TV",
   "tipo": "guia",
-  "resumo": "Canais, subwoofer, Dolby Atmos real ou virtual, HDMI eARC, passthrough e tamanho da sala: o que conferir para não pagar por recurso que sua TV nem vai usar.",
+  "resumo": "Comece pela entrada HDMI da TV e pela medida do rack. Depois veja canais, vozes e Dolby Atmos.",
   "curto": "Soundbar",
   "icone": "som",
+  "descricao_google": "Canais, subwoofer, Dolby Atmos real ou virtual, HDMI eARC e tamanho da sala: como ler a ficha de uma soundbar e quatro modelos comparados.",
+  "principais": ["soundbar", "som da tv", "home theater", "caixa de som para tv", "dolby atmos"],
   "busca": ["home theater", "som da tv", "caixa de som para tv", "cinema em casa", "filme"],
+  "conferido": "2026-12-20",
+  "fontes_conferidas": "2026-12-22",
+  "comparar": "Soundbars",
+  "na_duvida": "Não entende as falas? Evite a HW-B450F, a única daqui sem canal central. Das outras, a SB595 cabe em mais salas e já tem Atmos vindo do teto.",
   "produtos": [
-    {"asin": "B0FRHSY74T", "nome": "Samsung HW-B450F (2.1)", "para_quem": "Quarto ou sala pequena com TV de até 50 polegadas, para quem quer só um som mais cheio que o da TV."},
-    {"asin": "B0FZXTYQ3V", "nome": "JBL Cinema SB595 (3.1.2)", "para_quem": "Quem quer canal central para as vozes e Dolby Atmos com alto-falantes para cima, sem gastar com um sistema completo."},
-    {"asin": "B0FPRNGRCL", "nome": "JBL Bar 500MK2 (5.1)", "para_quem": "Quem ouve muita música e quer Wi-Fi, AirPlay e Google Cast com subwoofer de 10 polegadas, aceitando Atmos virtual."},
-    {"asin": "B0H2NK6HYQ", "nome": "Samsung HW-Q930H (9.1.4)", "para_quem": "Sala média ou grande, para quem quer surround com caixas traseiras de verdade, de preferência com TV Samsung."}
+    {"asin": "B0FRHSY74T", "fonte": "https://www.samsung.com/br/audio-devices/soundbar/b450f-black-hw-b450f-zd/",
+     "nome": "Samsung HW-B450F (2.1)", "nome_curto": "Samsung HW-B450F",
+     "perfil": "Para quarto ou sala pequena",
+     "porque": "A mais simples daqui: 2.1, subwoofer sem fio e só 86 cm de largura.",
+     "ficha": {"Canais": "2.1", "Dolby Atmos": "Não", "Vozes": "Sem canal central; tem modo de realce de voz", "Caixas atrás do sofá": "Não", "Largura da barra": "86 cm", "Entrada HDMI": "Não, só a saída ARC", "Wi-Fi": "Não, só Bluetooth"}},
+    {"asin": "B0FZXTYQ3V", "fonte": "https://www.mundoconectado.com.br/audio-e-video/jbl-lanca-nova-soundbar-da-linha-cinema-com-graves-estrondosos-e-som-3d-imersivo/",
+     "nome": "JBL Cinema SB595 (3.1.2)", "nome_curto": "JBL Cinema SB595",
+     "perfil": "Para som vindo do teto numa barra só",
+     "porque": "Dois alto-falantes virados para o teto, que a Bar 500MK2 não tem, e canal central.",
+     "ficha": {"Canais": "3.1.2", "Dolby Atmos": "Sim, com alto-falantes para cima", "Vozes": "Canal central dedicado", "Caixas atrás do sofá": "Não", "Largura da barra": "100 cm", "Entrada HDMI": "Sim", "Wi-Fi": "A ficha só cita Bluetooth"}},
+    {"asin": "B0FPRNGRCL", "fonte": "https://uk.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw5742d9bb/pdfs/JBL_BAR_500MK2_Black_Specsheet_EN.pdf",
+     "nome": "JBL Bar 500MK2 (5.1)", "nome_curto": "JBL Bar 500MK2",
+     "perfil": "Para música e streaming",
+     "porque": "O maior subwoofer daqui, de 10 polegadas, e música por Wi-Fi. O Atmos é virtual.",
+     "ficha": {"Canais": "5.1", "Dolby Atmos": "Virtual", "Vozes": "Canal central (5.1) e ajuste PureVoice 2.0", "Caixas atrás do sofá": "Não", "Largura da barra": "94 cm", "Entrada HDMI": "Sim", "Wi-Fi": "Sim, com AirPlay e Google Cast"}},
+    {"asin": "B0H2NK6HYQ", "fonte": "https://www.samsung.com/br/audio-devices/soundbar/q930h-black-hw-q930h-zd/",
+     "icone": "caixas", "nome": "Samsung HW-Q930H (9.1.4)", "nome_curto": "Samsung HW-Q930H",
+     "perfil": "Para cinema em casa",
+     "porque": "A única daqui com caixas para trás do sofá: o som vem mesmo de trás.",
+     "ficha": {"Canais": "9.1.4", "Dolby Atmos": "Sim, com alto-falantes para cima", "Vozes": "Canal central e Amplificador de Voz Ativo Pro", "Caixas atrás do sofá": "Sim, duas", "Largura da barra": "111 cm", "Entrada HDMI": "Sim", "Wi-Fi": "Sim, com AirPlay e Google Cast"}}
   ]
 }
 ---
-A soundbar é a forma mais simples de melhorar o som da TV. O difícil é a ficha técnica: números como 3.1.2, siglas como eARC e o selo "Dolby Atmos" aparecem em modelos muito diferentes. Este guia organiza o que olhar, na ordem em que faz diferença.
+Vá até a TV e procure, nas entradas HDMI, uma que diga "eARC" ou "ARC". Depois meça a largura do rack e a altura dos pés da TV, e veja se sobra uma tomada para o subwoofer. Com isso em mãos, a ficha técnica fica bem menos assustadora.
 
-Antes de abrir qualquer anúncio, faça duas checagens. Veja se uma das entradas HDMI da TV diz "eARC" ou "ARC". E meça onde a barra vai ficar: largura do rack, altura dos pés da TV e uma tomada livre para o subwoofer.
+## 2.1, 3.1, 5.1.2: o que os números contam
 
-## 1. O que significam 2.1, 3.1 e 5.1.2
-
-O primeiro número é a quantidade de canais na altura dos ouvidos: esquerdo, direito, central, laterais. O segundo indica o subwoofer. O terceiro, quando existe, conta os canais de altura usados pelo Dolby Atmos.
+O primeiro são os canais na altura do ouvido. O segundo é o subwoofer. O terceiro, quando existe, conta os canais de altura que o Dolby Atmos usa.
 
 | Configuração | O que entrega | Para quem |
 |---|---|---|
@@ -33,82 +54,70 @@ O primeiro número é a quantidade de canais na altura dos ouvidos: esquerdo, di
 | 3.1.2 ou 5.1.2 | soma canais de altura | Atmos com efeito vindo de cima |
 | 7.1.4 ou mais | sistema com caixas traseiras | sala grande, cinema em casa |
 
-Atenção a um detalhe: numa barra única, os canais "surround" saem da própria barra, refletidos nas paredes. Som vindo de trás do sofá, de verdade, exige caixas traseiras.
+Numa barra única, o "surround" sai da própria barra e rebate nas paredes. Para ouvir som vindo de trás do sofá, só com caixas traseiras.
 
-## 2. Subwoofer sem fio
+## Se o problema são as falas
 
-Quase todo modelo com ".1" traz subwoofer sem fio: ele só precisa de tomada e se conecta sozinho à barra. Isso dá liberdade de posição, mas ocupa chão. Confira as medidas. O da JBL Cinema SB595 é estreito, com 20 cm de largura. O da JBL Bar 500MK2 é um bloco de 32,5 x 40 x 32,5 cm. Em apartamento, procure ajuste de grave e modo noturno, porque grave forte atravessa parede e laje.
+Um canal central vale mais que potência. A partir do 3.1, a voz sai de um alto-falante só dela, no meio da tela. Das quatro daqui, só a HW-B450F não tem. Os modos de voz também ajudam: há o PureVoice 2.0 na Bar 500MK2, o Amplificador de Voz Ativo Pro na HW-Q930H e um realce de voz na própria HW-B450F.
 
-## 3. Dolby Atmos real ou virtual
+## Dolby Atmos: do teto ou simulado
 
-Há dois caminhos. No **Atmos com alto-falantes para cima**, a barra ou as caixas traseiras têm falantes apontados para o teto; o som bate ali e volta de cima. No **Atmos virtual**, um processamento simula a altura usando só os falantes frontais. O primeiro costuma convencer mais. O segundo funciona em qualquer sala, com efeito mais discreto.
+Existem dois tipos. Num, a barra ou as caixas traseiras têm falantes virados para o teto, e o som bate ali e desce. No outro, chamado de virtual, um processamento simula a altura com os falantes da frente. O primeiro costuma convencer mais; o segundo funciona em qualquer sala, com efeito mais discreto.
 
-Como diferenciar: procure na ficha termos como "up-firing", "emissão superior" ou "disparo ascendente", ou um terceiro número na configuração. A [JBL Cinema SB595](amazon:B0FZXTYQ3V), 3.1.2, tem dois alto-falantes de 2 polegadas voltados para cima. A [JBL Bar 500MK2](amazon:B0FPRNGRCL) é 5.1 e anuncia "Dolby Atmos e DTS Virtual:X", mas a ficha lista só falantes frontais e tweeters: ali, o Atmos é virtual.
+Para saber qual é, procure na ficha "up-firing", "emissão superior", "disparo ascendente" ou aquele terceiro número. A JBL Cinema SB595, que é 3.1.2, tem dois alto-falantes de 2 polegadas voltados para cima. Já a Bar 500MK2 é 5.1 e anuncia "Dolby Atmos e DTS Virtual:X", mas a ficha só lista falantes frontais e tweeters. Ali o Atmos é virtual.
 
-O teto também conta. A Dolby indica, para alto-falantes que disparam para cima, tetos entre 2,3 m e 4,3 m com superfície refletiva, como gesso ou drywall. Fora disso, o efeito diminui.
+O teto também conta. Para falante que dispara para cima, a Dolby indica altura entre 2,3 m e 4,3 m e superfície que reflita o som, como gesso ou drywall. Fora disso o efeito diminui.
 
-## 4. HDMI eARC, ARC ou óptico
+## HDMI eARC, ARC ou óptico
 
-- **eARC:** segundo a entidade que licencia o HDMI, leva áudio sem compressão em 5.1 e 7.1, Dolby TrueHD, Dolby Atmos, DTS-HD Master Audio e DTS:X. É o caminho ideal, e precisa existir na TV e na barra.
-- **ARC:** a versão anterior. Leva som multicanal comprimido, mas não os formatos sem compressão.
-- **Óptico:** plano B para TVs antigas. Não transmite o Atmos completo nem os formatos sem compressão.
+O **eARC** leva áudio sem compressão em 5.1 e 7.1, Dolby TrueHD, Dolby Atmos, DTS-HD Master Audio e DTS:X, segundo a entidade que licencia o HDMI. Precisa existir na TV e na barra.
 
-Com ARC ou eARC, o padrão HDMI-CEC permite ajustar o volume da barra pelo controle da TV, desde que a função esteja ligada nas configurações da TV.
+O **ARC** é a versão anterior. Leva som multicanal comprimido, mas não os formatos sem compressão. O **óptico** é o plano B para TV antiga, e não transmite o Atmos completo.
 
-## 5. Passthrough 4K e HDR
+Com ARC ou eARC dá para mexer no volume da barra pelo controle da TV, desde que a função HDMI-CEC esteja ligada nas configurações.
 
-Com entrada HDMI, você liga videogame ou player na barra, e ela repassa o vídeo para a TV. Confira três pontos. Se a entrada existe: a Samsung HW-B450F, por exemplo, tem só a saída ARC. Quais formatos de HDR passam, como HDR10+ e Dolby Vision. E a taxa máxima: muitos modelos, inclusive topo de linha, param em 4K a 60 Hz. Para jogar a 120 Hz, ligue o console na TV e mande o som à barra pela eARC.
+## Videogame ligado na barra
 
-## 6. Diálogo e canal central
+Se a barra tem entrada HDMI, o console pode ir nela, e ela repassa a imagem para a TV. A Samsung HW-B450F não serve para isso, porque só tem a saída ARC. Nas outras, veja quais formatos de HDR passam (HDR10+, Dolby Vision) e a taxa máxima. Muito modelo, até topo de linha, para em 4K a 60 Hz. É o caso da HW-Q930H. Para jogar a 120 Hz, ligue o console na TV e mande o som para a barra pela eARC.
 
-Se o problema é entender as falas, um canal central vale mais que potência. A partir do 3.1, a voz sai de um alto-falante dedicado, ancorada na tela; a SB595, por exemplo, tem um. Modos de voz ajudam: a JBL usa o PureVoice 2.0 na Bar 500MK2, e a Samsung tem o Amplificador de Voz Ativo Pro na HW-Q930H.
+## O tamanho certo
 
-## 7. Tamanho da TV e da sala
+A barra fica bem com largura próxima à da TV, ou um pouco menor. Em tela 16:9, as larguras são mais ou menos estas:
 
-Uma barra com largura próxima à da TV, ou um pouco menor, fica proporcional. Referência de largura de telas 16:9: 43 polegadas, cerca de 95 cm; 50 polegadas, 111 cm; 55 polegadas, 122 cm; 65 polegadas, 144 cm. A HW-B450F tem 86 cm, a Bar 500MK2 tem 94 cm e a SB595, 100 cm.
+| TV | Largura da tela |
+|---|---|
+| 43 polegadas | 95 cm |
+| 50 polegadas | 111 cm |
+| 55 polegadas | 122 cm |
+| 65 polegadas | 144 cm |
 
-Veja também a altura. Com TV de pés baixos, a barra pode cobrir a base da tela ou o sensor do controle. A SB595 tem 6,7 cm de altura; a Bar 500MK2, 5 cm.
+A HW-B450F tem 86 cm, a Bar 500MK2 tem 94 cm e a SB595, 100 cm. Olhe também a altura: com TV de pés baixos, a barra pode tampar a base da tela ou o sensor do controle. A SB595 tem 6,7 cm de altura; a Bar 500MK2, 5 cm.
 
-Para a sala: quarto e sala pequena pedem 2.1 ou 3.1; sala média vai bem com 3.1.2 ou 5.1; sala grande, integrada ou com sofá longe da TV pede caixas traseiras.
+Quase todo subwoofer é sem fio, mas precisa de tomada e ocupa chão. O da SB595 é estreito, com 20 cm de largura. O da Bar 500MK2 é um bloco de 32,5 x 40 x 32,5 cm. Em apartamento, procure ajuste de grave e modo noturno, porque grave forte atravessa parede e laje.
 
-## 8. Apps e integração com a TV
+Pelo tamanho do cômodo, 2.1 ou 3.1 bastam em quarto e sala pequena, e 3.1.2 ou 5.1 vão bem na sala média. Sala grande, integrada ou com sofá longe da TV pede caixas traseiras.
 
-Wi-Fi traz AirPlay, Google Cast, Spotify Connect, ajustes pelo app e atualizações. A Bar 500MK2 tem tudo isso. A HW-B450F e a SB595 ficam no Bluetooth, que basta para tocar música do celular.
+## Duas pegadinhas do anúncio
 
-A marca da TV também pesa. Com TV Samsung compatível, a HW-Q930H usa a Sincronia Sonora (Q-Symphony), que soma os alto-falantes da TV aos da barra, e ainda traz Alexa e Google Assistente integrados.
+Watts de marcas diferentes não se comparam, porque há potência "máxima" e potência RMS. A ficha da Bar 500MK2 destaca 750 W máximos e deixa os 375 W RMS no rodapé.
 
-## Armadilhas comuns
+E a palavra Atmos na caixa não garante alto-falante para cima. Se a sua TV só tem saída óptica, a barra vai tocar sem o Atmos completo de qualquer jeito.
 
-- **Watts de marcas diferentes não se comparam.** Há potência "máxima" e potência RMS. A Bar 500MK2 aparece com 750 W máximos na ficha em inglês e 375 W RMS na brasileira.
-- **"5.1" numa barra só não é som atrás de você.** Para isso, só com caixas traseiras.
-- **Atmos no rótulo não garante alto-falante para cima.** Leia os transdutores na ficha.
-- **TV só com óptico.** Uma barra com Atmos vai rodar sem o Atmos completo.
+## Qual levar
 
-## Recomendação por perfil
+A [Samsung HW-B450F](amazon:B0FRHSY74T) resolve o som fraco da TV. Se a sua queixa são os diálogos, suba um degrau, porque nela as vozes saem dos mesmos alto-falantes que o resto.
 
-**Quarto ou sala pequena:** a [Samsung HW-B450F](amazon:B0FRHSY74T) é 2.1, com subwoofer sem fio, HDMI ARC e entrada óptica. Não tem entrada HDMI, Wi-Fi nem Atmos; nesse uso, não fazem falta.
+Antes de escolher a [JBL Cinema SB595](amazon:B0FZXTYQ3V), olhe para cima. Com teto muito alto, inclinado ou forrado com material que absorve som, os dois alto-falantes de cima perdem a graça. Aí a [JBL Bar 500MK2](amazon:B0FPRNGRCL) faz mais sentido, e ainda toca a música do celular pelo Wi-Fi. Só reserve chão para o subwoofer dela.
 
-[[produto:B0FRHSY74T]]
+Com a [Samsung HW-Q930H](amazon:B0H2NK6HYQ), conte as tomadas. São quatro: a barra, o subwoofer e as duas caixas de trás, que recebem o som sem fio mas não têm bateria. Ela rende mais com TV Samsung compatível, porque soma os alto-falantes da TV aos dela (é a Sincronia Sonora, ou Q-Symphony).
 
-**Diálogo e Atmos real num modelo intermediário:** a JBL Cinema SB595 junta canal central, dois alto-falantes para o teto, entrada HDMI e eARC.
-
-[[produto:B0FZXTYQ3V]]
-
-**Música e streaming:** a JBL Bar 500MK2 tem Wi-Fi, AirPlay, Google Cast, eARC, entrada HDMI com passthrough HDR10+ e Dolby Vision, e subwoofer de 10 polegadas.
-
-[[produto:B0FPRNGRCL]]
-
-**Surround completo:** a [Samsung HW-Q930H](amazon:B0H2NK6HYQ) é 9.1.4, com subwoofer e duas caixas traseiras com alto-falantes para cima. As traseiras recebem o som sem fio, mas precisam de tomada.
-
-[[produto:B0H2NK6HYQ]]
-
-Se a ideia é surround com traseiras que funcionam com bateria, veja nosso [comparativo entre a JBL Bar 1000MK2 e a Bar 1300XMK2](../jbl-bar-1000-mk2-ou-1300x-mk2/).
+Prefere caixas traseiras que funcionam com bateria? Veja o [comparativo entre a JBL Bar 1000MK2 e a Bar 1300XMK2](../jbl-bar-1000-mk2-ou-1300x-mk2/).
 
 ## Perguntas rápidas
 
-**Soundbar precisa de Wi-Fi?** Para o som da TV, não. O Wi-Fi serve para app, atualizações e streaming.
+**Soundbar precisa de Wi-Fi?** Para o som da TV, não. Ele serve para o aplicativo, as atualizações e o streaming.
 
-**Vale pagar por Atmos se minha TV só tem ARC?** Vale se a barra tiver entrada HDMI para o player ou console. Se tudo passar pela TV, você perde os formatos sem compressão.
+**Vale pagar por Atmos se minha TV só tem ARC?** Vale se a barra tiver entrada HDMI para o player ou o console. Se tudo passar pela TV, você perde os formatos sem compressão.
 
 ## Fontes
 
@@ -116,5 +125,7 @@ Se a ideia é surround com traseiras que funcionam com bateria, veja nosso [comp
 - [Dolby: Dolby Atmos for the Home](https://professional.dolby.com/tv/home/dolby-atmos/)
 - [Samsung Brasil: Soundbar HW-B450F](https://www.samsung.com/br/audio-devices/soundbar/b450f-black-hw-b450f-zd/)
 - [Samsung Brasil: Soundbar HW-Q930H](https://www.samsung.com/br/audio-devices/soundbar/q930h-black-hw-q930h-zd/)
+- [JBL: ficha da Bar 500MK2 (PDF em inglês)](https://uk.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw5742d9bb/pdfs/JBL_BAR_500MK2_Black_Specsheet_EN.pdf)
+- [Mundo Conectado: ficha da JBL Cinema SB595](https://www.mundoconectado.com.br/audio-e-video/jbl-lanca-nova-soundbar-da-linha-cinema-com-graves-estrondosos-e-som-3d-imersivo/)
 - [JBL Brasil: Cinema SB595](https://www.jbl.com.br/SB595.html)
-- [JBL Brasil: Bar 500MK2](https://www.jbl.com.br/BAR-500MK2.html)
+- [Samsung: como ligar as caixas traseiras da linha Q](https://www.samsung.com/au/support/tv-audio-video/connecting-the-power-and-devices-for-the-q-series-soundbar/)

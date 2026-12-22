@@ -1,16 +1,20 @@
 [
   {
-    "titulo": "Para este verão",
-    "texto": "Calor, chuva forte e tempo para ler.",
+    "titulo": "Para as férias em casa",
+    "texto": "Jogo, música e livro para os dias de folga.",
     "ate": "2027-01-10",
     "guias": [
       {
-        "guia": "ar-condicionado-climatizador-ou-ventilador",
-        "motivo": "No litoral, climatizador decepciona. Veja o que resolve o calor da sua casa."
+        "guia": "melhor-controle-para-pc",
+        "motivo": "Qual o Windows reconhece na hora e qual só mostra tudo na Steam."
       },
       {
-        "guia": "nobreak-para-pc-e-roteador",
-        "motivo": "Temporal derruba a luz. Um aparelho pequeno mantém a internet de pé."
+        "guia": "acessorios-nintendo-switch-2",
+        "motivo": "Ganhou o console? O cartão do Switch antigo não guarda jogo nele."
+      },
+      {
+        "guia": "qual-echo-alexa-escolher",
+        "motivo": "Som, tela e sensores da casa: o que muda entre os cinco modelos."
       },
       {
         "guia": "qual-kindle-comprar",

@@ -3,31 +3,52 @@
   "titulo": "Nobreak para PC e roteador: como dimensionar sem errar",
   "slug": "nobreak-para-pc-e-roteador",
   "data": "2026-12-19",
+  "atualizado": "2026-12-22",
   "categoria": "Casa e Rede",
+  "tambem_em": ["Celular e Energia"],
   "tipo": "guia",
-  "resumo": "VA não é watt, onda senoidal importa para fonte PFC ativo e roteador de 12 V dura mais num mini nobreak. Veja como escolher o tamanho certo.",
+  "resumo": "O número grande da caixa é VA, e o que você precisa somar são os watts. Veja a conta e o que segura só a internet.",
   "curto": "Nobreak",
   "icone": "bateria",
-  "busca": ["queda de luz", "falta de energia", "acabou a luz", "ups", "estabilizador", "filtro de linha", "raio", "chuva", "bateria"],
+  "titulo_google": "Nobreak para PC e roteador: como escolher o tamanho",
+  "descricao_google": "VA não é watt, fonte com PFC ativo pede onda senoidal e o roteador de 12 V pode ter um mini nobreak só dele. A conta explicada e quatro modelos.",
+  "principais": ["nobreak", "falta de luz", "estabilizador", "internet quando falta luz"],
+  "busca": ["queda de luz", "falta de energia", "acabou a luz", "ups", "estabilizador", "filtro de linha", "raio", "chuva", "bateria", "internet cai"],
+  "conferido": "2026-12-20",
+  "fontes_conferidas": "2026-12-22",
+  "comparar": "Nobreaks",
+  "na_duvida": "O que não pode desligar? Só a internet: mini nobreak de 12 V. O PC: some os watts antes de escolher.",
   "produtos": [
-    {"asin": "B0H4S2MGXZ", "nome": "Intelbras EFB 12NET (fonte nobreak 12 V 1,5 A)", "para_quem": "Quem só quer manter roteador ou ONT de 12 V ligados quando a luz cai."},
-    {"asin": "B0C9X9Z65V", "nome": "Nobreak SMS Lite 600 VA (entrada bivolt)", "para_quem": "Roteador, modem e PC simples sem fonte PFC ativo, num orçamento de entrada."},
-    {"asin": "B0CC9RNZVB", "nome": "Nobreak Intelbras ATTIV Seno 700 VA (bivolt)", "para_quem": "PC de escritório com fonte PFC ativo e consumo total de até 350 W."},
-    {"asin": "B0CFG61NFF", "nome": "Nobreak Intelbras Gamer Ultimate 1000 VA (bivolt)", "para_quem": "PC gamer ou console com fonte PFC ativo que precisa de onda senoidal e folga de potência."}
+    {"asin": "B0H4S2MGXZ", "fonte": "https://backend.intelbras.com/sites/default/files/2026-02/EFB%2012NET%20-%20Datasheet%208.pdf",
+     "nome": "Intelbras EFB 12NET (fonte nobreak 12 V 1,5 A)", "nome_curto": "Intelbras EFB 12NET",
+     "perfil": "Para manter a internet ligada",
+     "porque": "Vai no lugar da fonte do roteador e do aparelho de fibra de 12 V.",
+     "ficha": {"Potência": "18 W (12 V, até 1,5 A)", "Onda na bateria": "Não se aplica: a saída é de 12 V", "Saídas": "2 conectores P4", "PC com fonte PFC ativo": "Não serve para PC", "Autonomia informada": "Até 4 h, com aparelhos de baixo consumo"}},
+    {"asin": "B0C9X9Z65V", "fonte": "https://www.sms.com.br/produtos/detalhe/nobreaks-ups-1/line-interactive/nobreak-sms-lite-600-va/",
+     "nome": "Nobreak SMS Lite 600 VA (entrada bivolt)", "nome_curto": "SMS Lite 600 VA",
+     "perfil": "Para roteador e PC simples",
+     "porque": "Segura roteador, modem e um PC simples, até 300 W no total.",
+     "ficha": {"Potência": "300 W (600 VA)", "Onda na bateria": "Senoidal por aproximação", "Saídas": "4 tomadas", "PC com fonte PFC ativo": "Não use: o manual proíbe", "Autonomia informada": "25 min com PC simples e monitor; 1h12 com roteador, modem e telefone"}},
+    {"asin": "B0CC9RNZVB", "fonte": "https://backend.intelbras.com/sites/default/files/2023-12/ATTIV%20SENO%20700%20VA%20BI%20-%20Datasheet.pdf",
+     "icone": "torre", "nome": "Nobreak Intelbras ATTIV Seno 700 VA (bivolt)", "nome_curto": "Intelbras ATTIV Seno 700 VA",
+     "perfil": "Para PC de escritório",
+     "porque": "Onda senoidal, que o SMS Lite não tem. PC e monitor precisam caber em 350 W.",
+     "ficha": {"Potência": "350 W (700 VA)", "Onda na bateria": "Senoidal", "Saídas": "4 tomadas", "PC com fonte PFC ativo": "Indicado pela marca, mas algumas fontes podem não combinar", "Autonomia informada": "Depende do que está ligado"}},
+    {"asin": "B0CFG61NFF", "fonte": "https://backend.intelbras.com/sites/default/files/2023-08/Nobreak%20Gamer%20ULTIMATE%20-%20Datasheet%20%281%29.pdf",
+     "icone": "torre", "nome": "Nobreak Intelbras Gamer Ultimate 1000 VA (bivolt)", "nome_curto": "Intelbras Gamer Ultimate",
+     "perfil": "Para PC gamer ou console",
+     "porque": "O dobro dos watts do ATTIV Seno, também com onda senoidal, e seis tomadas.",
+     "ficha": {"Potência": "700 W (1.000 VA)", "Onda na bateria": "Senoidal", "Saídas": "6 tomadas de 10 A", "PC com fonte PFC ativo": "Indicado pela marca, mas algumas fontes podem não combinar", "Autonomia informada": "Depende do que está ligado"}}
   ]
 }
 ---
-Nobreak não é tudo igual, e o número grande na caixa engana. Um modelo de "600 VA" pode entregar só 300 W, e um nobreak de entrada pode desligar o PC justamente na queda de energia. Veja como fazer a conta, que onda escolher e quando um mini nobreak de 12 V resolve melhor.
+Um nobreak de "600 VA" pode entregar só 300 W. E um modelo de entrada pode desligar o seu PC bem na hora em que a luz cai, que é quando ele devia trabalhar. Os dois tropeços se evitam com uma conta de somar e uma olhada na etiqueta da fonte.
 
-## Para quem é este guia
+Se o que você quer é internet durante o apagão, pule para o mini nobreak de 12 V. É outro tipo de aparelho, feito para o roteador e a fibra.
 
-- Quem perde trabalho no PC quando a luz pisca.
-- Quem quer manter a internet funcionando durante quedas de energia.
-- Quem tem PC gamer ou console e não sabe se o nobreak "aguenta".
+## A conta: use os watts, esqueça o VA
 
-## VA, watts e fator de potência
-
-O nobreak tem dois números de potência. O **VA** (potência aparente) é o que aparece no nome. O **W** (potência ativa) é o que importa para somar o consumo dos aparelhos. A ponte entre os dois é o fator de potência (FP): **W = VA × FP**.
+O nobreak tem dois números. O VA (potência aparente) aparece no nome do produto. O W (potência ativa) é o que interessa para somar os aparelhos. Um vira o outro pelo fator de potência: **W = VA × fator**.
 
 | Modelo | VA | Fator de potência | Watts |
 |---|---|---|---|
@@ -35,83 +56,69 @@ O nobreak tem dois números de potência. O **VA** (potência aparente) é o que
 | Intelbras ATTIV Seno 700 VA | 700 | 0,5 | 350 W |
 | Intelbras Gamer Ultimate | 1.000 | 0,7 | 700 W |
 
-Para dimensionar, some o consumo real do que vai nas tomadas com bateria e compare com os **watts** do nobreak, nunca com o VA. Recomendamos deixar folga de 20% a 30%: nobreak trabalhando no limite tem menos autonomia e pode desarmar por sobrecarga num pico.
+Some o consumo real do que vai nas tomadas com bateria e compare com os watts. Deixe folga de 20% a 30%, porque nobreak no limite dura menos e pode desarmar num pico.
 
-Um erro comum: a potência da fonte do PC (650 W, 750 W) é o máximo que ela entrega, não o que o computador gasta. Um medidor de consumo de tomada dá uma estimativa bem melhor.
+Cuidado com um engano comum aqui. Os 650 W ou 750 W da fonte do PC são o máximo que ela entrega. O computador costuma gastar bem menos. Um medidor de consumo de tomada dá um número bem mais próximo do real.
 
-## Autonomia real: minutos, não horas
+## Quanto tempo dura
 
-Autonomia depende da carga. A própria SMS mostra isso na ficha do Lite 600 VA: cerca de 25 minutos com um computador *on board* e um monitor LED de 15,6", e 1h12min com roteador, modem e telefone. Com um PC gamer ligado, o tempo cai bastante.
+Minutos, no caso do PC. A ficha do SMS Lite 600 VA é clara: cerca de 25 minutos com um computador *on board* e um monitor LED de 15,6", e 1h12min com roteador, modem e telefone. Com PC gamer o tempo cai bastante.
 
-Por isso, o papel de um nobreak comum no PC é **salvar o trabalho e desligar com calma**, não manter o jogo rodando durante um apagão. Se o que você quer é internet por horas, o caminho é outro (veja abaixo).
+Então pense no nobreak do PC como o tempo de salvar o trabalho e desligar com calma. Jogar durante o apagão não é para ele.
 
-## Senoidal pura x senoidal por aproximação
+## Por que alguns PCs desligam mesmo com nobreak
 
-Quando a energia cai, o nobreak passa a gerar a tensão a partir da bateria. Modelos de entrada usam onda **senoidal por aproximação** (também chamada de semissenoidal, retangular PWM ou *stepped*). Modelos melhores geram onda **senoidal**, parecida com a da tomada.
+Quando a energia cai, o aparelho passa a fabricar a tensão a partir da bateria. Os de entrada fazem isso com onda senoidal por aproximação (também chamada de semissenoidal, retangular PWM ou *stepped*). Os melhores geram onda senoidal, parecida com a da tomada.
 
-Isso pesa para fontes com **PFC ativo**, comuns em PCs atuais. Uma nota técnica da APC explica que esse tipo de fonte pode puxar um pico de corrente quando o nobreak passa para a bateria e sobrecarregá-lo; nesses casos, a fabricante recomenda nobreak de onda senoidal pura. Nem toda fonte PFC ativo dá problema, mas o risco aparece justamente quando você precisa do nobreak.
+A diferença pesa em fonte com **PFC ativo**, comum nos PCs de hoje. Uma nota técnica da APC explica que ela pode puxar um pico de corrente na passagem para a bateria e sobrecarregar o nobreak. A fabricante recomenda, nesses casos, onda senoidal pura. Nem toda fonte assim dá problema, mas, quando dá, é bem no meio da queda de luz.
 
-Regra prática: PC com fonte PFC ativo (procure "Active PFC" na etiqueta ou na ficha da fonte) pede nobreak senoidal. O que mais olhar na fonte está no guia de [potência e 80 Plus](../fonte-para-pc-potencia-e-80-plus/). A Intelbras indica os modelos ATTIV Seno e Gamer Ultimate para esse tipo de fonte.
+Procure "Active PFC" na etiqueta ou na ficha da fonte. Achou? Compre nobreak senoidal. A Intelbras indica o ATTIV Seno e o Gamer Ultimate para esse tipo de fonte, com um aviso: algumas podem não combinar. O guia de [potência e 80 Plus](../fonte-para-pc-potencia-e-80-plus/) mostra o que mais olhar na sua.
 
-## Bivolt, tensão de saída e tomadas
+## Para a internet: mini nobreak de 12 V
 
-"Bivolt" em nobreak quase sempre quer dizer **entrada** bivolt automática. A **saída** dos três modelos da tabela é de 115 V ou 120 V. Muitas fontes de PC e de roteador aceitam de 100 V a 240 V, mas confira a etiqueta de cada aparelho antes de ligar.
+Roteador e ONT (o aparelho de fibra da operadora) gastam pouco, e muitos trabalham com 12 V. Um mini nobreak entra no lugar da fonte original e alimenta o aparelho direto, sem transformar a bateria em 115 V para depois voltar a 12.
 
-As tomadas seguem o padrão brasileiro NBR 14136. Repare na corrente: plugue de 20 A tem pinos de 4,8 mm e não entra em tomada de 10 A, que tem pinos de 4 mm. O SMS Lite 600 e o ATTIV Seno 700 têm quatro tomadas; o Gamer Ultimate tem seis, todas de 10 A.
+O Intelbras EFB 12NET tem entrada bivolt automática, bateria de lítio e dois conectores P4, com saída de 12 V e até 1,5 A (18 W). A fabricante estima até 4 horas, conforme o que estiver ligado. Um detalhe da ficha passa batido: as duas saídas **dividem** os 1,5 A. Se a ONT pede 1 A e o roteador mais 1 A, não dá.
 
-## Bateria: troca a cada poucos anos
+Antes de comprar, olhe na fonte original a tensão, a corrente, o tamanho do conector e a polaridade. E saiba o limite: se a queda de luz derrubar os equipamentos da operadora na rua, a internet cai do mesmo jeito.
 
-A maioria dos nobreaks domésticos usa bateria selada de chumbo-ácido (VRLA). A Intelbras estima a vida útil entre 3 e 5 anos a partir da fabricação, variando com uso, armazenamento e ambiente. A recomendação da fabricante é testar a cada seis meses: desligar o nobreak da tomada e ver se a autonomia ainda atende.
+Já sinal fraco com a luz acesa é outro problema, e a resposta está no guia de [Wi-Fi e mesh](../roteador-wifi-6-ou-mesh/).
 
-Na hora da troca, respeite a tensão e a capacidade originais. O ATTIV Seno 700 usa uma bateria de 12 V 7 Ah; o Gamer Ultimate usa duas de 12 V 7 Ah. Quando a bateria se esgota, normalmente basta trocá-la, não o nobreak inteiro.
+## Tensão, tomada e bateria
 
-## Roteador e ONT: mini nobreak de 12 V
+"Bivolt" em nobreak quase sempre fala da entrada. A saída dos três modelos da tabela é de 115 V ou 120 V. Muita fonte de PC e de roteador aceita de 100 a 240 V, mas confira a etiqueta de cada aparelho.
 
-Roteador e ONT (o aparelho de fibra da operadora) consomem pouco, e muitos funcionam com fonte de 12 V. Para eles, um **mini nobreak DC** costuma fazer mais sentido que um nobreak de tomada: ele substitui a fonte original e alimenta o aparelho direto em corrente contínua, sem converter a bateria para 115 V e depois de volta para 12 V.
+As tomadas seguem o padrão brasileiro NBR 14136. Plugue de 20 A tem pino de 4,8 mm e não entra em tomada de 10 A, feita para pino de 4 mm. O Gamer Ultimate tem seis tomadas, todas de 10 A; o SMS Lite e o ATTIV Seno têm quatro.
 
-A Intelbras EFB 12NET é um exemplo: entrada bivolt automática, saída de 12 V com até 1,5 A (18 W), dois conectores P4 e bateria de lítio interna. A Intelbras estima até 4 horas de autonomia, variando conforme o aparelho ligado. Atenção a um detalhe da ficha: as duas saídas **dividem** os 1,5 A. Se a ONT pede 1 A e o roteador mais 1 A, a soma passa do limite.
+A bateria perde força com o tempo e precisa ser trocada. De vez em quando, desligue o nobreak da tomada e veja se os minutos ainda servem. Não abra a tampa: os manuais da Intelbras e da SMS pedem técnico qualificado para a troca. O ATTIV Seno 700 usa uma bateria de 12 V 7 Ah; o Gamer Ultimate, duas.
 
-Antes de comprar qualquer mini nobreak, confira na fonte original a tensão, a corrente, o tamanho do conector e a polaridade. E lembre que ele mantém só os equipamentos da sua casa: se a queda de energia derrubar equipamentos da operadora na rua, a internet cai do mesmo jeito. E, se o problema é sinal fraco mesmo com luz, o caminho é o guia de [Wi-Fi e mesh](../roteador-wifi-6-ou-mesh/).
+## E contra raio?
 
-## Filtro de linha, DPS e nobreak
+Aí o nobreak sozinho não resolve. Quem protege a casa de surtos grandes, como os que os raios provocam, é o DPS (dispositivo de proteção contra surtos), instalado no quadro de luz por um eletricista. O ideal é ter os dois: DPS no quadro e nobreak no que não pode desligar.
 
-- **Régua comum** só multiplica tomadas.
-- **Filtro de linha** de qualidade tem componentes contra ruído e pequenos surtos, mas não segura falta de energia.
-- **DPS** (dispositivo de proteção contra surtos) instalado no quadro de distribuição protege a instalação contra surtos maiores, como os induzidos por raios. A instalação é serviço para eletricista.
+Filtro de linha bom segura ruído e surto pequeno, mas não falta de energia. Régua comum só multiplica tomada.
 
-O nobreak não substitui o DPS. O cenário ideal tem as duas coisas: DPS no quadro e nobreak no equipamento crítico.
+## Qual levar
 
-## Recomendação por perfil
+As 4 horas do [Intelbras EFB 12NET](amazon:B0H4S2MGXZ) valem para carga leve. Pela bateria da ficha, a nossa conta dá perto disso com uns 7 W ligados e menos de duas horas com os 18 W cheios. Some as correntes das duas fontes antes de comprar.
 
-**Só internet (roteador e ONT de 12 V):** mini nobreak DC, com a soma das correntes dentro do limite.
+Antes do [SMS Lite 600 VA](amazon:B0C9X9Z65V), leia a etiqueta da fonte do computador. Se tiver PFC ativo, o manual manda não ligar.
 
-[[produto:B0H4S2MGXZ]]
-
-**Roteador, modem e um PC simples sem PFC ativo:** um nobreak de entrada com onda aproximada dá conta.
-
-[[produto:B0C9X9Z65V]]
-
-**PC de escritório com fonte PFC ativo:** onda senoidal e watts sobrando para PC e monitor.
-
-[[produto:B0CC9RNZVB]]
-
-**PC gamer ou console:** onda senoidal e mais potência. O Gamer Ultimate entrega 700 W e tem fator de potência 0,7.
-
-[[produto:B0CFG61NFF]]
+O [ATTIV Seno 700 VA](amazon:B0CC9RNZVB) e o [Gamer Ultimate](amazon:B0CFG61NFF) resolvem o mesmo problema em tamanhos diferentes. A Intelbras chama os 350 W e os 700 W de potência de pico, então não planeje usar tudo. E teste no dia em que chegar: ligue o PC, tire o nobreak da parede e veja se ele aguenta, enquanto ainda dá para devolver.
 
 ## Perguntas rápidas
 
-**Nobreak de 600 VA aguenta PC gamer?** Faça a conta em watts: 600 VA com fator 0,5 são só 300 W, e o modelo de entrada tem onda aproximada. Para PC gamer, olhe modelos senoidais com mais watts.
+**Nobreak de 600 VA aguenta PC gamer?** Difícil. Com fator 0,5 são só 300 W, e o modelo de entrada ainda tem onda aproximada. Procure um senoidal com mais watts.
 
-**Posso ligar o roteador no mesmo nobreak do PC?** Pode, ele consome pouco. Mas, se a ideia é ter internet por horas, um mini nobreak dedicado dura mais porque não divide a bateria com o computador.
-
-**Nobreak protege contra raio?** Não por completo. Para surtos maiores, o caminho é DPS no quadro.
+**Posso ligar o roteador no mesmo nobreak do PC?** Pode, ele consome pouco. Só que o PC ligado gasta a bateria dos dois. Para ficar online depois de desligar o computador, a SMS informa 1h12 com roteador, modem e telefone no Lite 600, e a Intelbras fala em até 4 horas no EFB 12NET.
 
 ## Fontes
 
 - [SMS — Nobreak SMS Lite 600 VA: ficha técnica e tabela de autonomia](https://www.sms.com.br/produtos/detalhe/nobreaks-ups-1/line-interactive/nobreak-sms-lite-600-va/)
+- [SMS — Manual e catálogo do Lite 600 VA](https://www.sms.com.br/suporte/downloads/produto?produto=842)
+- [Intelbras — Datasheet do ATTIV SENO 700 VA](https://backend.intelbras.com/sites/default/files/2023-12/ATTIV%20SENO%20700%20VA%20BI%20-%20Datasheet.pdf)
 - [Intelbras — Manual do nobreak ATTIV SENO 700 VA](https://backend.intelbras.com/sites/default/files/2026-01/Manual_ATTIV_SENO_700VA_01-26_site.pdf)
 - [Intelbras — Datasheet do Nobreak Gamer ULTIMATE](https://backend.intelbras.com/sites/default/files/2023-08/Nobreak%20Gamer%20ULTIMATE%20-%20Datasheet%20%281%29.pdf)
+- [Intelbras — Manual do Nobreak Gamer Ultimate](https://backend.intelbras.com/sites/default/files/2023-08/Manual_Ultimate_02-23_site.pdf)
 - [Intelbras — Datasheet da fonte nobreak EFB 12NET](https://backend.intelbras.com/sites/default/files/2026-02/EFB%2012NET%20-%20Datasheet%208.pdf)
 - [APC (Schneider Electric) — Application Note 147: nobreaks para cargas com PFC ativo](https://download.se.com/files?p_Doc_Ref=SPD_RMUZ-7DTKRC_EN)
-- [Intelbras — Bateria de nobreak: quando trocar e como preservar](https://www.intelbras.com/pt-br/blog/quando-trocar-a-bateria-do-nobreak/)
