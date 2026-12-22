@@ -39,6 +39,8 @@ ROTULO = {"sem_oferta": "sem oferta nova (indisponível ou só usado)", "removid
 
 
 def baixar(url: str) -> tuple[int, str]:
+    if "amazon.com.br" in url and gerar.amazon_robo_pausado():
+        raise RuntimeError("robô da Amazon pausado (site.json → amazon_robo=false)")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9",
                                                "Accept": "text/html,*/*;q=0.8", "Accept-Encoding": "gzip"})
     try:
@@ -103,6 +105,9 @@ def main() -> int:
     ap.add_argument("--seco", action="store_true")
     ap.add_argument("--sem-telegram", action="store_true")
     a = ap.parse_args()
+    if gerar.amazon_robo_pausado():
+        print("FaceBuy: conferência semanal pausada (site.json → amazon_robo=false). Nada foi aberto na Amazon.")
+        return 0
     usos = coletar()
     anterior = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     resultado: dict[str, dict] = {}

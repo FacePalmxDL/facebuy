@@ -26,8 +26,8 @@ Mesmas respostas da seção acima (é o lembrete do mesmo rascunho).
 Essa conferência roda no PC de casa (a Amazon bloqueia este servidor), e a resposta costuma ir para
 lá. Se chegar aqui:
 
-- **"troca"** → ache um substituto pela busca web (`site:amazon.com.br <modelo>`; ASIN da URL
-  `/dp/<ASIN>` com título igual ao modelo), troque ASIN e nome do produto no guia
+- **"troca"** → ache um substituto só pela busca web (`site:amazon.com.br <modelo>`; ASIN da URL
+  `/dp/<ASIN>` com título igual ao modelo; o robô da Amazon está pausado: não abra a página), troque ASIN e nome do produto no guia
   (`conteudo/posts/<slug>.md`), rode `python3 gerar.py verificar` e
   `python3 gerar.py publicar -m "Troca produto em <slug>"`. Diga que a oferta não pôde ser conferida
   daqui.

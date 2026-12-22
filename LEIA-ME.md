@@ -16,7 +16,8 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 ## Rotina editorial (automática)
 
 - Segunda e quinta, 9h: o Hermes do **servidor Oracle** escreve um guia novo da pauta (`conteudo/pauta.json`) e manda o resumo no Telegram, mesmo com o PC desligado. Responda **ok** para publicar, peça mudanças ou responda **descarta**. A resposta é tratada lá, seguindo `ferramentas/servidor/RESPOSTAS.md`.
-- Domingo, 8h: o **PC de casa** confere se os produtos citados ainda estão à venda (a Amazon bloqueia o servidor). Só avisa quando há problema; se o PC estiver desligado, roda quando ligar.
+- Domingo, 8h: conferência dos produtos na Amazon — **PAUSADA desde 22/12/2026** (a política do programa de associados não permite abrir a Amazon por robô). O aviso de cada guia novo lista os produtos para conferir à mão.
+- **Para ligar de novo:** em `site.json`, `"amazon_robo": true` (publicar pelo `gerar.py publicar`, para o servidor receber) e, no PC de casa, `hermes cron resume 73faabba33b7`. Sem isso, `gerar.py amazon`, `conferir-asin` e o robô de domingo não abrem a Amazon.
 - Comandos: `gerar.py pauta`, `gerar.py verificar-rascunho|avisar-rascunho [--obs "..."]|aprovar|descartar <slug>`, `gerar.py canal <slug>` (posta um guia publicado no canal https://t.me/facebuyachados; o `aprovar` já faz isso sozinho), `gerar.py indexnow`, `gerar.py amazon "termo"`, `gerar.py conferir-asin B0...`, `gerar.py diagnostico [--push]`.
 
 ## Servidor

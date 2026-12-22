@@ -141,6 +141,17 @@ def carregar_config() -> dict:
     return cfg
 
 
+def amazon_robo_pausado() -> bool:
+    """site.json → "amazon_robo": false pausa tudo que abre a Amazon por robô (busca, conferência de ASIN,
+    robô de domingo, diagnóstico). Pedido do Antonio em 22/12/2026: a política do programa de associados não
+    permite. Para religar: "amazon_robo": true (ou apagar a chave)."""
+    return json.loads((RAIZ / "site.json").read_text(encoding="utf-8")).get("amazon_robo", True) is False
+
+
+AVISO_PAUSA_AMAZON = ("Conferência na Amazon por robô pausada (site.json → amazon_robo=false). "
+                      "Ache o ASIN pela busca web; o produto vai marcado \"conferir à mão\" no aviso de aprovação.")
+
+
 def link_amazon(asin: str, cfg: dict) -> str:
     url = f"https://www.amazon.com.br/dp/{quote(asin)}"
     if cfg["amazon_tag"]:
@@ -1316,6 +1327,11 @@ def cmd_avisar_rascunho(slug: str, lembrete: bool, seco: bool, obs: str = "") ->
     if not r or [x for x in probs if not x.startswith("aviso:")]:
         print("Rascunho com problema; corrija antes de avisar:", *probs, sep="\n  ")
         return 1
+    a_mao = [p for p in r["produtos"]] if amazon_robo_pausado() else []
+    if a_mao:
+        lista = "; ".join(f"{p['nome']} (amazon.com.br/dp/{p['asin']})" for p in a_mao)
+        obs = (obs + " " if obs else "") + ("Conferir à mão antes do ok (robô da Amazon pausado): " + lista
+                                            + ". Veja se é o modelo certo e se está à venda novo.")
     texto = texto_aviso_rascunho(r, lembrete, obs)
     if seco:
         print(texto)
@@ -1323,7 +1339,8 @@ def cmd_avisar_rascunho(slug: str, lembrete: bool, seco: bool, obs: str = "") ->
     cfg = carregar_config()
     estado, cod = enviar_telegram(texto, f"FaceBuy: aprovar {slug}", cfg.get("editorial_sessao", ""))
     marcar_pauta(slug, status="rascunho", titulo=r["titulo"], categoria=r["categoria"],
-                 avisado_em=dt.datetime.now().isoformat(timespec="minutes"), codigo=cod)
+                 avisado_em=dt.datetime.now().isoformat(timespec="minutes"), codigo=cod,
+                 conferir_a_mao=[p["asin"] for p in a_mao])
     print(f"Telegram: {estado}; código {cod or '(sem conversa editorial)'}")
     return 0 if not estado.startswith("falhou") else 1
 
@@ -1477,6 +1494,9 @@ def _baixar_amazon(url: str) -> tuple[int, str]:
 def cmd_amazon(termo: str) -> int:
     """Acha o ASIN de um produto na busca da Amazon (para os redatores; não mostra preço)."""
     import urllib.parse
+    if amazon_robo_pausado():
+        print(AVISO_PAUSA_AMAZON)
+        return 0
     try:
         status, t = _baixar_amazon("https://www.amazon.com.br/s?k=" + urllib.parse.quote_plus(termo))
     except Exception as e:  # noqa: BLE001
@@ -1502,6 +1522,11 @@ def cmd_amazon(termo: str) -> int:
 
 def cmd_conferir_asin(asins: list[str]) -> int:
     """Abre /dp/ASIN e diz se existe, o título e se tem oferta nova (mesma regra do robô semanal)."""
+    if amazon_robo_pausado():
+        for a in asins:
+            print(f"{a.strip().upper()}: conferir à mão (robô da Amazon pausado)")
+        print(AVISO_PAUSA_AMAZON)
+        return 0
     sys.path.insert(0, str(RAIZ / "ferramentas"))
     import checar_produtos  # noqa: E402
     ruim = 0
@@ -1548,11 +1573,18 @@ def cmd_diagnostico(testar_push: bool) -> int:
             d["bot"] = f"falhou ({type(e).__name__})"
     sys.path.insert(0, str(RAIZ / "ferramentas"))
     import checar_produtos  # noqa: E402
-    d["amazon_produto"] = {a: checar_produtos.conferir(a)["estado"] for a in ("B0G4SL3W21", "B09B8VGCR8")}
+    if amazon_robo_pausado():
+        d["amazon_produto"] = d["amazon_busca"] = "pausado (site.json → amazon_robo=false)"
+    else:
+        d["amazon_produto"] = {a: checar_produtos.conferir(a)["estado"] for a in ("B0G4SL3W21", "B09B8VGCR8")}
     try:
+        if amazon_robo_pausado():
+            raise LookupError("pausado")
         st, t = _baixar_amazon("https://www.amazon.com.br/s?k=kindle")
         n = len(set(re.findall(r'data-asin="(B0[A-Z0-9]{8})"', t)))
         d["amazon_busca"] = f"HTTP {st}, {n} ASINs"
+    except LookupError:
+        pass
     except Exception as e:  # noqa: BLE001
         d["amazon_busca"] = f"falhou ({type(e).__name__})"
     d["build"] = "ok" if build() == 0 else "falhou"

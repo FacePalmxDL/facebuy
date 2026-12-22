@@ -63,4 +63,6 @@ Campos opcionais, logo depois de `resumo` (sem eles o guia funciona do mesmo jei
 
 ## Conferir ASIN
 
-Em `F:/IA/Projetos/FaceBuy`, rode `python -X utf8 facebuy.py amazon "termo de busca"` (sai ASIN, preço e título da Amazon Brasil). Escolha o modelo exato, vendido novo. O preço exibido ali é só para conferência interna: **não vai para o post**.
+**Robô da Amazon pausado** (`site.json` → `amazon_robo: false`, 22/12/2026): não abra a Amazon por robô (`gerar.py amazon`, `conferir-asin`, `facebuy.py amazon`, web_extract ou navegador automático). Ache o ASIN pelos resultados da busca web (`site:amazon.com.br <modelo exato>`, código da URL `/dp/<ASIN>` só quando o título bater com o modelo exato) ou reaproveite um produto que já está no site. O aviso de aprovação marca os produtos como "conferir à mão".
+
+Com o robô ligado (`amazon_robo: true`): `python -X utf8 gerar.py amazon "termo"` acha o ASIN e `gerar.py conferir-asin <ASIN>` confirma que tem oferta nova. Escolha o modelo exato, vendido novo. Preço nunca vai para o post.
