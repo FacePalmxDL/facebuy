@@ -9,6 +9,7 @@
   "curto": "Power bank",
   "icone": "powerbank",
   "descricao_google": "Quantas cargas um power bank dá, quantos watts o seu celular aceita, o que a Anac deixa levar no avião e como fugir de carregador perigoso.",
+  "avisar_de": "carregador e power bank",
   "principais": ["powerbank", "power bank", "carregador", "carregador portátil", "bateria portátil", "bateria externa"],
   "busca": ["powerbank", "bateria externa", "bateria portátil", "carregador portátil", "carregador de celular", "carregador turbo", "carga rápida", "iphone", "galaxy", "samsung", "avião", "viagem", "tipo c"],
   "fontes_conferidas": "2026-12-22",

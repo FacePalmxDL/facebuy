@@ -7,3 +7,8 @@ conteudo/rascunhos/
 conteudo/descartados/
 ferramentas/estado-produtos.json
 local.json
+
+# robô de avisos: dependências e arquivos locais do wrangler
+node_modules/
+.wrangler/
+.dev.vars

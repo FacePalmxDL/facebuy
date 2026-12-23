@@ -709,6 +709,10 @@ def item_guia(pg: Pagina, p: dict, motivo: str = "", nivel: int = 3) -> str:
 </li>"""
 
 
+def ancora_achado(a: dict) -> str:
+    return f"achado-{a['id']}"
+
+
 def item_achado(pg: Pagina, a: dict, posts_por_slug: dict, cfg: dict, outras_lojas: bool = False) -> str:
     """outras_lojas: True só na página Achados."""
     cupom = ""
@@ -724,7 +728,8 @@ def item_achado(pg: Pagina, a: dict, posts_por_slug: dict, cfg: dict, outras_loj
     prazo = f' data-ate="{a["expira"]}"' if a.get("expira") else ""
     fotos = carregar_fotos()
     ic = a.get("icone") if a.get("icone") in ICONES else (g["icone"] if g else CATEGORIAS[a["categoria"]]["icone"])
-    return f"""<li class="item item-achado" data-cat="{CATEGORIAS[a['categoria']]['slug']}"{prazo}>
+    ancora = f' id="{ancora_achado(a)}"' if outras_lojas else ""
+    return f"""<li class="item item-achado"{ancora} data-cat="{CATEGORIAS[a['categoria']]['slug']}"{prazo}>
   {quadro_foto(pg, a["asin"], ic, fotos) if a["asin"] in fotos else desenho(ic)}
   <div>
     <h3>{esc_titulo(a['titulo'])}</h3>
@@ -733,6 +738,21 @@ def item_achado(pg: Pagina, a: dict, posts_por_slug: dict, cfg: dict, outras_loj
     <div class="item-pe">{botao_loja(a['asin'], a['titulo'], cfg, classe="btn-linha", medida=medida)}{botao_mercado_livre(a, medida) if outras_lojas else ""}{guia}</div>
   </div>
 </li>"""
+
+
+def convite_avisos(cfg: dict, avisar_de: str = "") -> str:
+    """O botão do robô de avisos (pasta robo/). Só existe com "robo_telegram" em site.json, que o `ligar-robo` preenche.
+    avisar_de: o que o guia tem a oferecer; sem ele, a pessoa escolhe os assuntos na conversa. O limite de 2 está em robo/src/regras.js."""
+    if not cfg.get("robo_telegram"):
+        return ""
+    if avisar_de:
+        texto = f"<strong>Ainda não vai comprar?</strong> A gente avisa no Telegram quando sair achado ou guia novo de {esc(avisar_de)}."
+        botao, comeco = "Avisar no meu Telegram", f"?start={slugify(avisar_de)}"
+    else:
+        texto = "<strong>Quer saber quando sair novidade?</strong> Escolha os assuntos, e a gente avisa no Telegram."
+        botao, comeco = "Escolher assuntos no Telegram", ""
+    return (f'<aside class="avisar"><p>{texto} No máximo 2 por semana, sem pedir telefone nem e-mail.</p>'
+            f'<a class="btn btn-linha" href="https://t.me/{esc(cfg["robo_telegram"])}{comeco}" rel="noopener">{botao}</a></aside>')
 
 
 def assuntos_com_guia(posts: list[dict]) -> list[str]:
@@ -946,7 +966,7 @@ def pagina_achados(cfg, achados, posts_por_slug) -> tuple[str, str]:
                      f'<ul class="itens">{"".join(item_achado(pg, a, posts_por_slug, cfg, True) for a in g)}</ul></section>' for n, g in grupos)
     corpo = f"""<div class="largura estreita">
 {abre_pagina("Achados", "O que saiu dos guias e por que vale a pena. O preço de agora e o frete aparecem na página da loja.",
-             atalhos_assunto(grupos))}
+             atalhos_assunto(grupos))}{convite_avisos(cfg)}
 {promo}{blocos or '<p class="vazio">Nenhum achado no momento.</p>'}
 </div>"""
     return pg.caminho, pg.render("Achados", corpo, ativo="achados", titulo_google="Achados: o que vale a pena e por quê",
@@ -1065,8 +1085,9 @@ def pagina_post(cfg, p, posts) -> tuple[str, str, set]:
                   + "".join(f'<li><a href="#{h}">{esc(t)}</a></li>' for h, t in itens) + "</ol></details>")
     atual = p.get("atualizado") or p["data"]
     rotulo_data = "Atualizado em " if p.get("atualizado") and p["atualizado"] != p["data"] else ""
+    avisar = convite_avisos(cfg, p["avisar_de"]) if p.get("avisar_de") else ""
     canal = ""
-    if cfg.get("telegram_canal"):
+    if cfg.get("telegram_canal") and not avisar:  # um convite para o Telegram por página basta
         canal = (f'<p class="convite">Guia novo sai toda segunda e quinta. <a href="https://t.me/{esc(cfg["telegram_canal"])}" rel="noopener">'
                  'Receber no Telegram</a></p>')
     dados = []
@@ -1090,7 +1111,7 @@ def pagina_post(cfg, p, posts) -> tuple[str, str, set]:
   <p class="item-info"><span>{rotulo_data}<time datetime="{atual}">{data_br(atual)}</time></span> <span>{p['leitura']} min de leitura</span> <span>Responsável: <a href="{pg.r('sobre/')}">{esc(cfg['responsavel'])}</a></span> <a href="#como-foi-feito">Como foi feito</a></p>
 </header>
 <div class="guia-corpo">
-{resposta}
+{resposta}{avisar}
 {indice}
 {comparar}
 <div class="texto">
@@ -1209,13 +1230,25 @@ são apagados na hora. Apagar os cookies no navegador também resolve. E existe 
     else:
         direitos = """<p>Como o site não guarda dados pessoais, normalmente não há o que consultar ou apagar"""
     pedido = (f'. Para qualquer pedido sobre os seus dados, escreva para <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>' if email else ".</p>")
+    robo = esc(cfg.get("robo_telegram", ""))
+    avisos = f"""
+<h2 id="avisos">Os avisos no Telegram</h2>
+<p>Se você pedir, o robô <a href="https://t.me/{robo}" rel="noopener">@{robo}</a> avisa no Telegram quando sai achado ou guia novo do assunto que você
+escolheu. Ele é separado do canal do FaceBuy. Para avisar, guarda o código da sua conversa com ele, os assuntos que você segue e, por 8 dias, quais avisos já mandou, para não repetir nem passar de 2 por semana. O seu nome e o que você escreve na conversa
+não ficam guardados. O telefone o Telegram nem mostra para ele.</p>
+<p>Para apagar tudo, toque em <strong>Parar de avisar</strong> ou escreva <strong>parar</strong>. Some na hora, e bloquear o robô tem o mesmo efeito.
+A cópia de segurança da Cloudflare, onde o robô roda, some em até 7 dias. As mensagens passam pelo Telegram e seguem a política dele.</p>
+<p>Esses dados ficam na Cloudflare e servem só para mandar os avisos que você pediu. Não são vendidos nem passados a mais ninguém.</p>
+""" if robo else ""
+    if robo:
+        pedido += "\n<p>Nos avisos do Telegram, <strong>Meus assuntos</strong> mostra o que você segue, e <strong>Parar de avisar</strong> apaga tudo.</p>"
     hospeda = "no GitHub Pages" if ".github.io" in cfg["url"] else "na Cloudflare"  # sai de "url", em site.json
     comum = (" Em Achados há também links comuns para o Mercado Livre, que não pagam comissão ao site."
              if any(a.get("mercado_livre") for a in carregar_achados()) else "")
     privacidade = f"""
-<p>O que acontece com os seus dados quando você visita o FaceBuy. Última atualização: 22 de dezembro de 2026.</p>
+<p>O que acontece com os seus dados quando você visita o FaceBuy. Última atualização: {data_br(cfg['privacidade_em'])}.</p>
 <h2>O que o site grava</h2>
-{coleta}
+{coleta}{avisos}
 <h2>Quem hospeda o site</h2>
 <p>As páginas ficam {hospeda}, que pode registrar dados técnicos do acesso, como o endereço IP e o navegador, para segurança e funcionamento. Vale a política dessa empresa.</p>
 <h2>Links para lojas</h2>
@@ -1263,7 +1296,35 @@ def pagina_404(cfg, posts) -> tuple[str, str]:
                                  indexar=False, busca=False)
 
 
-# --------------------------------------------------------------------------- feed, sitemap, busca
+# --------------------------------------------------------------------------- feed, sitemap, busca, novidades
+
+def novidades(cfg: dict, posts: list[dict], achados: list[dict]) -> dict:
+    """O que o robô de avisos (pasta robo/) lê: os assuntos que dá para seguir e o que saiu nos últimos 10 dias.
+    Tudo aponta para página do FaceBuy, sem preço nem link de loja."""
+    iguais = json.loads(SINONIMOS.read_text(encoding="utf-8")) if SINONIMOS.exists() else {}
+    outra_coisa = {"ps5", "xbox"}  # na busca acham o SSD e o controle; no robô, quem escreve isto procura o videogame
+    com_aviso = {p["slug"]: p for p in posts if p.get("avisar_de")}
+    assuntos: dict[str, dict] = {}
+    for p in com_aviso.values():
+        a = assuntos.setdefault(slugify(p["avisar_de"]), {"id": slugify(p["avisar_de"]), "nome": p["avisar_de"], "palavras": []})
+        palavras = [x for k in p["principais"] for x in [k, *iguais.get(k, [])] if x not in outra_coisa]
+        a["palavras"] = list(dict.fromkeys(a["palavras"] + palavras))
+
+    def idade(x: dict) -> int:
+        return (hoje() - dt.date.fromisoformat(x["data"])).days
+
+    def item(tipo: str, chave: str, p: dict, x: dict, texto: str, caminho: str, ancora: str, imagem: str) -> dict:
+        return {"id": f"{tipo}/{chave}", "tipo": tipo, "assunto": slugify(p["avisar_de"]), "titulo": x["titulo"], "texto": texto, "loja": "Amazon",
+                "url": link_divulgacao(cfg, caminho, "telegram", "aviso") + ancora, "foto": f"{cfg['url']}/assets/og/{imagem}.png",
+                "data": x["data"], "expira": x.get("expira", ""), "produto": tipo == "achado" or bool(p["produtos"]), "destaque": bool(x.get("destaque"))}
+    itens = [item("guia", p["slug"], p, p, p["resumo"], f"p/{p['slug']}/", "", imagem_post(p)) for p in com_aviso.values() if 0 <= idade(p) <= 10]
+    for a in achados:
+        p = com_aviso.get(a.get("guia", ""))
+        # achado que nasce junto com o guia não vira um segundo aviso, a não ser que seja promoção com prazo
+        if p and 0 <= idade(a) <= 10 and (a.get("expira") or idade(p) - idade(a) >= 7):
+            itens.append(item("achado", a["id"], p, a, a["comentario"], "achados/", f"#{ancora_achado(a)}", CATEGORIAS[a["categoria"]]["slug"]))
+    return {"assuntos": sorted(assuntos.values(), key=lambda a: a["id"]), "novidades": sorted(itens, key=lambda x: (x["data"], x["id"]))}
+
 
 def gerar_extras(cfg, posts, achados, paginas: list[tuple[str, str]]) -> dict[str, str]:
     extras: dict[str, str] = {}
@@ -1281,6 +1342,7 @@ def gerar_extras(cfg, posts, achados, paginas: list[tuple[str, str]]) -> dict[st
                     por_slug[a["guia"]]["icone"] if a.get("guia") in por_slug else CATEGORIAS[a["categoria"]]["icone"], [])
                for a in achados]
     iguais = json.loads(SINONIMOS.read_text(encoding="utf-8")) if SINONIMOS.exists() else {}
+    extras["novidades.json"] = json.dumps(novidades(cfg, posts, achados), ensure_ascii=False)
     extras["busca.json"] = json.dumps({"itens": indice, "iguais": iguais}, ensure_ascii=False)
     if carregar_fotos():  # o crédito acompanha os arquivos, mesmo para quem abrir a foto direto
         extras["assets/fotos/creditos.txt"] = "".join(f"{f['arquivo']}: {f['nome']}, foto de {f['autor']}, {f['licenca']} ({f['licenca_url']}), "
@@ -1385,6 +1447,8 @@ PADROES_QUE_PARAM = [
     (r"(?<!não )(?<!nem )(?<!nunca )(?<!ninguém )\b(testei|testamos|comprei|compramos|uso há|usei por|usamos por)\b",
      "teste ou compra que não aconteceu (o site não testa nem compra os aparelhos)"),
 ]
+# O robô do Telegram recusa novidade que fala de preço. É a mesma regra de robo/src/avisos.js.
+FALA_DE_PRECO = r"r\$|\d\s*(?:mil\s+)?reais\b|\d\s*%\s*(?:off\b|de desconto)|\b(?:menor|melhor) preço|\b(?:caiu|baixou) (?:para|de) \d"
 PADROES_PROIBIDOS = [
     (r"\d+\s?%\s?(de\s)?(off|desconto)", "percentual de desconto"),
     (r"(?<![a-z])amazon\.com\.br/(dp|gp|s\?)", "URL da Amazon escrita direto (use amazon:ASIN)"),
@@ -1467,6 +1531,12 @@ def validar(cfg, posts, achados, apenas_bloqueantes=False) -> list[str]:
             avisos.append(f"{nome}: 'na_duvida' com {len(p['na_duvida'])} letras (máximo 170)")
         if p["principais"] is p["busca"]:
             avisos.append(f"{nome}: sem 'principais' (as palavras que dizem do que o guia trata; a busca usa)")
+        if p["produtos"] and not p.get("resposta") and not p.get("avisar_de"):
+            avisos.append(f"{nome}: sem 'avisar_de' (o assunto que a pessoa segue no robô do Telegram; sem ele, este guia não avisa ninguém)")
+        if p.get("avisar_de") and not 1 <= len(slugify(p["avisar_de"])) <= 40:
+            erros.append(f"{nome}: 'avisar_de' precisa ter de 1 a 40 letras, ou o robô do Telegram não aceita")
+        if p.get("avisar_de") and re.search(FALA_DE_PRECO, f"{p['titulo']} {p['resumo']}", re.I):
+            avisos.append(f"{nome}: o título ou o resumo fala de preço, e o robô do Telegram não vai avisar deste guia")
         for n in p.get("tambem_em", []):
             if n not in CATEGORIAS:
                 avisos.append(f"{nome}: 'tambem_em' com assunto que não existe: {n}")
@@ -1488,8 +1558,10 @@ def validar(cfg, posts, achados, apenas_bloqueantes=False) -> list[str]:
                 avisos.append(f"{nome}: as fichas dos produtos não têm as mesmas linhas (sem o dado, escreva 'O fabricante não informa')")
             if not all(x.get("perfil") for x in modelos_comparados(p)):
                 avisos.append(f"{nome}: falta 'perfil' em algum modelo comparado (a linha 'Para quem' só aparece com todos)")
+    vistos = [a.get("id") for a in achados]
+    erros += [f"achado {x}: 'id' repetido (o robô do Telegram avisaria só de um deles)" for x in sorted({str(x) for x in vistos if vistos.count(x) > 1})]
     for a in achados:
-        for campo in ("titulo", "asin", "categoria", "comentario", "data"):
+        for campo in ("id", "titulo", "asin", "categoria", "comentario", "data"):
             if not a.get(campo):
                 erros.append(f"achado {a.get('titulo', '?')}: falta '{campo}'")
         if a.get("categoria") not in CATEGORIAS:
@@ -1499,6 +1571,8 @@ def validar(cfg, posts, achados, apenas_bloqueantes=False) -> list[str]:
         if a.get("mercado_livre") and not re.fullmatch(r"https://([a-z]+\.)?mercadolivre\.com\.br/[^\s?#]+", a["mercado_livre"]):
             erros.append(f"achado {a.get('titulo')}: 'mercado_livre' tem de ser o endereço limpo do produto, sem nada depois de '?' ou '#'")
         if not apenas_bloqueantes:
+            if re.search(FALA_DE_PRECO, texto, re.I):
+                avisos.append(f"achado {a.get('titulo')}: fala de preço, e o robô do Telegram não vai avisar deste achado")
             if a.get("guia") and a["guia"] not in slugs:
                 avisos.append(f"achado {a['titulo']}: guia '{a['guia']}' não existe")
             if a.get("expira") and dt.date.fromisoformat(a["expira"]) < hoje():
@@ -1541,7 +1615,9 @@ def cmd_achado(args) -> int:
         print("Categoria deve ser uma de:", ", ".join(CATEGORIAS))
         return 1
     itens = json.loads(ACHADOS.read_text(encoding="utf-8")) if ACHADOS.exists() else []
-    novo = {"id": slugify(args.titulo)[:60], "titulo": args.titulo, "asin": args.asin, "categoria": args.categoria,
+    base = slugify(args.titulo)[:60]
+    usados = {a.get("id") for a in itens}
+    novo = {"id": next(x for x in (base, *(f"{base}-{n}" for n in range(2, 999))) if x not in usados), "titulo": args.titulo, "asin": args.asin, "categoria": args.categoria,
             "comentario": args.comentario, "data": hoje().isoformat()}
     for k in ("guia", "cupom", "cupom_regra", "expira"):
         v = getattr(args, k)
@@ -2171,6 +2247,36 @@ def cmd_passagem() -> int:
     return 0
 
 
+def cmd_ligar_robo(endereco: str) -> int:
+    """Pergunta ao robô de avisos (pasta robo/) se ele está respondendo. Só com o sim dele o botão passa a existir no site.
+    Sem endereço, tira o botão. Não publica."""
+    import urllib.request
+    estado = {}
+    if endereco:
+        url = "https://" + re.sub(r"^https?://", "", endereco.strip()).split("/")[0]
+        try:
+            pedido = urllib.request.Request(f"{url}/estado", headers={"User-Agent": "FaceBuy"})
+            with urllib.request.urlopen(pedido, timeout=30) as r:
+                estado = json.loads(r.read())
+        except Exception as e:  # noqa: BLE001
+            print(f"O robô não respondeu em {url} ({type(e).__name__}). O site ficou como estava.")
+            return 1
+        estado = estado if isinstance(estado, dict) else {}
+        if estado.get("ligado") is not True or not re.fullmatch(r"[A-Za-z0-9_]{5,32}", str(estado.get("robo"))):
+            print(f"O robô respondeu, mas ainda não está ligado ({estado.get('motivo', 'sem motivo')}). Abra {url} para ver o que falta. O site ficou como estava.")
+            return 1
+    arq = RAIZ / "site.json"
+    texto = arq.read_text(encoding="utf-8")
+    if '"robo_telegram": "' not in texto or '"privacidade_em": "' not in texto:
+        print('Faltam "robo_telegram" e "privacidade_em" no site.json. O site ficou como estava.')
+        return 1
+    for campo, valor in (("robo_telegram", estado.get("robo", "")), ("privacidade_em", hoje().isoformat())):  # a Privacidade ganha ou perde um trecho
+        texto = re.sub(rf'("{campo}": )"[^"]*"', rf'\g<1>"{valor}"', texto)
+    arq.write_text(texto, encoding="utf-8", newline="\n")
+    print(f"Botão ligado para @{estado['robo']}." if endereco else "Botão desligado.", "Falta publicar.")
+    return build()
+
+
 def cmd_servir(porta: int) -> int:
     import functools
     import http.server
@@ -2202,6 +2308,8 @@ def main() -> int:
     ml.add_argument("link")
     sub.add_parser("indexnow")
     sub.add_parser("passagem", help="gera as páginas que levam do endereço antigo ao novo; não publica")
+    sub.add_parser("ligar-robo", help="põe no site o botão do robô de avisos, se ele estiver respondendo; não publica").add_argument("endereco")
+    sub.add_parser("desligar-robo", help="tira do site o botão do robô de avisos; não publica")
     lk = sub.add_parser("link", help="link com a origem marcada, para divulgar")
     lk.add_argument("pagina", help="slug do guia, ou inicio, achados, comparar, guias")
     lk.add_argument("--onde", choices=list(ONDE))
@@ -2251,6 +2359,8 @@ def main() -> int:
         return cmd_mercado_livre(args.asin, args.link)
     if args.cmd == "passagem":
         return cmd_passagem()
+    if args.cmd in ("ligar-robo", "desligar-robo"):
+        return cmd_ligar_robo(getattr(args, "endereco", ""))
     if args.cmd == "link":
         return cmd_link(args.pagina, args.onde, args.campanha)
     if args.cmd == "achado":

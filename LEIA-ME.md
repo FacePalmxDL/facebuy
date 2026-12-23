@@ -14,6 +14,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 | `python -X utf8 gerar.py achado --asin B0... --titulo "..." --categoria "Games" --comentario "..." [--guia slug] [--cupom COD --expira AAAA-MM-DD] [--destaque]` | Inclui um achado e gera de novo. Com `--expira`, vira promoção na página inicial até essa data |
 | `python -X utf8 gerar.py link <slug> [--onde telegram] [--campanha "nome"]` | Mostra o link para divulgar no Telegram, WhatsApp ou Instagram, marcado para a medição saber de onde a visita veio. No lugar do slug vale `inicio`, `achados`, `comparar` e `guias` |
 | `python -X utf8 gerar.py mercado-livre <ASIN> "<link>"` | Põe o botão "Ver no Mercado Livre" num achado. Só aparece na página Achados, sem preço |
+| `python -X utf8 gerar.py ligar-robo <endereço>` e `desligar-robo` | Põe ou tira do site o botão do robô de avisos do Telegram. Só liga se o robô responder. Falta publicar depois |
 | `python -X utf8 gerar.py passagem` | Gera em `passagem/` as páginas que levam do endereço antigo ao novo, para o repositório público quando este for privado. Não publica |
 | `python -X utf8 ferramentas/checar_produtos.py --lista` | Nome e endereço de cada produto do site, para conferir à mão no navegador |
 | `python -X utf8 ferramentas/checar_produtos.py --visto <slug>` | Anota que os produtos daquele guia foram vistos à venda hoje |
@@ -33,7 +34,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 
 ## Onde fica cada coisa
 
-- `site.json` — nome, endereço publicado (`url`), endereços que já foram do site (`enderecos_antigos`), **ID de associado** (`amazon_tag`), e-mail de contato (`contato_email`) e os contadores (`goatcounter_codigo` e `analytics_id`). E-mail e contadores podem ficar vazios: sem e-mail, a página de contato e o "Avisar um erro" (no rodapé e no fim dos guias) não existem; sem o código do Google, não há aviso de cookies.
+- `site.json` — nome, endereço publicado (`url`), endereços que já foram do site (`enderecos_antigos`), **ID de associado** (`amazon_tag`), e-mail de contato (`contato_email`), os contadores (`goatcounter_codigo` e `analytics_id`) e a data da Privacidade (`privacidade_em`: mudou o texto dela, mude a data). E-mail e contadores podem ficar vazios: sem e-mail, a página de contato e o "Avisar um erro" (no rodapé e no fim dos guias) não existem; sem o código do Google, não há aviso de cookies.
 - `conteudo/posts/*.md` — guias. Regras de escrita em `conteudo/REGRAS-DE-CONTEUDO.md`.
 - `conteudo/vitrine.json` — os 3 guias em destaque no alto da página inicial, com data de início (`de`) e fim (`ate`).
 - `conteudo/sinonimos.json` — palavras que a busca trata como iguais (ex.: "barra de som" = soundbar).
@@ -41,6 +42,7 @@ Abra a prévia com `python -X utf8 gerar.py servir` e acesse http://127.0.0.1:87
 - `estatico/og/` — imagem que aparece ao compartilhar um link; guia sem imagem própria usa a da categoria (`ferramentas/gerar_imagens.py`).
 - `conteudo/achados.json` — achados curtos da página Achados. Com `expira`, ele também aparece na inicial, em "Promoções com data para acabar", e sai do site sozinho no dia seguinte.
 - `estatico/` — CSS, JS e logotipo. `medicao.js` só entra nas páginas quando um dos contadores está preenchido.
+- `robo/` — o robô de avisos do Telegram, que roda na Cloudflare. Tudo sobre ele está em `robo/LEIA-ME.md`. O site só publica o `novidades.json`, que ele lê; o botão aparece quando `robo_telegram`, no `site.json`, está preenchido.
 - `estatico-raiz/` — arquivos que ficam na raiz do site: a verificação do Google (não apagar) e o `_headers`, que diz à Cloudflare quanto tempo o navegador guarda as imagens.
 - `publicar/` — resultado do build; é uma cópia de trabalho do ramo `gh-pages` do repositório (não apague a pasta `.git` de dentro dela).
 

@@ -1,0 +1,17 @@
+// Instalação do robô na Cloudflare, no plano grátis. A chave do Telegram NÃO entra aqui: ela é colada no painel da Cloudflare.
+{
+  "name": "facebuy-robo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // o que foi posto no painel, como a chave, continua lá quando o código muda
+  "keep_vars": true,
+  // sem registro de acesso: o que as pessoas escrevem não fica anotado em lugar nenhum
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": { "SITE": "https://facebuy.pages.dev" },
+  // o Database ID que a Cloudflare mostra depois de criar o banco; não é segredo
+  "d1_databases": [{ "binding": "DB", "database_name": "facebuy-robo", "database_id": "COLE-AQUI-O-DATABASE-ID" }]
+}

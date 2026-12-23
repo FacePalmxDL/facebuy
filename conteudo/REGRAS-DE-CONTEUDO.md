@@ -34,6 +34,7 @@ Um arquivo por post: `conteudo/posts/<slug>.md`, UTF-8. Começa com um bloco JSO
   "categoria": "PC e Hardware",
   "tipo": "guia",
   "resumo": "Uma ou duas frases (até 200 caracteres) que aparecem embaixo do título e nas listas.",
+  "avisar_de": "SSD",
   "principais": ["ssd", "nvme", "hd", "pc lento"],
   "busca": ["armazenamento", "upgrade de pc"],
   "comparar": "SSD",
@@ -52,6 +53,7 @@ Corpo em Markdown...
 - `categoria`: exatamente uma de `Dicas de compra`, `PC e Hardware`, `Casa e Rede` (rede, queda de luz, segurança, lâmpada e tomada inteligente), `Celular e Energia` (power bank, carregador), `Casa e Cozinha` (aparece como "Casa e clima": eletroportáteis, climatização, limpeza), `Áudio e TV`, `Dispositivos Amazon` (aparece como "Kindle e Alexa"), `Games`.
 - `tipo`: `guia` ou `comparativo`.
 - `principais`: de 3 a 8 palavras que dizem **do que o guia trata**. É o que mais pesa na busca do site. Só ponha uma palavra aqui se quem digita aquilo quer mesmo este guia.
+- `avisar_de`: o assunto que a pessoa segue no robô de avisos do Telegram, em minúsculas e como cabe na frase "achado ou guia novo de ___" ("soundbar", "fonte de PC"). Guias do mesmo produto usam o mesmo nome. Depois de publicado, não mude: quem segue ficaria sem aviso. Guia de dicas, sem produto, fica sem este campo.
 - `busca`: outras palavras que as pessoas digitam e que não estão no título. Não ponha assunto que o guia não responde: a pessoa cairia no lugar errado.
 - `produtos`: 0 a 5 itens. Só ASINs conferidos (veja abaixo).
 - A lista `produtos` vira sozinha a **Resposta rápida** no começo do guia, na mesma ordem. Ponha primeiro o que serve para mais gente.
@@ -98,7 +100,7 @@ Campos opcionais, logo depois de `resumo` (sem eles o guia funciona do mesmo jei
 
 1. **Nada de preço escrito no texto.** O programa também para nesse caso. Nada de preço da Amazon, nem "por R$ X", nem desconto em %, nem faixa de preço de produto vendido na Amazon. A política só permite preço vindo da API oficial. Use "modelo de entrada", "intermediário", "topo de linha", "confira o preço atual na loja".
 2. **Nada de nota, estrela ou número de avaliações da Amazon** e nenhuma imagem ou texto tirado da Amazon.
-3. **Nada de histórico nem alerta de preço** em nenhuma parte do site. Citar uma ferramenta de fora que faz isso, num guia sobre promoção, pode.
+3. **Nada de histórico nem alerta de preço** em nenhuma parte do site. Citar uma ferramenta de fora que faz isso, num guia sobre promoção, pode. O robô de avisos (pasta `robo/`) fala de achado e guia novo, nunca de preço.
 4. **Não dizer que a Amazon é mais barata ou mais cara** que outra loja. Se um dia houver preço de outras lojas, a Amazon fica fora do quadro, num bloco separado ("Ver também na Amazon"). Foto ou texto da Amazon nunca ajuda a vender em outra loja.
 5. **Sem experiência inventada:** não escreva "testei", "uso há meses", "comprei". O programa não gera o site enquanto isso estiver no texto. "Não testamos" pode, porque é verdade.
 6. **Fatos conferidos:** especificações, datas e benefícios conferidos em fonte confiável (site do fabricante, documentação oficial, imprensa especializada). Termine o post com `## Fontes` com a página do fabricante de **cada produto indicado** e as outras fontes usadas (a loja não conta como fonte). Se algo não puder ser confirmado, não afirme.
@@ -125,6 +127,7 @@ Hoje nenhum preço aparece no site. Quando as lojas entregarem o preço por meio
 ## Achados e promoções
 
 - Achado: `gerar.py achado ...` grava em `conteudo/achados.json`. O comentário diz o que é, para quem serve e um cuidado, em uma ou duas frases. Não repita o mesmo começo em vários.
+- **Achado vira aviso no Telegram** de quem segue o assunto do guia ligado a ele (`--guia`), 30 minutos depois de publicado. O comentário vai inteiro na mensagem: tem de fazer sentido sozinho e dizer para quem serve. Achado que sai junto com o guia, ou até 7 dias depois dele, não gera um segundo aviso, a não ser que tenha `expira`.
 - Promoção com prazo: preencha `expira` (AAAA-MM-DD). Ela aparece na página inicial, em "Promoções com data para acabar", com o motivo e "Vale até", e sai sozinha no dia seguinte. Sem promoção valendo, o bloco nem aparece.
 - Só entra promoção que valha a pena por um motivo que dá para explicar sem preço. Cupom sempre com data de fim.
 - **Mercado Livre:** o botão "Ver no Mercado Livre" aparece só na página Achados, um produto por cartão, com link comum e sem preço. Nada dele na página Comparar, na comparação dos guias nem ao lado de preço de outra loja. Abra a página do produto no navegador, confira marca, modelo, capacidade e voltagem, copie o endereço e rode `gerar.py mercado-livre <ASIN do achado> "<link>"`. Nada de robô: a página se abre à mão.

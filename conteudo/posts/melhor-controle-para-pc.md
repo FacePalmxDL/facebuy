@@ -12,6 +12,7 @@
   "icone": "controle",
   "titulo_google": "Controle para PC: Xbox, DualSense ou 8BitDo?",
   "descricao_google": "Quatro controles para PC comparados: compatibilidade com Windows e Steam, conexão, gatilhos, giroscópio, drift, bateria e atraso medido.",
+  "avisar_de": "controle para PC",
   "principais": ["controle", "controle para pc", "joystick", "gamepad", "xbox", "dualsense", "8bitdo"],
   "busca": ["joystick", "gamepad", "manete", "drift", "ps5", "xbox", "jogar", "pc gamer"],
   "conferido": "2026-12-20",

@@ -10,6 +10,7 @@
   "curto": "SSD",
   "icone": "ssd",
   "descricao_google": "PCIe 3, 4 ou 5? DRAM ou HMB? TLC ou QLC? Como saber se o SSD serve no seu PC, notebook ou PS5 e o que muda no uso.",
+  "avisar_de": "SSD",
   "principais": ["ssd", "nvme", "m.2", "hd", "pc lento", "notebook lento", "ps5"],
   "busca": ["pc lento", "notebook lento", "armazenamento", "hd", "m.2", "ps5", "upgrade de pc", "computador"],
   "conferido": "2026-12-20",

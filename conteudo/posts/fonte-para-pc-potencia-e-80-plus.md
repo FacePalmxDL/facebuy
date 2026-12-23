@@ -10,6 +10,7 @@
   "curto": "Fonte de PC",
   "icone": "fonte",
   "descricao_google": "Como calcular o consumo do PC, quanta folga deixar, o que mudam o ATX 3.1 e o 12V-2x6 e o que 80 Plus e Cybenetics medem. Com exemplo.",
+  "avisar_de": "fonte de PC",
   "principais": ["fonte", "fonte de pc", "fonte de alimentação", "80 plus", "montar pc"],
   "busca": ["fonte de alimentação", "watts", "rtx", "montar pc", "pc gamer", "psu", "computador"],
   "conferido": "2026-12-20",

@@ -11,6 +11,7 @@
   "foto": "B0DKLQT9XR",
   "icone": "alexa",
   "descricao_google": "Echo Pop, Echo Dot de 2026, Echo Dot Max, Echo Show 5 ou Show 8: som, tela, câmera e hub comparados, e qual levar na dúvida.",
+  "avisar_de": "Alexa",
   "principais": ["alexa", "echo dot", "echo pop", "echo show", "caixa de som inteligente", "assistente de voz"],
   "busca": ["assistente de voz", "caixa de som inteligente", "casa inteligente", "casa conectada", "despertador", "presente"],
   "conferido": "2026-12-20",

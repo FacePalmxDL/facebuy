@@ -12,6 +12,7 @@
   "icone": "bateria",
   "titulo_google": "Nobreak para PC e roteador: como escolher o tamanho",
   "descricao_google": "VA não é watt, fonte com PFC ativo pede onda senoidal e o roteador de 12 V pode ter um mini nobreak só dele. A conta explicada e quatro modelos.",
+  "avisar_de": "nobreak",
   "principais": ["nobreak", "falta de luz", "estabilizador", "internet quando falta luz"],
   "busca": ["queda de luz", "falta de energia", "acabou a luz", "ups", "estabilizador", "filtro de linha", "raio", "chuva", "bateria", "internet cai"],
   "conferido": "2026-12-20",

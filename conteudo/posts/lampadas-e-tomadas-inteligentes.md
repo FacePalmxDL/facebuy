@@ -10,6 +10,7 @@
   "curto": "Casa inteligente",
   "icone": "lampada",
   "descricao_google": "Lâmpada, tomada ou interruptor inteligente? O que funciona sem central, por que 10 A não serve para tudo e como não errar o Wi-Fi.",
+  "avisar_de": "casa inteligente",
   "principais": ["lampada", "tomada", "smart plug", "casa inteligente", "interruptor", "consumo de energia"],
   "busca": ["lâmpada wi-fi", "smart plug", "tomada wi-fi", "luz", "alexa", "google home", "automação", "consumo de energia", "conta de luz", "interruptor", "rgb"],
   "fontes_conferidas": "2026-12-22",

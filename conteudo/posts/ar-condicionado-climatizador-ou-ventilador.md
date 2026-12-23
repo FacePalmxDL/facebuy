@@ -11,6 +11,7 @@
   "icone": "ar",
   "titulo_google": "Ar-condicionado, climatizador ou ventilador: qual escolher",
   "descricao_google": "Ventilador refresca você, climatizador depende de ar seco e o ar-condicionado esfria o quarto em qualquer clima. Veja BTUs, etiqueta e instalação.",
+  "avisar_de": "ar-condicionado",
   "principais": ["ar condicionado", "climatizador", "ventilador", "btu", "calor"],
   "busca": ["calor", "verão", "maresia", "litoral", "gold fin", "refrescar o quarto", "inverter", "split", "btu", "umidificador", "ventilador de teto"],
   "fontes_conferidas": "2026-12-22",

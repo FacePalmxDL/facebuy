@@ -11,6 +11,7 @@
   "icone": "leitor",
   "titulo_google": "Qual Kindle comprar em 2026: todos os modelos comparados",
   "descricao_google": "Kindle básico, Paperwhite, Colorsoft ou Scribe: a diferença entre os oito modelos vendidos no Brasil em 2026 e qual levar na dúvida.",
+  "avisar_de": "Kindle",
   "principais": ["kindle", "paperwhite", "colorsoft", "scribe", "ebook", "ler livro"],
   "busca": ["leitor digital", "livro", "ler", "ebook", "paperwhite", "scribe", "colorsoft", "presente", "estudar", "pdf"],
   "conferido": "2026-12-20",

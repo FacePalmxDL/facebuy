@@ -10,6 +10,7 @@
   "curto": "Wi-Fi em casa",
   "icone": "wifi",
   "descricao_google": "Quando o roteador da operadora basta, o que muda no Wi-Fi 6, 6E e 7 e quando um kit mesh com cabo resolve a casa toda.",
+  "avisar_de": "Wi-Fi",
   "principais": ["roteador", "wifi", "mesh", "repetidor", "sinal fraco", "internet lenta"],
   "busca": ["roteador", "internet lenta", "repetidor de sinal", "wifi não chega no quarto", "rede", "fibra", "modem", "tp-link", "deco", "wireless"],
   "conferido": "2026-12-20",

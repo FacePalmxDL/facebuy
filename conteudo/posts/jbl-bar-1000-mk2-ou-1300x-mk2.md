@@ -11,6 +11,7 @@
   "icone": "som",
   "titulo_google": "JBL Bar 1000MK2 ou 1300XMK2: qual serve para a sua sala",
   "descricao_google": "7.1.4 ou 11.1.4, subwoofer de 10 ou de 12 polegadas, 120 ou 140 cm: o que muda entre as duas soundbars da JBL e para que sala serve cada uma.",
+  "avisar_de": "soundbar",
   "principais": ["jbl", "bar 1000", "bar 1300", "soundbar com caixas traseiras", "surround"],
   "busca": ["soundbar", "home theater", "som da tv", "caixa de som para tv", "cinema em casa"],
   "conferido": "2026-12-20",

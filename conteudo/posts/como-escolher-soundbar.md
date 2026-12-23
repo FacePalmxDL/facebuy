@@ -10,6 +10,7 @@
   "curto": "Soundbar",
   "icone": "som",
   "descricao_google": "Canais, subwoofer, Dolby Atmos real ou virtual, HDMI eARC e tamanho da sala: como ler a ficha de uma soundbar e quatro modelos comparados.",
+  "avisar_de": "soundbar",
   "principais": ["soundbar", "som da tv", "home theater", "caixa de som para tv", "dolby atmos"],
   "busca": ["home theater", "som da tv", "caixa de som para tv", "cinema em casa", "filme"],
   "conferido": "2026-12-20",
