@@ -188,6 +188,8 @@ details[open] > summary .ico { transform: rotate(180deg); }
 .na-duvida { margin: -8px 0 18px; font-size: 1.08rem; line-height: 1.5; }
 .nota { margin: 16px 0 0; color: var(--suave); font-size: .87rem; line-height: 1.5; }
 .guia-corpo > .nota { margin: 0 0 24px; }
+.avisar { display: flex; align-items: center; gap: 12px 28px; margin: 0 0 36px; padding: 18px 20px; border-radius: 14px; background: var(--leve); }
+.avisar p { flex: 1; margin: 0; font-size: .97rem; line-height: 1.5; }
 .indice { margin: 0 0 36px; border: 1px solid var(--linha); border-radius: 12px; font-size: .95rem; }
 .indice summary { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; font-weight: 600; }
 .indice ol { margin: 0; padding: 0 18px 14px; list-style: none; }
@@ -388,5 +390,6 @@ details[open] > summary .ico { transform: rotate(180deg); }
   .rodape nav a, .mudar-cookies { padding: 10px 0; }
   .cookies-in { gap: 12px; padding: 8px 20px; }
   .cookies div div { gap: 8px; }
+  .avisar { flex-direction: column; align-items: stretch; }
   .cookies .btn { min-width: 78px; padding: 6px 10px; }
 }
