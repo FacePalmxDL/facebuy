@@ -11,7 +11,7 @@ const RECADOS = {
   'trocou-robo': ['Esta chave é de um robô diferente do atual', 'Já tem gente seguindo o robô atual, e essas pessoas não viriam junto. Use a chave do robô atual. ' + TROCAR],
   'falta-abrir': ['Quase lá', 'Atualize esta página para o robô ligar.'],
   'site-fora': ['O site não respondeu', 'Espere um minuto e atualize esta página.'],
-  'endereco-recusado': ['O Telegram ainda não achou o robô', 'Endereço novo demora alguns minutos para funcionar. Espere um pouco e atualize esta página.'],
+  'endereco-recusado': ['O Telegram ainda não achou o robô', 'Endereço novo demora alguns minutos para funcionar. Espere um pouco e atualize esta página. Se passar de 15 minutos, volte à conversa do Claude e diga: o Telegram não achou o robô.'],
   'banco-fora': ['O banco do robô não respondeu', 'Espere um minuto e atualize esta página. Se continuar, volte à conversa do Claude e diga: o banco do robô não respondeu.'],
   'telegram-fora': ['O Telegram não respondeu', 'Espere um minuto e atualize esta página.'],
 };

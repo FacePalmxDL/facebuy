@@ -98,6 +98,7 @@ export async function mundo({ ligar = true } = {}) {
     robo: 'FaceBuyAvisosBot',
     casa: 'https://facebuy-robo.exemplo.workers.dev',
     maximo: { banco: 0, fora: 0 }, // a execução que mais gastou
+    numero: '203.0.113.7', // o IP que o serviço de nomes responde para o endereço do robô; null: ele não respondeu
     telegram: () => null, // devolva um corpo de resposta para trocar a resposta normal, ou jogue um erro para derrubar a conexão
   };
   m.env = { DB: m.banco, SITE, CHAVE };
@@ -118,6 +119,10 @@ export async function mundo({ ligar = true } = {}) {
       return typeof m.site === 'string' ? new Response(m.site) : Response.json(m.site);
     }
     if (url === `${SITE}/assets/robo.jpg`) return new Response('foto');
+    if (url.startsWith('https://cloudflare-dns.com/dns-query?')) {
+      const nome = new URL(url).searchParams.get('name');
+      return m.numero && nome === new URL(m.casa).hostname ? Response.json({ Answer: [{ name: nome, type: 5, data: 'apelido.' }, { name: nome, type: 1, data: m.numero }] }) : new Response('', { status: 503 });
+    }
     const [, chave, metodo] = /^https:\/\/api\.telegram\.org\/bot([^/]+)\/(\w+)$/.exec(url) ?? [];
     if (!metodo) throw new Error(`endereço inesperado: ${url}`);
     const dados = opcoes.body instanceof FormData ? Object.fromEntries(opcoes.body) : JSON.parse(opcoes.body);

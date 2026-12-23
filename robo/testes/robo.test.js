@@ -208,6 +208,7 @@ test('texto solto: sugere o assunto, explica preço e ajuda', async () => {
     assert.ok(botoes(r).some((b) => b.callback_data === '+kindle'));
   }
   assert.match((await m.escrever(10, '/qualquercoisa'))[0].text, /Eu mando os avisos/);
+  assert.ok(m.pedidos.find((p) => p.metodo === 'setMyCommands').dados.commands.some((c) => c.command === 'privacy'));
   assert.match((await m.escrever(10, '/privacidade'))[0].text, /O que eu guardo/);
   assert.match((await m.escrever(10, '/privacy@FaceBuyAvisosBot'))[0].text, /O que eu guardo/);
 });
@@ -715,6 +716,25 @@ test('endereço da Cloudflare trocado: o robô se liga de novo quando o dono abr
   m.casa = 'https://facebuy-robo.outro.workers.dev';
   assert.equal((await m.estado()).ligado, true);
   assert.deepEqual(ganchos().slice(1), ['https://facebuy-robo.outro.workers.dev/telegram']);
+});
+
+test('Telegram não acha o endereço: o robô informa o número dele e liga', async () => {
+  const m = await mundo({ ligar: false });
+  m.telegram = (metodo, dados) => (metodo === 'setWebhook' && !dados.ip_address ? recusa(400, 'Bad Request: bad webhook: Failed to resolve host: Name or service not known') : null);
+  assert.equal((await m.estado()).ligado, true);
+  const [primeiro, segundo, ...resto] = m.pedidos.filter((p) => p.metodo === 'setWebhook').map((p) => p.dados);
+  assert.deepEqual(segundo, { ...primeiro, ip_address: '203.0.113.7' });
+  assert.equal(resto.length, 0);
+});
+
+test('Telegram recusa o endereço por outro motivo, ou o número não vem: não insiste', async () => {
+  for (const [motivo, numero] of [['Bad Request: bad webhook: HTTPS url must be provided', '203.0.113.7'], ['Bad Request: bad webhook: Failed to resolve host', null]]) {
+    const m = await mundo({ ligar: false });
+    m.numero = numero;
+    m.telegram = (metodo) => (metodo === 'setWebhook' ? recusa(400, motivo) : null);
+    assert.deepEqual(await m.estado(), { ligado: false, motivo: 'endereco-recusado' });
+    assert.equal(m.pedidos.filter((p) => p.metodo === 'setWebhook').length, 1);
+  }
 });
 
 test('página do dono: diz o que houve quando o endereço é novo ou o banco caiu', async () => {

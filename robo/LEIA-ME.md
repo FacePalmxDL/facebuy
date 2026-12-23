@@ -14,7 +14,7 @@ O robô e o site não trocam senha nenhuma. O robô só lê uma página pública
 
 - No máximo 2 avisos por semana e um por dia para cada pessoa, somando todos os assuntos dela, das 9h às 20h.
 - Correção de guia, produto que saiu e coisa com mais de 7 dias não avisam ninguém. Achado que nasce junto com o guia vai no aviso do guia, a não ser que seja promoção com data para acabar.
-- Achado com data para acabar mostra "Vale até" e não sai depois dela.
+- Achado com data para acabar mostra até quando vale e não sai depois disso.
 - Nada de preço: a Amazon não permite. Item que fala de preço ou com link de fora do FaceBuy é recusado.
 - Quem pede para parar é apagado na hora. Quem bloqueia o robô também. Se a frase deixa dúvida, ele mostra o botão em vez de parar. O preço de apagar tudo: quem para e volta por outra mensagem começa a semana do zero, porque o robô não lembra mais dela.
 - Quem para num aviso pode continuar com os outros assuntos em um toque. O que ele seguia e a hora dos últimos avisos ficam escritos no próprio botão, na conversa da pessoa, e o limite da semana continua valendo. Quem volta por outro caminho começa do zero, porque o robô esqueceu tudo.
@@ -25,6 +25,7 @@ O robô e o site não trocam senha nenhuma. O robô só lê uma página pública
 - **Telegram fora do ar:** ele para, pergunta a cada 5 minutos se voltou e continua de onde estava. Só quem estava na vez pode ficar sem aquele aviso.
 - **Uma pessoa com problema:** é pulada, e as outras recebem. Três falhas seguidas fazem ele deixar o aviso para dali a 6 horas. Se o aviso for corrigido, quem foi pulado entra de novo.
 - **Correção:** antes de o aviso sair, vale a correção inteira, e os 30 minutos recomeçam. Depois, só quem ainda não recebeu recebe a versão certa.
+- **O Telegram não acha o endereço do robô:** acontece com alguns endereços `workers.dev`. O robô informa o número do endereço (`ip_address`) e tenta de novo na hora, sozinho. Esse número fica fixo no Telegram: se a Cloudflare trocar, a página diz "Robô ligado", mas ele não responde. A saída é `/revoke` no @BotFather e a chave nova na Cloudflare.
 - **Site ou banco fora do ar:** não muda nada do que estava anotado.
 
 O limite de 2 por semana e os 8 dias também estão escritos no site (`convite_avisos` e a Privacidade, no `gerar.py`). Mudou aqui, mude lá.

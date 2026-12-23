@@ -32,7 +32,16 @@ if [ -s "$HOSTS.tmp" ]; then mv "$HOSTS.tmp" "$HOSTS"; chmod 644 "$HOSTS"; else 
 # 3) Código: envio pelo SSH com a chave acima. Busca pelo HTTPS público ou, com o repositório privado, pelo mesmo SSH.
 SSH="ssh -i $CHAVE -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOSTS -o StrictHostKeyChecking=yes"
 BUSCA="$REPO_HTTPS"
-GIT_TERMINAL_PROMPT=0 git ls-remote -q "$REPO_HTTPS" >/dev/null 2>&1 || BUSCA="$REPO_SSH"
+if ! GIT_TERMINAL_PROMPT=0 git ls-remote -q "$REPO_HTTPS" >/dev/null 2>&1; then
+  BUSCA="$REPO_SSH"
+  # Servidor novo e repositório privado: a chave precisa estar no GitHub antes de baixar o código.
+  if ! erro=$(GIT_SSH_COMMAND="$SSH" git ls-remote -q "$REPO_SSH" 2>&1 >/dev/null); then
+    echo "$erro"
+    echo "Se faltou acesso, cadastre esta chave no GitHub, em $REPO > Settings > Deploy keys, com escrita, e rode de novo:"
+    cat "$CHAVE.pub"
+    exit 1
+  fi
+fi
 [ -d "$DEST/.git" ] || GIT_SSH_COMMAND="$SSH" git clone -q "$BUSCA" "$DEST"
 cd "$DEST"
 git remote set-url origin "$BUSCA"

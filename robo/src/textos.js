@@ -167,7 +167,7 @@ export function ajuda() {
     texto:
       `Eu mando os avisos do FaceBuy, só dos assuntos que você segue. ${LIMITE}\n\n${ACHADO}\n\n` +
       'Escreva o nome do que você procura (soundbar, por exemplo) ou use:\n\n' +
-      '/assuntos para ver os seus assuntos\n/parar para não receber mais nada\n/privacidade para saber o que eu guardo',
+      '/assuntos para ver os seus assuntos\n/parar para não receber mais nada\n/privacy para saber o que eu guardo',
     teclado: [[MEUS]],
   };
 }
@@ -206,7 +206,7 @@ export function aviso(a, assunto) {
 export const COMANDOS = [
   { command: 'assuntos', description: 'Meus assuntos' },
   { command: 'parar', description: 'Parar de avisar e apagar meus dados' },
-  { command: 'privacidade', description: 'O que o robô guarda' },
+  { command: 'privacy', description: 'O que o robô guarda' }, // com este nome, o Telegram leva até aqui quem procura a privacidade no perfil do robô
   { command: 'ajuda', description: 'Como funciona' },
 ];
 export const APRESENTACAO =

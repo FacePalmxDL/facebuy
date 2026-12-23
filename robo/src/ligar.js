@@ -34,6 +34,30 @@ async function porFoto(chave, site) {
   await chamar(chave, 'setMyProfilePhoto', dados);
 }
 
+/** O número (IP) de um endereço, perguntado ao serviço público de nomes da Cloudflare. */
+async function numeroDe(nome) {
+  const resposta = await fetch(`https://cloudflare-dns.com/dns-query?name=${nome}&type=A`, {
+    headers: { accept: 'application/dns-json' },
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null);
+  const dados = resposta?.ok ? await resposta.json().catch(() => null) : null;
+  return dados?.Answer?.find((r) => r.type === 1)?.data;
+}
+
+/** Diz ao Telegram onde entregar as mensagens. Às vezes ele não acha um endereço workers.dev que já funciona: aí vai o número junto. */
+async function receberEm(chave, casa) {
+  const pedido = {
+    url: `${casa}/telegram`,
+    secret_token: await senhaDoTelegram(chave),
+    allowed_updates: ['message', 'callback_query', 'my_chat_member'],
+    max_connections: 10,
+  };
+  const gancho = await chamar(chave, 'setWebhook', pedido);
+  if (!/resolve host/i.test(gancho.motivo)) return gancho;
+  const numero = await numeroDe(new URL(casa).hostname);
+  return numero ? chamar(chave, 'setWebhook', { ...pedido, ip_address: numero }) : gancho;
+}
+
 /** { ligado, robo } ou { ligado: false, motivo }. Se a chave ou o endereço mudou, liga de novo na hora. */
 export async function situacao({ env, guarda, site, agora, endereco }) {
   const chave = chaveDe(env);
@@ -59,12 +83,7 @@ export async function situacao({ env, guarda, site, agora, endereco }) {
   await chamar(chave, 'setMyShortDescription', { short_description: RESUMO });
   await porFoto(chave, site);
 
-  const gancho = await chamar(chave, 'setWebhook', {
-    url: `${casa}/telegram`,
-    secret_token: await senhaDoTelegram(chave),
-    allowed_updates: ['message', 'callback_query', 'my_chat_member'],
-    max_connections: 10,
-  });
+  const gancho = await receberEm(chave, casa);
   if (gancho.estado !== 'certo') return { ligado: false, motivo: gancho.estado === 'recusado' ? 'endereco-recusado' : 'telegram-fora' };
   await guarda.gravar('ligado', { robo, id, marca, endereco: casa });
   return { ligado: true, robo };
